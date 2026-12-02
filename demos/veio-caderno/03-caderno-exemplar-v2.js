@@ -183,13 +183,13 @@
     if (staticMode) {
       body.classList.add('static-motion');
       motionToggle.setAttribute('aria-pressed', 'true');
-      motionToggle.textContent = 'Motion: Estático (Ativo)';
+      motionToggle.textContent = 'Retomar animação';
     }
     motionToggle.addEventListener('click', function () {
       staticMode = !staticMode;
       body.classList.toggle('static-motion', staticMode);
       motionToggle.setAttribute('aria-pressed', String(staticMode));
-      motionToggle.textContent = staticMode ? 'Motion: Estático (Ativo)' : 'Motion: Coreografia rAF';
+      motionToggle.textContent = staticMode ? 'Retomar animação' : 'Pausar animação';
       scheduleTick();
     });
   }
@@ -209,7 +209,7 @@
     });
     if (selectedListEl) {
       selectedListEl.textContent = selectedAmbients.size > 0
-        ? Array.from(selectedAmbients).join(' · ')
+        ? Array.from(selectedAmbients).join(', ')
         : 'Nenhum ambiente selecionado (clique nos ambientes acima ou escolha abaixo)';
     }
   }
@@ -242,12 +242,12 @@
     const amb = selectedAmbients.size > 0 ? Array.from(selectedAmbients).join(', ') : 'A definir em reunião';
 
     output.textContent =
-      'CADERNO DE ORÇAMENTO · VEIO MARCENARIA (GERAÇÃO LOCAL)\n' +
+      'Caderno de orçamento, Veio Marcenaria (geração local)\n' +
       'Solicitante: ' + perfil + ' | Cidade da obra: ' + cidade + '\n' +
       'Ambientes selecionados: ' + amb + '\n' +
       'Fase do imóvel: ' + estagio + ' | Projeto/Planta: ' + projeto + '\n' +
       'Prazo estimado: ' + prazo + '\n' +
-      'Contato fictício: (00) 00000-0000 · Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC.';
+      'Contato fictício: (00) 00000-0000, Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC.';
   }
 
   if (form) {

@@ -36,7 +36,7 @@ body {
   margin: 0;
   background: var(--bg-paper);
   color: var(--ink-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.5;
 }
 
@@ -110,7 +110,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   padding: 2px 8px;
   margin-right: 8px;
   font-size: 11px;
-  letter-spacing: 0.03em;
 }
 
 .qa-banner-controls {
@@ -152,7 +151,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
 
 .edition-id {
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: var(--ink-secondary);
 }
 
@@ -205,8 +203,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
 .masthead-brand span {
   font-family: 'Segoe UI', sans-serif;
   font-size: clamp(13px, 1.3vw, 17px);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   margin-left: 12px;
   color: var(--ink-secondary);
   font-weight: 600;
@@ -242,8 +238,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
 
 .eyebrow-tag {
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ink-secondary);
   font-weight: 600;
 }
@@ -287,8 +281,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   gap: 10px;
   flex-wrap: wrap;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--ink-secondary);
   font-weight: 600;
 }
@@ -362,8 +354,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   font-family: 'Segoe UI', sans-serif;
   font-style: normal;
   font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   margin-top: 4px;
   color: var(--ink-muted);
 }
@@ -416,7 +406,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   color: #f7f2e6;
   padding: 3px 8px;
   font-size: 11px;
-  letter-spacing: 0.03em;
 }
 
 .plate-svg-stage {
@@ -464,8 +453,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   display: block;
   color: #f3CFA4;
   font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   margin-bottom: 2px;
 }
 
@@ -506,8 +493,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   display: block;
   color: var(--ink-primary);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 /* Seções Gerais da Página Completa */
@@ -575,9 +560,7 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
 .ambient-num {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.05em;
   color: var(--accent-walnut);
-  text-transform: uppercase;
 }
 
 .ambient-card h3 {
@@ -710,7 +693,6 @@ figure, p, h1, h2, h3, h4, dl, dd, ul, ol {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent-walnut);
-  letter-spacing: 0.04em;
 }
 
 .process-steps h4 {
@@ -1178,3 +1160,8 @@ body.static-motion *::after {
   animation: none !important;
   transition: none !important;
 }
+
+/* sentence-case labels */
+.cut-controller-head, .inline-epigraph cite, .callout-chip strong, .marginalia-notes div strong, .ambient-num, .step-index { text-transform: none; letter-spacing: 0; }
+h1, h2, h3 { text-wrap: balance; }
+html { overflow-x: clip; }

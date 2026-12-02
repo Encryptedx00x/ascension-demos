@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lâmina Marcenaria | Arquitetura em madeira sob medida</title>
-  <meta name="description" content="Exploracao Experimental (Lab C) para Lâmina Marcenaria em Vila Serena: palco espacial 3D interativo, tipografia cinetica, scroll storytelling e fallback para reduced motion.">
+  <meta name="description" content="Exploração Experimental para Lâmina Marcenaria em Vila Serena: palco espacial 3D interativo, tipografia cinética, scroll storytelling e fallback para reduced motion.">
   <meta name="robots" content="noindex, nofollow">
   <style>
     @font-face {
@@ -61,7 +61,7 @@
       background: var(--bg);
       color: var(--ivory);
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
       padding-bottom: 92px;
     }
 
@@ -140,8 +140,6 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--ivory);
       font-size: 0.82rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -196,8 +194,6 @@
 
     .lab-label {
       font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       color: var(--brass);
       margin: 0 0 10px;
       font-weight: 600;
@@ -206,7 +202,7 @@
     h1 {
       font-family: var(--display);
       font-size: clamp(3rem, 7.6vw, 6.8rem);
-      line-height: 0.88;
+      line-height: 1;
       letter-spacing: 0.01em;
       text-transform: uppercase;
       font-weight: 600;
@@ -293,8 +289,6 @@
       padding: 8px 13px;
       border-radius: 999px;
       font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       backdrop-filter: blur(8px);
     }
 
@@ -319,8 +313,6 @@
       color: var(--muted);
       font-size: 0.76rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       cursor: pointer;
     }
 
@@ -344,8 +336,6 @@
 
     .telemetry {
       font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: #d6cfc3;
       background: rgba(11, 12, 14, 0.76);
       padding: 8px 14px;
@@ -362,8 +352,6 @@
       padding: 16px 4px 0;
       color: var(--muted);
       font-size: 0.75rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
     }
 
     .crosshair-bar .plus {
@@ -395,8 +383,6 @@
       transform: translate3d(var(--shift, 0px), 0, 0);
       font-family: var(--display);
       font-size: clamp(2rem, 4.4vw, 3.8rem);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       color: rgba(243, 239, 230, 0.88);
     }
 
@@ -545,7 +531,7 @@
     .quote-card h2 {
       font-family: var(--display);
       font-size: clamp(2.1rem, 4vw, 3.4rem);
-      line-height: 0.95;
+      line-height: 1;
       text-transform: uppercase;
       margin: 0 0 12px;
       font-weight: 600;
@@ -682,7 +668,11 @@
         animation-duration: 0.01ms !important;
       }
     }
-  </style>
+      /* calmer chrome: sentence case controls, one headline treatment */
+    .pill-btn, .mode-btn, .lab-label, .hud-chip, .telemetry, .crosshair-bar, .hud-brand { text-transform: none; letter-spacing: 0; }
+    h1, .quote-card h2 { line-height: 1; text-wrap: balance; }
+    html { overflow-x: clip; }
+</style>
 </head>
 <body>
   <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
@@ -691,12 +681,12 @@
   <header class="hud-header">
     <a class="hud-brand" href="#palco">
       <span class="hud-dot" aria-hidden="true"></span>
-      <span>Lâmina Marcenaria · Lab C</span>
+      <span>Lâmina Marcenaria</span>
     </a>
 
     <div class="hud-controls">
-      <button type="button" class="pill-btn" id="btn-toggle-motion" aria-pressed="false">Pausar rotacao</button>
-      <a class="pill-btn primary" href="#orcamento-c">Orcamento 3D &#8594;</a>
+      <button type="button" class="pill-btn" id="btn-toggle-motion" aria-pressed="false">Pausar rotação</button>
+      <a class="pill-btn primary" href="#orcamento-c">Pedir orçamento</a>
     </div>
   </header>
 
@@ -704,11 +694,10 @@
     <section class="hero-lab" id="palco" aria-labelledby="titulo-c">
       <div class="hero-top-grid">
         <div>
-          <p class="lab-label">Lab C Experimental · Vila Serena</p>
-          <h1 id="titulo-c">Arquitetura <span class="serif-accent">em madeira</span> sob medida.</h1>
+          <h1 id="titulo-c">Arquitetura em madeira sob medida.</h1>
         </div>
         <div class="hero-summary">
-          <p>Arraste o modulo 3D abaixo para girar a volumetria, alterne entre solido, raio-x e corte explodido, e explore como a Lâmina Marcenaria une projeto 3D e usinagem propria.</p>
+          <p>Arraste o módulo 3D abaixo para girar a volumetria, alterne entre sólido, raio-x e corte explodido, e explore como a Lâmina Marcenaria une projeto 3D e usinagem própria.</p>
           <div class="hero-cta-row">
             <a class="pill-btn primary" href="#orcamento-c">Solicitar projeto 3D</a>
             <a class="pill-btn" href="#historia">Explorar etapas</a>
@@ -718,20 +707,20 @@
 
       <div class="stage-shell">
         <div class="canvas-wrap" id="canvas-wrap">
-          <canvas id="marcenaria-3d" role="img" aria-label="Modelo 3D interativo de modulo arquitetonico de marcenaria sob medida com ilha, prateleiras e iluminacao linear"></canvas>
+          <canvas id="marcenaria-3d" role="img" aria-label="Modelo 3D interativo de módulo arquitetônico de marcenaria sob medida com ilha, prateleiras e iluminação linear"></canvas>
 
           <div class="stage-overlay-top">
-            <span class="hud-chip" id="modo-label">Modo: Solido Arquitetonico</span>
-            <div class="mode-switcher" role="group" aria-label="Modo de visualizacao 3D">
-              <button type="button" class="mode-btn" data-mode="solid" aria-pressed="true">Solido</button>
+            <span class="hud-chip" id="modo-label">Modo: Sólido Arquitetônico</span>
+            <div class="mode-switcher" role="group" aria-label="Modo de visualização 3D">
+              <button type="button" class="mode-btn" data-mode="solid" aria-pressed="true">Sólido</button>
               <button type="button" class="mode-btn" data-mode="wire" aria-pressed="false">Raio-X</button>
               <button type="button" class="mode-btn" data-mode="exploded" aria-pressed="false">Explodido</button>
             </div>
           </div>
 
           <div class="stage-overlay-bottom">
-            <span class="telemetry" id="telemetria">Arraste para orbitar · Escala 1:20 · CNC Proprio</span>
-            <span class="telemetry" id="angulo-readout">Azimute 34 deg</span>
+            <span class="telemetry" id="telemetria">Arraste para girar o módulo</span>
+            <span class="telemetry" id="angulo-readout">Azimute 34°</span>
           </div>
         </div>
       </div>
@@ -745,50 +734,38 @@
       </div>
     </section>
 
-    <div class="kinetic-ribbon" aria-hidden="true">
-      <div class="kinetic-track" id="kinetic-track">
-        <span>Medicao em obra</span>
-        <span class="accent">Projeto 3D proprio</span>
-        <span>Usinagem CNC</span>
-        <span class="accent">Montagem dedicada</span>
-        <span>Vila Serena</span>
-        <span class="accent">Desde 2012</span>
-      </div>
-    </div>
-
     <section class="story-section" id="historia" aria-labelledby="titulo-historia">
       <div class="story-grid">
         <div>
-          <p class="lab-label">Scroll Storytelling · 04 Capitulos</p>
-          <h2 id="titulo-historia" style="font-family:var(--serif); font-size:clamp(2rem, 3.4vw, 3rem); font-weight:400; margin:0 0 18px; line-height:1.08;">Cada etapa altera a precisao do ambiente final.</h2>
+          <h2 id="titulo-historia" style="font-family:var(--serif); font-size:clamp(2rem, 3.4vw, 3rem); font-weight:400; margin:0 0 18px; line-height:1.08;">Cada etapa altera a precisão do ambiente final.</h2>
 
           <div class="chapter-list" role="group" aria-label="Capitulos do processo construtivo">
             <button type="button" class="chapter-btn" data-cap="0" aria-pressed="true">
               <span class="chapter-num">01</span>
               <span>
-                <h3>Levantamento milimetrico em obra</h3>
-                <p>Compatibilizacao direta com a planta arquitetonica e pontos hidraulicos e eletricos reais.</p>
+                <h3>Levantamento milimétrico em obra</h3>
+                <p>Compatibilização direta com a planta arquitetônica e pontos hidráulicos e elétricos reais.</p>
               </span>
             </button>
             <button type="button" class="chapter-btn" data-cap="1" aria-pressed="false">
               <span class="chapter-num">02</span>
               <span>
-                <h3>Modelagem 3D e detalhamento tecnico</h3>
-                <p>Designers internos apresentam vistas em 3D para validacao de proporcao antes do corte.</p>
+                <h3>Modelagem 3D e detalhamento técnico</h3>
+                <p>Designers internos apresentam vistas em 3D para validação de proporção antes do corte.</p>
               </span>
             </button>
             <button type="button" class="chapter-btn" data-cap="2" aria-pressed="false">
               <span class="chapter-num">03</span>
               <span>
                 <h3>Centro de usinagem e marcenaria fina</h3>
-                <p>Corte CNC aliado ao acabamento manual para juncoes limpas e alinhamento de veios.</p>
+                <p>Corte CNC aliado ao acabamento manual para junções limpas e alinhamento de veios.</p>
               </span>
             </button>
             <button type="button" class="chapter-btn" data-cap="3" aria-pressed="false">
               <span class="chapter-num">04</span>
               <span>
-                <h3>Montagem propria e regulagem fina</h3>
-                <p>Equipe interna instala, nivela e ajusta cada porta e ferragem no imovel.</p>
+                <h3>Montagem própria e regulagem fina</h3>
+                <p>Equipe interna instala, nivela e ajusta cada porta e ferragem no imóvel.</p>
               </span>
             </button>
           </div>
@@ -796,14 +773,14 @@
 
         <article class="story-visual">
           <div class="story-photo-wrap">
-            <img id="story-img" src="assets/img/cozinha.webp" alt="Armarios verticais em madeira clara integrados a uma bancada escura.">
+            <img id="story-img" src="assets/img/cozinha.webp" alt="Armários verticais em madeira clara integrados a uma bancada escura.">
           </div>
           <div class="story-meta">
             <div>
-              <h3 id="story-title">Cozinhas e area social integrada</h3>
-              <p id="story-desc">Volumetria limpa, frentes sem puxador aparente e compatibilizacao total com bancada.</p>
+              <h3 id="story-title">Cozinhas e área social integrada</h3>
+              <p id="story-desc">Volumetria limpa, frentes sem puxador aparente e compatibilização total com bancada.</p>
             </div>
-            <a class="pill-btn primary" href="#orcamento-c">Orcar este escopo</a>
+            <a class="pill-btn primary" href="#orcamento-c">Orçar este escopo</a>
           </div>
           <p class="credit-bar" id="story-credit">Foto: Caroline Badran / Unsplash</p>
         </article>
@@ -813,10 +790,9 @@
     <section class="quote-exp" id="orcamento-c" aria-labelledby="titulo-orcamento-c">
       <div class="quote-card">
         <div>
-          <p class="lab-label">Conversao Direta · Sem Friccao</p>
           <h2 id="titulo-orcamento-c">Inicie seu projeto sob medida.</h2>
-          <p>Atendimento para Vila Serena, Praia Mansa, Porto Alto, Vila Serena, Costa Norte e Enseada. Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC.</p>
-          <p>Telefone e WhatsApp: <a class="phone" href="tel:5500000000000">(00) 00000-0000</a> · Seg a Sex, 09h as 19h.</p>
+          <p>Atendimento para Vila Serena, Praia Mansa, Porto Alto, Costa Norte e Enseada. Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC.</p>
+          <p>Telefone e WhatsApp: <a class="phone" href="tel:5500000000000">(00) 00000-0000</a>. Segunda a sexta, das 9h às 19h.</p>
         </div>
 
         <form class="exp-form" id="form-exp" novalidate>
@@ -854,10 +830,10 @@
     </section>
   </main>
 
-  <nav class="awwwards-dock" aria-label="Navegacao flutuante">
+  <nav class="awwwards-dock" aria-label="Navegação flutuante">
     <a class="dock-link" href="#palco">Palco 3D</a>
     <a class="dock-link" href="#historia">Processo</a>
-    <a class="dock-link cta" href="#orcamento-c">Orcamento</a>
+    <a class="dock-link cta" href="#orcamento-c">Orçamento</a>
   </nav>
 
   <script>
@@ -1025,7 +1001,7 @@
         }
 
         const deg = Math.round(((rotY * 180) / Math.PI) % 360);
-        anguloReadout.textContent = "Azimute " + (deg < 0 ? deg + 360 : deg) + " deg";
+        anguloReadout.textContent = "Azimute " + (deg < 0 ? deg + 360 : deg) + "°";
       }
 
       function tick() {
@@ -1076,7 +1052,7 @@
           });
           explodeTarget = mode === "exploded" ? 1 : 0;
           const labels = {
-            solid: "Modo: Solido Arquitetonico",
+            solid: "Modo: Sólido Arquitetônico",
             wire: "Modo: Raio-X Estrutural",
             exploded: "Modo: Corte Explodido CNC"
           };
@@ -1101,39 +1077,39 @@
         const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
         scrollMeter.style.setProperty("--progress", (ratio * 100).toFixed(1) + "%");
         if (!reducedQuery.matches) {
-          kineticTrack.style.setProperty("--shift", (-ratio * 240).toFixed(1) + "px");
+          if (kineticTrack) kineticTrack.style.setProperty("--shift", (-ratio * 240).toFixed(1) + "px");
         }
       }, { passive: true });
 
       // Capitulos interativos
       const capitulos = [
         {
-          title: "Cozinhas e area social integrada",
-          desc: "Volumetria limpa, frentes sem puxador aparente e compatibilizacao total com bancada.",
+          title: "Cozinhas e área social integrada",
+          desc: "Volumetria limpa, frentes sem puxador aparente e compatibilização total com bancada.",
           img: "assets/img/cozinha.webp",
-          alt: "Armarios verticais em madeira clara integrados a uma bancada escura.",
+          alt: "Armários verticais em madeira clara integrados a uma bancada escura.",
           credit: "Foto: Caroline Badran / Unsplash"
         },
         {
-          title: "Living e estantes arquitetonicas",
-          desc: "Modelagem 3D previa garante alinhamento de nichos, iluminacao embutida e proporcao exata.",
+          title: "Living e estantes arquitetônicas",
+          desc: "Modelagem 3D prévia garante alinhamento de nichos, iluminação embutida e proporção exata.",
           img: "assets/img/living.webp",
           alt: "Estante embutida em madeira na sala de estar integrada.",
-          credit: "Foto de referencia · Clay Banks · nao e obra da Lâmina Marcenaria"
+          credit: "Foto: Clay Banks / Unsplash"
         },
         {
-          title: "Dormitorios e closets planejados",
-          desc: "Usinagem CNC propria permite aproveitamento integral do pe-direito e divisoes sob medida.",
+          title: "Dormitórios e closets planejados",
+          desc: "Usinagem CNC própria permite aproveitamento integral do pé-direito e divisões sob medida.",
           img: "assets/img/suite.webp",
-          alt: "Dormitorio em tons neutros com armario alto de madeira.",
-          credit: "Foto de referencia · Clay Banks · nao e obra da Lâmina Marcenaria"
+          alt: "Dormitório em tons neutros com armário alto de madeira.",
+          credit: "Foto: Clay Banks / Unsplash"
         },
         {
           title: "Bancadas, metalon e acabamento final",
-          desc: "Montagem propria com regulagem fina de ferragens e entrega limpa em Vila Serena e regiao.",
+          desc: "Montagem própria com regulagem fina de ferragens e entrega limpa em Vila Serena e região.",
           img: "assets/img/bancada.webp",
-          alt: "Detalhe de bancada escura com acabamento arquitetonico.",
-          credit: "Foto de referencia · acervo de estudo · nao e obra da Lâmina Marcenaria"
+          alt: "Detalhe de bancada escura com acabamento arquitetônico.",
+          credit: "Foto: Sander Hallaste / Unsplash"
         }
       ];
 
@@ -1165,10 +1141,10 @@
 
       function montarResumo() {
         expResumo.value = [
-          "Solicitacao de projeto 3D (Lâmina Marcenaria):",
+          "Solicitação de projeto 3D (Lâmina Marcenaria):",
           "Ambiente: " + expAmbiente.value,
           "Cidade da obra: " + expCidade.value,
-          "Referencia visual: Lab C"
+          ""
         ].join("\n");
       }
 
@@ -1182,7 +1158,7 @@
         montarResumo();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(expResumo.value).then(function () {
-            expStatus.textContent = "Resumo copiado para a area de transferencia.";
+            expStatus.textContent = "Resumo copiado para a área de transferência.";
           }).catch(function () {
             expResumo.select();
             expStatus.textContent = "Texto selecionado para copia manual.";

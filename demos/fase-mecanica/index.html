@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="description" content="Oficina que explica o diagnóstico numa planta técnica antes de trocar a peça.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fase Mecânica | Antes da peça, a explicação</title>
   <link rel="icon" href="assets/favicon.svg">
@@ -15,24 +16,24 @@
   </div>
 
   <div class="lab">
-    <span>Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real)</span>
+    <span>Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.</span>
     <a href="../../">Todas as demos</a>
   </div>
 
   <header class="mast">
     <div class="mast-brand">
       <div class="mark">Fase mecânica</div>
-      <span class="serial">Oficina automotiva · Caderno 02</span>
+      <span class="serial">Oficina automotiva</span>
     </div>
     <nav class="subnav" aria-label="Seções do caderno técnico">
-      <a href="#prancha">01 Prancha</a>
-      <a href="#metodo">02 Método</a>
-      <a href="#escopo">03 Escopo</a>
-      <a href="#agendamento">04 Pré-diagnóstico</a>
+      <a href="#prancha">Diagnóstico</a>
+      <a href="#metodo">Método</a>
+      <a href="#escopo">Escopo</a>
+      <a href="#agendamento">Ficha</a>
     </nav>
     <div class="mast-tools">
       <button type="button" id="toggle-static-motion" class="motion-toggle" aria-pressed="false" title="Alternar entre animação suave e modo estático imediato">
-        Modo estático: desligado
+        Pausar animação
       </button>
     </div>
   </header>
@@ -47,15 +48,15 @@
 
       <div class="deck-controls">
         <div class="system-tabs" role="group" aria-label="Selecionar sistema mecânico">
-          <button type="button" data-fase="freio" aria-pressed="true">01 / Freio</button>
-          <button type="button" data-fase="suspensao" aria-pressed="false">02 / Suspensão</button>
-          <button type="button" data-fase="eletrica" aria-pressed="false">03 / Elétrica</button>
+          <button type="button" data-fase="freio" aria-pressed="true">Freio</button>
+          <button type="button" data-fase="suspensao" aria-pressed="false">Suspensão</button>
+          <button type="button" data-fase="eletrica" aria-pressed="false">Elétrica</button>
         </div>
 
         <div class="foco-panel">
           <div class="foco-head">
             <span class="foco-label">Foco da prancha</span>
-            <span class="foco-readout" id="zoom-readout">Vista 100% · Conjunto</span>
+            <span class="foco-readout" id="zoom-readout">Vista do conjunto</span>
           </div>
           <div class="foco-buttons" role="group" aria-label="Destacar ponto de inspeção">
             <button type="button" data-ponto="todos" aria-pressed="true">Conjunto</button>
@@ -72,8 +73,8 @@
 
     <section class="diagram" aria-label="Prancha técnica interativa">
       <div class="diagram-head">
-        <span>Laboratório visual de mecânica</span>
-        <span id="sheet-code">Prancha conceitual 001 / Freio</span>
+        <span>Desenho técnico</span>
+        <span id="sheet-code">Freio</span>
       </div>
 
       <div class="svg-frame">
@@ -152,7 +153,7 @@
               <rect x="196" y="96" width="22" height="14" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
               <text x="133" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">+</text>
               <text x="207" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">-</text>
-              <text x="170" y="176" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="700">12.6V · CCA</text>
+              <text x="170" y="176" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="700">12.6V CCA</text>
               <circle cx="335" cy="135" r="42" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
               <circle cx="335" cy="135" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
               <path d="M235 135H293" stroke="currentColor" stroke-width="3.5"/>
@@ -177,24 +178,24 @@
             <path d="M-32 0H-14M14 0H32M0 -32V-14M0 14V32" stroke="#103ad1" stroke-width="1.5"/>
           </g>
 
-          <text x="20" y="378" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" letter-spacing="0.04em">ESTUDO 2D AUTORAL / SEM ESCALA EXECUTIVA</text>
+          <text x="20" y="378" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" letter-spacing="0.04em">Desenho ilustrativo, fora de escala</text>
         </svg>
       </div>
 
       <div class="readout">
         <div class="readout-head">
-          <span class="serial" id="callout-tag">Leitura do conjunto · 01 e 02</span>
+          <span class="serial" id="callout-tag">Leitura do conjunto</span>
           <h2 id="part">Freio</h2>
         </div>
         <div class="readout-body">
           <p class="status" id="result" aria-live="polite">A frenagem começa no pedal e depende da folga entre pinça (01) e disco ventilado (02). Medimos espessura em milímetros antes de sugerir troca.</p>
           <div class="callout-cards">
             <button type="button" class="c-card" id="card-01" data-card-focus="01" aria-pressed="false">
-              <strong>Ponto 01 · Pinça e pastilhas</strong>
+              <strong>Ponto 1: Pinça e pastilhas</strong>
               <span id="desc-01">Verifica-se o desgaste par a par e o recuo livre do êmbolo hidráulico.</span>
             </button>
             <button type="button" class="c-card" id="card-02" data-card-focus="02" aria-pressed="false">
-              <strong>Ponto 02 · Pista do disco</strong>
+              <strong>Ponto 2: Pista do disco</strong>
               <span id="desc-02">Leitura de empenamento lateral e espessura mínima gravada na borda.</span>
             </button>
           </div>
@@ -211,19 +212,19 @@
     </div>
     <div class="steps-grid">
       <article class="step-box">
-        <div class="step-num">ETAPA 01 / ESCUTA E PROVA DE RODAGEM</div>
+        <div class="step-num">Etapa 1: escuta e prova de rodagem</div>
         <h3>Reprodução do sintoma</h3>
         <p>Registramos em ficha aberta a velocidade, a temperatura do motor e o tipo de piso em que o ruído, vibração ou aviso ocorre. O motorista acompanha o apontamento inicial.</p>
         <p class="step-meta">Entregável: Ficha de entrada numerada</p>
       </article>
       <article class="step-box">
-        <div class="step-num">ETAPA 02 / MEDIÇÃO COMPARATIVA</div>
+        <div class="step-num">Etapa 2: medição comparativa</div>
         <h3>Instrumento antes de palpite</h3>
         <p>Usamos paquímetro, relógio comparador, teste de queda de tensão e leitura de parâmetros em tempo real. Cada número medido é comparado com a faixa nominal do fabricante.</p>
         <p class="step-meta">Entregável: Prancha com medidas 01 e 02</p>
       </article>
       <article class="step-box">
-        <div class="step-num">ETAPA 03 / APROVAÇÃO POR PRIORIDADE</div>
+        <div class="step-num">Etapa 3: aprovação por prioridade</div>
         <h3>O que é urgente e o que pode esperar</h3>
         <p>Separamos o orçamento em itens de segurança imediata e itens de acompanhamento preventivo para os próximos meses, sem venda casada nem troca por tentativa.</p>
         <p class="step-meta">Entregável: Laudo claro + peças trocadas separadas</p>
@@ -249,19 +250,19 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>01 / Freio</strong></td>
+            <td><strong>Freio</strong></td>
             <td>Espessura de pastilha e disco, ponto de ebulição do fluido e curso de retorno das pinças.</td>
             <td>Acima da marca mínima em milímetros, desgaste simétrico e umidade do fluido abaixo de 1,5%.</td>
             <td>Sulco profundo, espessura abaixo do limite gravado no rotor ou contaminação higroscópica do fluido.</td>
           </tr>
           <tr>
-            <td><strong>02 / Suspensão</strong></td>
+            <td><strong>Suspensão</strong></td>
             <td>Folga axial de pivôs e terminais, integridade de coifas, buchas de bandeja e estanqueidade de amortecedores.</td>
             <td>Borracha íntegra sem rasgo estrutural e amortecimento firme sem suor de óleo na haste.</td>
             <td>Folga perceptível na alavanca de inspeção, batente esfarelado ou perda de pressão hidráulica.</td>
           </tr>
           <tr>
-            <td><strong>03 / Elétrica</strong></td>
+            <td><strong>Elétrica</strong></td>
             <td>Tensão em repouso, queda na partida, ondulação (ripple) do alternador e consumo parasitário em espera.</td>
             <td>Bateria acima de 12,4V em repouso, carga estável entre 13,8V e 14,4V e fuga inferior a 50 mA.</td>
             <td>Queda abaixo de 9,8V no arranque, oscilação de regulador ou chicote com resistência elevada no aterramento.</td>
@@ -277,20 +278,20 @@
         <p class="serial">Ficha de bancada / seção 04</p>
         <h2 id="titulo-agenda">Monte sua ficha de pré-diagnóstico</h2>
         <p class="prose">Preencha os sintomas observados para gerar uma pauta técnica estruturada antes de levar o veículo. Nenhum dado sai do seu navegador.</p>
-        <p class="muted">Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real).</p>
+        <p class="muted">Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.</p>
       </div>
       <form class="fase-form" id="fase-form" novalidate>
         <div class="field-row">
           <label for="fase-sistema">Sistema principal a investigar</label>
           <select id="fase-sistema" name="sistema">
-            <option value="01 / Freio (pedal, ruído ou vibração)">01 / Freio (pedal, ruído ou vibração)</option>
-            <option value="02 / Suspensão (impacto seco, direção puxando)">02 / Suspensão (impacto seco, direção puxando)</option>
-            <option value="03 / Elétrica (partida lenta, luz de bateria/injeção)">03 / Elétrica (partida lenta, luz de bateria/injeção)</option>
+            <option value="Freio (pedal, ruído ou vibração)">Freio (pedal, ruído ou vibração)</option>
+            <option value="Suspensão (impacto seco, direção puxando)">Suspensão (impacto seco, direção puxando)</option>
+            <option value="Elétrica (partida lenta, luz de bateria/injeção)">Elétrica (partida lenta, luz de bateria/injeção)</option>
           </select>
         </div>
         <div class="field-row">
           <label for="fase-veiculo">Modelo, ano e quilometragem aproximada</label>
-          <input id="fase-veiculo" name="veiculo" type="text" placeholder="Ex.: Hatch 1.6 · 2019 · 68.000 km">
+          <input id="fase-veiculo" name="veiculo" type="text" placeholder="Ex.: Hatch 1.6, 2019, 68.000 km">
         </div>
         <div class="field-row">
           <label for="fase-condicao">Em que condição o sintoma aparece?</label>
@@ -309,8 +310,8 @@
           <button type="submit" class="btn-primary">Gerar pauta técnica local</button>
           <button type="button" id="fase-copy" class="btn-secondary">Copiar ficha</button>
         </div>
-        <pre id="fase-output" class="fase-output" aria-live="polite">PAUTA TÉCNICA #001 · FASE MECÂNICA (SIMULAÇÃO LOCAL)
-Sistema: 01 / Freio (pedal, ruído ou vibração)
+        <pre id="fase-output" class="fase-output" aria-live="polite">Pauta técnica 001, Fase Mecânica (simulação local)
+Sistema: Freio (pedal, ruído ou vibração)
 Condição: Na primeira partida da manhã (motor frio)
 Protocolo: Medir Ponto 01 e Ponto 02 antes de orçar componentes.</pre>
       </form>
@@ -318,7 +319,7 @@ Protocolo: Medir Ponto 01 e Ponto 02 antes de orçar componentes.</pre>
   </section>
 
   <footer>
-    Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real).
+    Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.
     <noscript> JavaScript desligado: a composição e as seções técnicas permanecem visíveis; a alternância dinâmica e o zoom suave requerem scripts.</noscript>
   </footer>
 </body>

@@ -913,3 +913,4 @@ html.js-motion .reveal.is-visible {
     transition-duration: 0.01ms !important;
   }
 }
+html { overflow-x: clip; }

@@ -188,8 +188,6 @@
 .fase-v2 .foco-label {
   font-size: 12px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .fase-v2 .foco-readout {
@@ -382,7 +380,6 @@
   font-family: Bahnschrift, "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   margin-bottom: 10px;
 }
 
@@ -768,3 +765,7 @@
   transition: none !important;
   animation: none !important;
 }
+
+.fase-v2 .foco-label, .fase-v2 .step-num { text-transform: none; letter-spacing: 0; }
+html, body { overflow-x: clip; }
+.fase-v2 h1, .fase-v2 h2 { text-wrap: balance; }

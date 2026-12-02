@@ -1,4 +1,4 @@
-/* Fase mecanica · Exemplar v2 · Coreografia intencional via requestAnimationFrame + Modo Estatico */
+/* Fase Mecânica: Coreografia intencional via requestAnimationFrame + Modo Estatico */
 (() => {
   const svg = document.getElementById('fase-svg');
   const progressFill = document.getElementById('reading-progress-fill');
@@ -18,12 +18,12 @@
   const systems = {
     freio: {
       title: 'Freio',
-      sheet: 'Prancha conceitual 001 / Freio',
+      sheet: 'Freio',
       svgId: 'svg-freio',
       summary: 'A frenagem começa no pedal e depende da folga entre pinça (01) e disco ventilado (02). Medimos espessura em milímetros antes de sugerir troca.',
-      c01Title: 'Ponto 01 · Pinça e pastilhas',
+      c01Title: 'Ponto 1: Pinça e pastilhas',
       c01Desc: 'Verifica-se o desgaste par a par e o recuo livre do êmbolo hidráulico.',
-      c02Title: 'Ponto 02 · Pista do disco',
+      c02Title: 'Ponto 2: Pista do disco',
       c02Desc: 'Leitura de empenamento lateral e espessura mínima gravada na borda.',
       cameras: {
         todos: { x: 0, y: 0, w: 700, h: 400, rx: 350, ry: 195, ro: 0.18 },
@@ -33,12 +33,12 @@
     },
     suspensao: {
       title: 'Suspensão',
-      sheet: 'Prancha conceitual 002 / Suspensão',
+      sheet: 'Suspensão',
       svgId: 'svg-suspensao',
       summary: 'Estabilidade e silêncio dependem da ação conjunta entre torre/mola (01) e bandeja com buchas (02). Inspecionamos folgas com alavanca na bancada.',
-      c01Title: 'Ponto 01 · Mola, coxim e amortecedor',
+      c01Title: 'Ponto 1: Mola, coxim e amortecedor',
       c01Desc: 'Avaliamos estanqueidade hidráulica na haste e apoio de borracha no coxim superior.',
-      c02Title: 'Ponto 02 · Bandeja, bucha e pivô',
+      c02Title: 'Ponto 2: Bandeja, bucha e pivô',
       c02Desc: 'Checagem de rasgo estrutural nas buchas e folga axial no pivô de sustentação.',
       cameras: {
         todos: { x: 0, y: 0, w: 700, h: 400, rx: 350, ry: 195, ro: 0.18 },
@@ -48,12 +48,12 @@
     },
     eletrica: {
       title: 'Elétrica',
-      sheet: 'Prancha conceitual 003 / Elétrica',
+      sheet: 'Elétrica',
       svgId: 'svg-eletrica',
       summary: 'Antes de condenar bateria ou sensor, medimos a linha de carga 14V (01) e a integridade de aterramento e sinais da malha (02).',
-      c01Title: 'Ponto 01 · Bateria e linha de carga',
+      c01Title: 'Ponto 1: Bateria e linha de carga',
       c01Desc: 'Teste de queda de tensão no arranque e regulação do alternador sob carga.',
-      c02Title: 'Ponto 02 · Sensores e aterramento',
+      c02Title: 'Ponto 2: Sensores e aterramento',
       c02Desc: 'Leitura comparativa de parâmetros ativos e resistência dos pontos de massa.',
       cameras: {
         todos: { x: 0, y: 0, w: 700, h: 400, rx: 350, ry: 195, ro: 0.18 },
@@ -154,7 +154,7 @@
     document.body.setAttribute('data-motion', stat ? 'static' : 'dynamic');
     if (motionToggle) {
       motionToggle.setAttribute('aria-pressed', String(stat));
-      motionToggle.textContent = stat ? 'Modo estático: ativo' : 'Modo estático: desligado';
+      motionToggle.textContent = stat ? 'Retomar animação' : 'Pausar animação';
     }
     scheduleFrame();
   };
@@ -219,16 +219,16 @@
     }
     const labelPoint = currentPoint === 'todos' ? 'Conjunto' : 'Ponto ' + currentPoint;
     if (zoomReadout) {
-      zoomReadout.textContent = 'Vista ' + zoomPct + '% · ' + labelPoint;
+      zoomReadout.textContent = 'Vista ' + zoomPct + '%: ' + labelPoint;
     }
     if (currentPoint === '01') {
-      if (tagEl) tagEl.textContent = 'Foco ativo · Ponto 01';
+      if (tagEl) tagEl.textContent = 'Foco no ponto 1';
       if (resultEl) resultEl.textContent = info.c01Title + ': ' + info.c01Desc;
     } else if (currentPoint === '02') {
-      if (tagEl) tagEl.textContent = 'Foco ativo · Ponto 02';
+      if (tagEl) tagEl.textContent = 'Foco no ponto 2';
       if (resultEl) resultEl.textContent = info.c02Title + ': ' + info.c02Desc;
     } else {
-      if (tagEl) tagEl.textContent = 'Leitura do conjunto · 01 e 02';
+      if (tagEl) tagEl.textContent = 'Leitura do conjunto';
       if (resultEl) resultEl.textContent = info.summary;
     }
   };
@@ -338,7 +338,7 @@
     const cond = document.getElementById('fase-condicao').value;
     const rel = document.getElementById('fase-relato').value.trim() || 'Sem observação adicional.';
     return [
-      'PAUTA TÉCNICA #001 · FASE MECÂNICA (SIMULAÇÃO LOCAL)',
+      'Pauta técnica 001, Fase Mecânica (simulação local)',
       'Sistema: ' + sis,
       'Veículo: ' + vei,
       'Condição relatada: ' + cond,
