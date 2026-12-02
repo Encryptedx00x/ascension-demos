@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Térmica 04 | Mapa Térmico de Motor e Arrefecimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" data-thermal-state="cruise">
+  <div class="thermal-stage" id="thermal-stage" aria-hidden="true">
+    <canvas id="thermal-canvas"></canvas>
+    <div class="thermal-fallback" id="thermal-fallback"></div>
+    <div class="thermal-vignette"></div>
+  </div>
+
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="Térmica 04 Início">
+      <span class="brand-mark">TÉRMICA <strong class="tabular">04</strong></span>
+      <span class="brand-sub">Arrefecimento e diagnóstico térmico</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#regimes">Estados térmicos</a>
+      <a href="#checagem">No box</a>
+      <a href="#triagem" class="nav-cta">Triagem rápida</a>
+    </nav>
+  </header>
+
+  <main class="page-flow">
+    <section class="hero-band" id="abertura" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Mapa térmico em tempo real · Mova o cursor ou toque na tela</p>
+          <h1 id="hero-title">O que o calor do seu motor tenta avisar antes de ferver.</h1>
+          <p class="lead">
+            Quase toda pane de arrefecimento dá sinais silenciosos semanas antes da luz vermelha acender no painel. Alterne entre os 3 estados abaixo para ver como o calor circula e quando vale parar no box.
+          </p>
+          <div class="hero-actions">
+            <a href="#triagem" class="btn-primary">Fazer triagem do meu carro</a>
+            <a href="#regimes" class="btn-ghost">Entender os 3 estados</a>
+          </div>
+        </div>
+
+        <aside class="thermal-readout" aria-live="polite">
+          <div class="readout-top">
+            <span class="readout-label" id="active-state-label">Cruzeiro estável</span>
+            <span class="readout-probe tabular" id="probe-readout">Sonda: 90 °C</span>
+          </div>
+          <div class="readout-temp tabular" id="active-temp">90 °C</div>
+          <p class="readout-human" id="active-human-summary">
+            Válvula termostática aberta na medida certa. O calor sai do bloco, cruza o radiador e mantém o motor leve, econômico e silencioso.
+          </p>
+          <dl class="readout-meta">
+            <div>
+              <dt>No painel</dt>
+              <dd id="active-dash">Ponteiro cravado no meio</dd>
+            </div>
+            <div>
+              <dt>Ação recomendada</dt>
+              <dd id="active-action">Manter revisão anual do aditivo</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="regimes-band" id="regimes" aria-labelledby="regimes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 · Leitura traduzida para quem dirige</p>
+          <h2 id="regimes-title">Três temperaturas que definem a saúde do motor.</h2>
+        </div>
+
+        <div class="regimes-list">
+          <article class="regime-row" data-regime-card="cold">
+            <div class="regime-temp-col">
+              <span class="regime-temp tabular">42 °C</span>
+              <span class="regime-name">Partida a frio</span>
+            </div>
+            <div class="regime-body">
+              <h3>Aquecimento controlado nos primeiros minutos.</h3>
+              <p>
+                Logo ao girar a chave, a válvula termostática fica fechada de propósito para o motor atingir a temperatura ideal rápido. Se o carro demora demais para esquentar ou consome mais combustível na estrada, a válvula pode estar travada aberta.
+              </p>
+              <button type="button" class="inline-state-btn" data-select-state="cold">Visualizar 42 °C no mapa térmico</button>
+            </div>
+          </article>
+
+          <article class="regime-row is-active" data-regime-card="cruise">
+            <div class="regime-temp-col">
+              <span class="regime-temp tabular">90 °C</span>
+              <span class="regime-name">Cruzeiro estável</span>
+            </div>
+            <div class="regime-body">
+              <h3>Troca de calor equilibrada entre bloco e radiador.</h3>
+              <p>
+                É a zona de trabalho ideal. A bomba d'água empurra o fluido com aditivo na proporção correta, a ventoinha entra apenas em ciclos curtos no trânsito lento e as mangueiras trabalham sob pressão segura.
+              </p>
+              <button type="button" class="inline-state-btn" data-select-state="cruise">Visualizar 90 °C no mapa térmico</button>
+            </div>
+          </article>
+
+          <article class="regime-row" data-regime-card="alert">
+            <div class="regime-temp-col">
+              <span class="regime-temp tabular">112 °C</span>
+              <span class="regime-name">Alerta de arrefecimento</span>
+            </div>
+            <div class="regime-body">
+              <h3>Calor preso no cabeçote exige parada preventiva.</h3>
+              <p>
+                Quando falta fluxo, o radiador entope ou surge microvazamento na tampa, o calor se concentra no cabeçote. Rodar "só mais um pouco" até casa é o que transforma um reparo simples de mangueira ou válvula em retífica cara.
+              </p>
+              <button type="button" class="inline-state-btn" data-select-state="alert">Visualizar 112 °C no mapa térmico</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkup-band" id="checagem" aria-labelledby="checagem-title">
+      <div class="wrap checkup-grid">
+        <div class="checkup-intro">
+          <p class="eyebrow">02 · Diagnóstico sem adivinhação</p>
+          <h2 id="checagem-title">Quatro medições antes de trocar qualquer peça.</h2>
+          <p class="body-copy">
+            Em vez de condenar radiador ou cabeçote no chute, medimos o circuito inteiro com o carro frio e quente e mostramos os números antes da sua aprovação.
+          </p>
+        </div>
+
+        <ol class="checkup-steps">
+          <li>
+            <span class="step-num tabular">01</span>
+            <div>
+              <h3>Leitura termográfica de mangueiras e colmeia</h3>
+              <p>Identificamos zonas frias no radiador que denunciam entupimento interno ou circulação travada.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num tabular">02</span>
+            <div>
+              <h3>Teste de estanqueidade com bomba de pressão</h3>
+              <p>Revela microvazamentos em abraçadeiras, reservatório e bomba d'água que evaporam antes de pingar no chão.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num tabular">03</span>
+            <div>
+              <h3>Refratômetro no fluido e tampa calibrada</h3>
+              <p>Confere a concentração real de etilenoglicol e se a tampa segura a pressão correta sem ferver cedo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num tabular">04</span>
+            <div>
+              <h3>Ciclo real da válvula e dos estágios da ventoinha</h3>
+              <p>Acompanhamos no scanner a temperatura exata de abertura da válvula e o acionamento do eletroventilador.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="triage-band" id="triagem" aria-labelledby="triagem-title">
+      <div class="wrap triage-grid">
+        <div class="triage-intro">
+          <p class="eyebrow">03 · Triagem rápida e horário no box</p>
+          <h2 id="triagem-title">Conte o sinal que o seu carro deu e veja a prioridade.</h2>
+          <p class="body-copy">
+            Escolha o sintoma mais parecido com o que você notou. Montamos uma orientação imediata e o resumo pronto para agendar seu diagnóstico térmico.
+          </p>
+          <div class="urgency-box" id="urgency-box" aria-live="polite">
+            <span class="urgency-kicker" id="urgency-level">Prioridade moderada</span>
+            <p id="urgency-advice">Evite trânsito pesado até a revisão. Se o ponteiro passar de 3/4, encoste em local seguro e desligue o motor.</p>
+          </div>
+        </div>
+
+        <form class="triage-form" id="triage-form" onsubmit="return false">
+          <div class="field-group">
+            <label for="symptom-select">O que você notou no carro?</label>
+            <select id="symptom-select">
+              <option value="rising" selected>Ponteiro subindo no trânsito ou na subida</option>
+              <option value="level">Nível do reservatório baixando toda semana</option>
+              <option value="fan">Ventoinha disparando direto ou muito alta</option>
+              <option value="cold">Motor demora para aquecer ou cai na estrada</option>
+              <option value="preventive">Revisão preventiva antes de viajar</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="car-model">Modelo e ano do veículo</label>
+              <input id="car-model" type="text" placeholder="Ex.: Onix 2020 ou Corolla 2019">
+            </div>
+            <div class="field-group">
+              <label for="preferred-period">Melhor período</label>
+              <select id="preferred-period">
+                <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                <option value="Tarde (13h30 às 17h30)">Tarde (13h30 às 17h30)</option>
+                <option value="Primeiro horário disponível">Primeiro horário disponível</option>
+              </select>
+            </div>
+          </div>
+
+          <output id="triage-summary" class="triage-summary" aria-live="polite"></output>
+
+          <div class="triage-actions">
+            <button type="button" id="copy-triage" class="btn-primary">Copiar resumo da triagem</button>
+            <a href="#top" class="btn-ghost">Voltar ao mapa térmico</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Térmica 04 · Diagnóstico de arrefecimento e motor com hora marcada.</span>
+      <span>Demonstração local em WebGL/GLSL (sem envio externo de dados).</span>
+    </div>
+  </footer>
+
+  <nav class="thermal-dock" aria-label="Seletor de estado térmico do motor">
+    <div class="wrap dock-inner">
+      <div class="dock-buttons" role="tablist" aria-label="Estados térmicos do motor">
+        <button type="button" role="tab" class="state-btn" data-state="cold" aria-selected="false">
+          <span class="state-temp tabular">42 °C</span>
+          <span class="state-title">Partida a frio</span>
+        </button>
+        <button type="button" role="tab" class="state-btn" data-state="cruise" aria-selected="true">
+          <span class="state-temp tabular">90 °C</span>
+          <span class="state-title">Cruzeiro estável</span>
+        </button>
+        <button type="button" role="tab" class="state-btn" data-state="alert" aria-selected="false">
+          <span class="state-temp tabular">112 °C</span>
+          <span class="state-title">Alerta térmico</span>
+        </button>
+      </div>
+      <span class="dock-note" id="dock-note">Fluxo laminar equilibrado · radiador trocando calor</span>
+    </div>
+  </nav>
+
+  <script src="shader-app.js" defer></script>
+</body>
+</html>

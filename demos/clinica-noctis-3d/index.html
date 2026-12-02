@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Rafael Monteiro · Clínica Noctis | Urologia Clínica e Cirúrgica em Costa Sul</title>
+  <meta name="description" content="Consultório de Urologia do Dr. Rafael Monteiro · Clínica Noctis na Av. Horizonte, 850, Distrito Sul. Precisão diagnóstica, endourologia e atendimento reservado.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <canvas id="sculpture-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#topo" aria-label="Dr. Rafael Monteiro · Clínica Noctis, voltar ao início">
+      <span class="brand-name">Dr. Rafael Monteiro · Clínica Noctis</span>
+      <span class="brand-sub">Urologia · Distrito Sul, Costa Sul</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#atuacao">Especialidade</a>
+      <a href="#consultorio">O Consultório</a>
+      <a href="#contato">Agendamento</a>
+      <a class="nav-cta" href="#contato">(00) 0000-0000</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero-stage" id="topo" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Urologia Clínica e Cirúrgica · Costa Sul</p>
+          <h1 id="hero-title">
+            Precisão clínica em <em>urologia</em>, conduzida com reserva e rigor.
+          </h1>
+          <p class="hero-lead">
+            Diagnóstico detalhado de cálculos renais, saúde prostática e acompanhamento preventivo em atendimento individualizado na Av. Horizonte, Distrito Sul.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#contato">Preparar contato com a recepção</a>
+            <a class="btn-ghost" href="#contato">Ligar (00) 0000-0000</a>
+          </div>
+
+          <dl class="hero-facts">
+            <div>
+              <dt>Consultório</dt>
+              <dd>Av. Horizonte, 850 · Distrito Sul</dd>
+            </div>
+            <div>
+              <dt>Telefone da recepção</dt>
+              <dd>(00) 0000-0000</dd>
+            </div>
+            <div>
+              <dt>Formato</dt>
+              <dd>Consulta presencial com hora marcada</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-sculpture-note" aria-label="Nota visual interativa">
+          <span class="note-index">01 · Escultura óptica 3D</span>
+          <p>
+            A forma tridimensional ao fundo responde de maneira suave ao deslocamento da página e à área clínica selecionada abaixo.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="exhibition-band" id="atuacao" aria-labelledby="atuacao-title">
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <p class="section-kicker">Áreas de atuação</p>
+          <h2 id="atuacao-title">Quatro frentes de cuidado urológico sob rigor diagnóstico.</h2>
+          <p>
+            Selecione uma frente clínica para visualizar o foco da avaliação, os exames que costumam apoiar o diagnóstico e ajustar o estudo óptico ao fundo.
+          </p>
+        </div>
+
+        <div class="chapters-shell reveal">
+          <div class="chapters-list" role="tablist" aria-label="Áreas de atuação em urologia">
+            <button type="button" class="chapter-btn is-active" role="tab" aria-selected="true" data-chapter="0">
+              <span class="chapter-num">01</span>
+              <span class="chapter-label">Diagnóstico urológico de precisão</span>
+            </button>
+            <button type="button" class="chapter-btn" role="tab" aria-selected="false" data-chapter="1">
+              <span class="chapter-num">02</span>
+              <span class="chapter-label">Cálculos renais e endourologia</span>
+            </button>
+            <button type="button" class="chapter-btn" role="tab" aria-selected="false" data-chapter="2">
+              <span class="chapter-num">03</span>
+              <span class="chapter-label">Saúde prostática e fluxo urinário</span>
+            </button>
+            <button type="button" class="chapter-btn" role="tab" aria-selected="false" data-chapter="3">
+              <span class="chapter-num">04</span>
+              <span class="chapter-label">Check-up urológico preventivo</span>
+            </button>
+          </div>
+
+          <article class="chapter-stage" id="chapter-panel" role="tabpanel" aria-live="polite">
+            <div class="stage-meta">
+              <span class="stage-num" id="stage-num">01</span>
+              <span class="stage-tag" id="stage-tag">Investigação clínica</span>
+            </div>
+            <h3 id="stage-title">Diagnóstico urológico de precisão</h3>
+            <p class="stage-desc" id="stage-desc">
+              Avaliação criteriosa de sintomas urinários, alterações em exames de imagem ou laboratoriais e segundas opiniões urológicas, com correlação direta entre clínica e imagem antes de qualquer conduta.
+            </p>
+
+            <div class="stage-columns">
+              <div>
+                <h4>Foco da consulta</h4>
+                <p id="stage-focus">
+                  Revisão detalhada do histórico clínico, sintomas atuais e medicações em uso, buscando clareza diagnóstica sem exames redundantes.
+                </p>
+              </div>
+              <div>
+                <h4>O que ajuda trazer</h4>
+                <p id="stage-prep">
+                  Laudos e imagens recentes (ultrassom, tomografia ou ressonância) e exames de sangue anteriores, caso já possua.
+                </p>
+              </div>
+            </div>
+
+            <div class="stage-footer">
+              <button type="button" class="btn-outline" id="chapter-to-contact">
+                Usar este foco no agendamento
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-band" id="consultorio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <figure class="studio-figure reveal">
+          <div class="studio-frame">
+            <img src="assets/estudio-chiaroscuro.jpg" alt="Ambiente arquitetônico reservado em pedra escura e madeira nogueira com iluminação natural lateral" width="1376" height="768" loading="eager">
+          </div>
+          <figcaption>Atendimento presencial reservado na Av. Horizonte, 850, Distrito Sul.</figcaption>
+        </figure>
+
+        <div class="studio-copy reveal">
+          <p class="section-kicker">O Consultório</p>
+          <h2 id="studio-title">Silêncio arquitetônico e tempo dedicado a cada decisão médica.</h2>
+          <p>
+            A consulta urológica exige privacidade real e explicação sem pressa. Cada etapa é conduzida com clareza: da leitura conjunta de exames ao plano terapêutico conservador ou cirúrgico proporcional ao quadro.
+          </p>
+
+          <ol class="studio-pillars">
+            <li>
+              <span class="pillar-idx">I</span>
+              <div>
+                <h3>Escuta sem interrupções</h3>
+                <p>Leitura completa dos sintomas, rotina e histórico familiar em ambiente reservado.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-idx">II</span>
+              <div>
+                <h3>Clareza antes da conduta</h3>
+                <p>Explicação objetiva das opções de acompanhamento clínico, medicamentoso ou cirúrgico.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-idx">III</span>
+              <div>
+                <h3>Acesso direto no Distrito Sul</h3>
+                <p>Localização estratégica na Av. Horizonte, facilitando deslocamento de Costa Sul e Região Sul.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contato" aria-labelledby="contato-title">
+      <div class="wrap contact-grid">
+        <div class="contact-builder reveal">
+          <p class="section-kicker">Agendamento direto</p>
+          <h2 id="contato-title">Organize seu pedido antes de ligar para a recepção.</h2>
+          <p>
+            Selecione os três itens abaixo para montar um resumo objetivo. Assim você informa apenas o necessário ao telefonar para <strong>(00) 0000-0000</strong>, com total discrição.
+          </p>
+
+          <div class="builder-groups">
+            <fieldset class="choice-group">
+              <legend>1. Motivo da consulta</legend>
+              <div class="choice-row" data-group="motif">
+                <button type="button" class="choice-btn is-selected" data-value="Diagnóstico urológico de precisão">Diagnóstico urológico</button>
+                <button type="button" class="choice-btn" data-value="Cálculos renais e endourologia">Cálculos renais</button>
+                <button type="button" class="choice-btn" data-value="Saúde prostática e fluxo urinário">Saúde prostática</button>
+                <button type="button" class="choice-btn" data-value="Check-up urológico preventivo">Check-up preventivo</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>2. Natureza do atendimento</legend>
+              <div class="choice-row" data-group="visit">
+                <button type="button" class="choice-btn is-selected" data-value="Primeira consulta">Primeira consulta</button>
+                <button type="button" class="choice-btn" data-value="Retorno com exames">Retorno com exames</button>
+                <button type="button" class="choice-btn" data-value="Avaliação prioritária por sintoma recente">Avaliação prioritária</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>3. Turno de preferência</legend>
+              <div class="choice-row" data-group="shift">
+                <button type="button" class="choice-btn is-selected" data-value="Manhã">Manhã</button>
+                <button type="button" class="choice-btn" data-value="Tarde">Tarde</button>
+                <button type="button" class="choice-btn" data-value="Primeiro horário disponível">Primeiro horário disponível</button>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <aside class="contact-card reveal" aria-label="Resumo para a recepção">
+          <p class="card-kicker">Resumo pronto para o contato</p>
+          <blockquote id="brief-output">
+            Olá, recepção do Dr. Rafael Monteiro · Clínica Noctis. Gostaria de consultar disponibilidade para primeira consulta em urologia (Diagnóstico urológico de precisão), preferencialmente no turno: Manhã.
+          </blockquote>
+          <p class="card-privacy">
+            Nenhum dado pessoal é salvo ou enviado por este site. Use o resumo como apoio ao ligar ou copie o texto.
+          </p>
+
+          <div class="card-actions">
+            <a class="btn-primary" href="#contato">Ligar para (00) 0000-0000</a>
+            <button type="button" class="btn-ghost" id="copy-brief-btn">Copiar resumo</button>
+          </div>
+
+          <dl class="location-meta">
+            <div>
+              <dt>Endereço</dt>
+              <dd>Av. Horizonte, 850 · Distrito Sul (Endereço fictício)</dd>
+            </div>
+            <div>
+              <dt>Recepção e horários</dt>
+              <dd>Confirmados diretamente pelo telefone (00) 0000-0000</dd>
+            </div>
+          </dl>
+
+          <div class="location-links">
+            <a class="link-editorial" href="#contato" target="_blank" rel="noopener noreferrer">
+              Abrir rota no Google Maps
+            </a>
+            <a class="link-editorial" href="#topo">Voltar ao topo</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Dr. Rafael Monteiro · Clínica Noctis · Urologia · Av. Horizonte, 850, Distrito Sul (Endereço fictício).</p>
+      <p>Conteúdo informativo voltado ao paciente; não substitui avaliação médica presencial.</p>
+    </div>
+    <div class="wrap" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);">
+      <p class="ascn-concept-note" style="font-size:12px;opacity:0.72;margin:0;line-height:1.5;">Conceito demonstrativo Ascension Tecnologias (ascn.codes). Marca, contatos e endereço fictícios para demonstração técnica e visual.</p>
+    </div>
+</footer>
+
+  <script src="assets/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Dr. Caio Ventura | Clínica com Triagem Guiada (Demo Conceitual)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F3F6F8;
+      --petrol: #103442;
+      --teal: #2C7A7B;
+      --teal-soft: #E6F4F4;
+      --ink: #122026;
+      --muted: #4A5B63;
+      --line: rgba(16, 52, 66, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.58;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    button, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { text-decoration: none; color: var(--petrol); }
+    .brand strong { display: block; font-size: 1.18rem; }
+    .brand span { font-size: 0.78rem; color: var(--muted); }
+    .cta-top {
+      background: var(--petrol); color: #FFFFFF; text-decoration: none;
+      padding: 10px 16px; border-radius: 8px; font-size: 0.84rem; font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Hero clinico com fotografia conceitual */
+    .clinic-hero {
+      padding: clamp(32px, 5vw, 56px) 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 4vw, 44px);
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--teal-soft); color: var(--petrol);
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 5px 10px; border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .clinic-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.14; color: var(--petrol);
+    }
+    .clinic-hero p { margin: 0 0 20px; color: var(--muted); max-width: 50ch; }
+    .hero-list {
+      list-style: none; margin: 0 0 22px; padding: 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      font-size: 0.88rem;
+    }
+    .hero-list li {
+      background: var(--surface); padding: 10px 12px; border-radius: 8px;
+      font-weight: 600; color: var(--petrol);
+    }
+
+    .photo-card {
+      margin: 0;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .photo-card img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    }
+    .photo-card figcaption {
+      padding: 10px 14px; font-size: 0.76rem; color: var(--muted);
+      background: #FFFFFF;
+    }
+
+    /* Triagem Guiada Interativa em 3 Passos */
+    .triage-band {
+      background: var(--surface);
+      padding: clamp(36px, 5vw, 60px) 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .triage-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .triage-card, .result-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .step-group { margin-bottom: 20px; }
+    .step-label {
+      display: block; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--teal); margin-bottom: 10px;
+    }
+    .opt-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .opt-btn {
+      min-height: 46px; padding: 10px 12px; text-align: left;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: #FFFFFF; color: var(--ink); font-size: 0.86rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn[aria-pressed="true"] {
+      background: var(--petrol); color: #FFFFFF; border-color: var(--petrol);
+    }
+    .select-clean {
+      width: 100%; min-height: 44px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF;
+    }
+
+    .result-card h3 { margin: 0 0 10px; color: var(--petrol); font-size: 1.15rem; }
+    .prep-advice {
+      margin: 0 0 16px; padding: 12px 14px;
+      background: var(--teal-soft); border-radius: 8px;
+      font-size: 0.88rem; color: var(--petrol);
+    }
+    .summary-out {
+      display: block;
+      background: var(--surface); border-radius: 8px; padding: 14px;
+      font-size: 0.84rem; white-space: pre-wrap; margin-bottom: 14px;
+    }
+    .btn-action {
+      width: 100%; min-height: 46px; border: 0; border-radius: 8px;
+      background: var(--teal); color: #FFFFFF; font-weight: 700; cursor: pointer;
+    }
+
+    .foot {
+      padding: 24px 0 36px; font-size: 0.8rem; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .clinic-hero, .triage-grid, .opt-grid, .hero-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="#topo">
+        <strong>Dr. Caio Ventura</strong>
+        <span>Urologia Clínica · Direção Clínica com Triagem Guiada</span>
+      </a>
+      <a class="cta-top" href="#triagem">Iniciar triagem</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="wrap clinic-hero" aria-labelledby="hero-h1">
+      <div>
+        <span class="badge">Atendimento estruturado · Demo Local</span>
+        <h1 id="hero-h1">Triagem prévia clara para uma consulta urológica mais objetiva.</h1>
+        <p>Organize em menos de um minuto o motivo da avaliação e os exames já realizados, recebendo orientações de preparo antes do contato com a recepção.</p>
+        <ul class="hero-list">
+          <li>Cálculos renais e endourologia</li>
+          <li>Saúde prostática</li>
+          <li>Check-up urológico preventivo</li>
+          <li>Segunda opinião clínica</li>
+        </ul>
+      </div>
+
+      <figure class="photo-card">
+        <img src="./assets/estudio-chiaroscuro.jpg" alt="Ambiente de consultório conceitual ilustrativo">
+        <figcaption>Fotografia conceitual, sem pessoas reais.</figcaption>
+      </figure>
+    </section>
+
+    <section class="triage-band" id="triagem" aria-labelledby="triage-h2">
+      <div class="wrap">
+        <h2 id="triage-h2" style="margin:0 0 20px;color:var(--petrol);font-size:1.55rem;">Triagem guiada em 3 passos (100% local)</h2>
+        <div class="triage-grid">
+          <div class="triage-card">
+            <div class="step-group">
+              <span class="step-label">Passo 1 · Motivo principal</span>
+              <div class="opt-grid" role="group" aria-label="Motivo principal da consulta">
+                <button type="button" class="opt-btn" data-reason="Cálculos renais" aria-pressed="true">Cálculos renais</button>
+                <button type="button" class="opt-btn" data-reason="Saúde prostática" aria-pressed="false">Saúde prostática</button>
+                <button type="button" class="opt-btn" data-reason="Check-up preventivo" aria-pressed="false">Check-up preventivo</button>
+                <button type="button" class="opt-btn" data-reason="Segunda opinião" aria-pressed="false">Segunda opinião</button>
+              </div>
+            </div>
+
+            <div class="step-group">
+              <span class="step-label">Passo 2 · Exames recentes</span>
+              <select id="t-exams" class="select-clean" aria-label="Exames recentes">
+                <option value="Tenho exames de imagem ou sangue recentes">Tenho exames de imagem ou sangue recentes</option>
+                <option value="Ainda não realizei exames">Ainda não realizei exames</option>
+                <option value="Trago exames antigos (mais de 1 ano)">Trago exames antigos (mais de 1 ano)</option>
+              </select>
+            </div>
+
+            <div class="step-group" style="margin-bottom:0;">
+              <span class="step-label">Passo 3 · Janela desejada</span>
+              <select id="t-window" class="select-clean" aria-label="Janela desejada">
+                <option value="Próximos 7 dias">Próximos 7 dias</option>
+                <option value="Dentro deste mês">Dentro deste mês</option>
+                <option value="Consulta de rotina sem urgência">Consulta de rotina sem urgência</option>
+              </select>
+            </div>
+          </div>
+
+          <aside class="result-card" aria-live="polite">
+            <h3>Orientação de preparo e resumo local</h3>
+            <p class="prep-advice" id="t-advice">
+              Para avaliação de cálculos renais, traga laudos de ultrassom ou tomografia e exames de urina/creatinina se já tiver.
+            </p>
+            <output id="t-summary" class="summary-out"></output>
+            <button type="button" class="btn-action" id="t-copy">Copiar resumo para a recepção</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Dr. Caio Ventura · Demo Conceitual Clínica com Triagem Guiada.</span>
+    <span>Endereço, CRM/RQE e telefone da recepção: fictícios nesta demonstração. Sem envio externo.</span>
+  </footer>
+
+  <script>
+    (function () {
+      let reason = "Cálculos renais";
+      const advices = {
+        "Cálculos renais": "Para avaliação de cálculos renais, traga laudos de ultrassom ou tomografia e exames de urina/creatinina se já tiver.",
+        "Saúde prostática": "Para saúde prostática, traga exames de PSA anteriores e a lista de medicações de uso contínuo.",
+        "Check-up preventivo": "Para check-up preventivo, não é necessário fazer exames antes da consulta; o médico orienta os pedidos adequados.",
+        "Segunda opinião": "Para segunda opinião, leve todos os laudos, imagens e condutas propostas anteriormente para análise completa."
+      };
+
+      const examsEl = document.getElementById("t-exams");
+      const winEl = document.getElementById("t-window");
+      const adviceEl = document.getElementById("t-advice");
+      const summaryEl = document.getElementById("t-summary");
+      const copyBtn = document.getElementById("t-copy");
+
+      function render() {
+        adviceEl.textContent = advices[reason];
+        summaryEl.textContent =
+          "RESUMO DE TRIAGEM PRÉVIA (GERAÇÃO LOCAL)\n" +
+          "Motivo principal: " + reason + "\n" +
+          "Exames: " + examsEl.value + "\n" +
+          "Janela desejada: " + winEl.value + "\n" +
+          "Canal da recepção: (00) 00000-0000, número fictício";
+      }
+
+      document.querySelectorAll("[data-reason]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          reason = btn.getAttribute("data-reason");
+          document.querySelectorAll("[data-reason]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+          render();
+        });
+      });
+
+      examsEl.addEventListener("change", render);
+      winEl.addEventListener("change", render);
+
+      copyBtn.addEventListener("click", function () {
+        render();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryEl.textContent).then(function () {
+            copyBtn.textContent = "Resumo copiado";
+            setTimeout(function () { copyBtn.textContent = "Copiar resumo para a recepção"; }, 2000);
+          });
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

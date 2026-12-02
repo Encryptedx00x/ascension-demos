@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Lumière | Odontologia em Luz Natural, Litoral Sul</title>
+  <meta name="description" content="Atelier Lumière em Litoral Sul. Monte seu plano de primeira avaliação odontológica na Av. Atlântica, 400. Recepção: (00) 0000-0000.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #f1e9de;
+      --card: #fffdf9;
+      --wine: #7c2d26;
+      --wine-deep: #551d18;
+      --wine-soft: rgba(124, 45, 38, 0.09);
+      --ink: #221b18;
+      --ink-muted: #5d514a;
+      --shadow-soft: 0 18px 46px rgba(54, 30, 22, 0.08), 0 4px 14px rgba(54, 30, 22, 0.04);
+      --shadow-card: 0 10px 28px rgba(54, 30, 22, 0.06), 0 2px 8px rgba(54, 30, 22, 0.03);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--wine);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .shell {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Header sem filetes 1px */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 18px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--wine);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 8px 4px;
+      transition: color 180ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--wine);
+    }
+
+    .nav a.nav-cta {
+      background: var(--wine);
+      color: var(--bg);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(124, 45, 38, 0.22);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .nav a.nav-cta:hover,
+    .nav a.nav-cta:focus-visible {
+      background: var(--wine-deep);
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Editorial com Arco e Gesto Tipografico Monumental */
+    .hero {
+      padding: 28px 0 84px;
+      position: relative;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 16px 0 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-place {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--wine);
+      background: var(--wine-soft);
+      padding: 7px 15px;
+      border-radius: 999px;
+      margin: 0 0 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.2vw, 4.9rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--wine);
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 47ch;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--wine);
+      color: var(--bg);
+      border: none;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      box-shadow: 0 12px 26px rgba(124, 45, 38, 0.24);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--wine-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      border: none;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-soft:hover,
+    .btn-soft:focus-visible {
+      background: #e6dacb;
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-item strong {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Foto em arco arquitetonico + palavra monumental com inversao real de cor */
+    .hero-arch-wrap {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-arch {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 4.65;
+      border-radius: 280px 280px 26px 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #d8cfc3;
+    }
+
+    .hero-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-arch::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 44%;
+      background: linear-gradient(to top, rgba(34, 21, 18, 0.42), transparent);
+      pointer-events: none;
+    }
+
+    /* Camada externa (sobre o fundo porcelana) */
+    .hero-wordmark-outer {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(4.2rem, 10.6vw, 8.8rem);
+      line-height: 0.84;
+      letter-spacing: -0.03em;
+      color: var(--wine);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Camada interna (recortada exatamente dentro do arco em cor invertida) */
+    .hero-wordmark-inner {
+      position: absolute;
+      bottom: -24px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(4.2rem, 10.6vw, 8.8rem);
+      line-height: 0.84;
+      letter-spacing: -0.03em;
+      color: var(--wine);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      text-shadow: 0 6px 24px rgba(34, 21, 18, 0.25);
+    }
+
+    /* Secao 2: Montador Visual de Plano de Avaliacao */
+    .planner-section {
+      background: var(--surface);
+      padding: 96px 0;
+    }
+
+    .planner-head {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .planner-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .planner-head h2 em {
+      font-style: italic;
+      color: var(--wine);
+    }
+
+    .planner-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .desire-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .desire-card {
+      text-align: left;
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .desire-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .desire-card.is-selected {
+      background: var(--wine);
+      color: var(--bg);
+      border-color: var(--wine);
+      box-shadow: 0 14px 30px rgba(124, 45, 38, 0.24);
+    }
+
+    .desire-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .desire-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .desire-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--wine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .desire-card.is-selected .desire-check {
+      background: var(--bg);
+      color: var(--wine);
+    }
+
+    .desire-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .desire-card.is-selected .desire-desc {
+      color: rgba(250, 246, 240, 0.86);
+    }
+
+    .desire-time {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--wine);
+    }
+
+    .desire-card.is-selected .desire-time {
+      color: #f3d7cf;
+    }
+
+    .period-wrap {
+      margin-top: 26px;
+    }
+
+    .period-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .period-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .period-pill {
+      background: var(--card);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-card);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .period-pill.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Painel resumo vivo */
+    .summary-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 96px;
+    }
+
+    .summary-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .metric-big {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      font-weight: 500;
+      line-height: 0.9;
+      color: var(--wine);
+    }
+
+    .metric-big small {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .metric-time {
+      background: var(--surface);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      min-height: 36px;
+    }
+
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--wine-soft);
+      color: var(--wine-deep);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: none;
+    }
+
+    .summary-preview {
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .summary-preview-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--wine);
+      margin-bottom: 8px;
+    }
+
+    .summary-preview p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-actions .btn-primary,
+    .summary-actions .btn-soft {
+      width: 100%;
+    }
+
+    .copy-feedback {
+      min-height: 22px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--wine);
+      text-align: center;
+      margin: 4px 0 0;
+    }
+
+    /* Secao 3: Galeria do Espaco em Litoral Sul */
+    .space-section {
+      padding: 96px 0;
+      background: var(--bg);
+    }
+
+    .space-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .space-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.02;
+      margin: 0;
+      max-width: 16ch;
+    }
+
+    .space-head p {
+      max-width: 44ch;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .space-mosaic {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .space-figure {
+      margin: 0;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .space-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      object-fit: cover;
+    }
+
+    .space-figure figcaption {
+      padding: 20px 24px 22px;
+    }
+
+    .space-figure strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .space-figure span {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .space-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Secao 4: Fechamento em bloco vinho profundo */
+    .closing-section {
+      background: var(--wine-deep);
+      color: var(--bg);
+      padding: 84px 0 64px;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 44px;
+      align-items: end;
+    }
+
+    .closing-grid h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 0 0 18px;
+    }
+
+    .closing-grid h2 em {
+      font-style: italic;
+      color: #f0c9bc;
+    }
+
+    .closing-lead {
+      color: rgba(250, 246, 240, 0.84);
+      max-width: 46ch;
+      margin: 0 0 28px;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--wine-deep);
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .btn-light:hover,
+    .btn-light:focus-visible {
+      background: #faf8f4;
+      transform: translateY(-2px);
+    }
+
+    .closing-details {
+      background: rgba(250, 246, 240, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .closing-row span {
+      display: block;
+      font-size: 0.8rem;
+      color: #f0c9bc;
+      margin-bottom: 3px;
+    }
+
+    .closing-row strong,
+    .closing-row a {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--bg);
+    }
+
+    .footer-note {
+      margin-top: 48px;
+      font-size: 0.82rem;
+      color: rgba(250, 246, 240, 0.64);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsividade tablet e mobile */
+    @media (max-width: 960px) {
+      .hero-stage,
+      .planner-grid,
+      .space-mosaic,
+      .closing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 8px 0 12px;
+      }
+
+      .hero-arch-wrap {
+        justify-content: center;
+      }
+
+      .hero-arch {
+        max-width: 480px;
+        aspect-ratio: 4 / 4.2;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .topbar {
+        padding: 14px 0;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .nav a {
+        font-size: 0.86rem;
+        padding: 10px 2px;
+      }
+
+      .nav a.nav-cta {
+        padding: 10px 16px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        padding: 16px 0 60px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.55rem, 11vw, 3.3rem);
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-soft {
+        width: 100%;
+      }
+
+      .hero-wordmark-outer,
+      .hero-wordmark-inner {
+        font-size: clamp(3.3rem, 16.5vw, 4.8rem);
+        bottom: -14px;
+      }
+
+      .planner-section,
+      .space-section {
+        padding: 64px 0;
+      }
+
+      .desire-list {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Atelier Lumière, início">
+        <span class="brand-name">Atelier Lumière</span>
+        <span class="brand-sub">Litoral Sul</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#avaliacao">Montar avaliação</a>
+        <a href="#espaco">O espaço</a>
+        <a href="#contato">Contato</a>
+        <a class="nav-cta" href="#avaliacao">(00) 0000-0000</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-heading">
+      <div class="shell hero-stage" id="hero-stage">
+        <div class="hero-copy">
+          <p class="hero-place">Av. Atlântica, 400 · Litoral Sul</p>
+          <h1 class="hero-title" id="hero-heading">
+            Sorriso planejado
+            <em>em luz natural.</em>
+          </h1>
+          <p class="hero-lead">
+            Odontologia estética, reabilitação e prevenção em Litoral Sul. Horário reservado sem pressa para ouvir o que você busca e construir um plano claro desde a primeira conversa.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#avaliacao">Montar minha avaliação</a>
+            <a class="btn-soft" href="#espaco">Conhecer o espaço</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span>Recepção direta</span>
+              <strong><a href="#avaliacao">(00) 0000-0000</a></strong>
+            </div>
+            <div class="meta-item">
+              <span>Instagram oficial</span>
+              <strong><a href="#avaliacao" target="_blank" rel="noopener noreferrer">@atelierlumiere.demo</a></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-arch-wrap">
+          <figure class="hero-arch" id="hero-arch">
+            <img src="assets/galeria-luz-mar.jpg" alt="Ambiente claro da Atelier Lumière em Litoral Sul com pedra natural e luz suave" width="1376" height="768" loading="eager">
+            <span class="hero-wordmark-inner" id="wordmark-inner" aria-hidden="true">Atelier Lumière</span>
+          </figure>
+        </div>
+
+        <span class="hero-wordmark-outer" id="wordmark-outer" aria-hidden="true">Atelier Lumière</span>
+      </div>
+    </section>
+
+    <section class="planner-section" id="avaliacao" aria-labelledby="planner-heading">
+      <div class="shell">
+        <div class="planner-head">
+          <h2 id="planner-heading">Escolha o que te <em>interessa</em></h2>
+          <p>Marque um ou mais motivos abaixo. Montamos o roteiro da sua primeira consulta com o tempo estimado e o texto pronto para a recepção.</p>
+        </div>
+
+        <div class="planner-grid">
+          <div>
+            <div class="desire-list" id="desire-list" role="group" aria-label="Interesses para a primeira avaliação">
+              <button type="button" class="desire-card is-selected" data-id="clareamento" data-label="Clareamento natural" data-mins="15" aria-pressed="true">
+                <span class="desire-top">
+                  <span class="desire-title">Clareamento natural</span>
+                  <span class="desire-check" aria-hidden="true">✓</span>
+                </span>
+                <span class="desire-desc">Avaliação de cor real sob luz natural e protocolo confortável para evitar sensibilidade.</span>
+                <span class="desire-time">+15 min na avaliação</span>
+              </button>
+
+              <button type="button" class="desire-card" data-id="lentes" data-label="Lentes em porcelana" data-mins="25" aria-pressed="false">
+                <span class="desire-top">
+                  <span class="desire-title">Lentes em porcelana</span>
+                  <span class="desire-check" aria-hidden="true">+</span>
+                </span>
+                <span class="desire-desc">Planejamento fotográfico respeitando textura, transparência e proporção do seu rosto.</span>
+                <span class="desire-time">+25 min na avaliação</span>
+              </button>
+
+              <button type="button" class="desire-card" data-id="implante" data-label="Implante e reabilitação" data-mins="25" aria-pressed="false">
+                <span class="desire-top">
+                  <span class="desire-title">Implante e reabilitação</span>
+                  <span class="desire-check" aria-hidden="true">+</span>
+                </span>
+                <span class="desire-desc">Levantamento da função mastigatória e etapas claras para devolver conforto e segurança.</span>
+                <span class="desire-time">+25 min na avaliação</span>
+              </button>
+
+              <button type="button" class="desire-card" data-id="limpeza" data-label="Limpeza preventiva" data-mins="15" aria-pressed="false">
+                <span class="desire-top">
+                  <span class="desire-title">Limpeza preventiva</span>
+                  <span class="desire-check" aria-hidden="true">+</span>
+                </span>
+                <span class="desire-desc">Profilaxia cuidadosa, checagem gengival e plano simples de manutenção semestral.</span>
+                <span class="desire-time">+15 min na avaliação</span>
+              </button>
+
+              <button type="button" class="desire-card" data-id="sensibilidade" data-label="Sensibilidade ou incômodo" data-mins="15" aria-pressed="false">
+                <span class="desire-top">
+                  <span class="desire-title">Sensibilidade</span>
+                  <span class="desire-check" aria-hidden="true">+</span>
+                </span>
+                <span class="desire-desc">Investigação direta de retração, desgaste ou desconforto ao mastigar e beber gelado.</span>
+                <span class="desire-time">+15 min na avaliação</span>
+              </button>
+            </div>
+
+            <div class="period-wrap">
+              <span class="period-label">Qual turno fica melhor para você?</span>
+              <div class="period-pills" id="period-pills" role="group" aria-label="Preferência de turno">
+                <button type="button" class="period-pill is-active" data-period="Manhã">Manhã</button>
+                <button type="button" class="period-pill" data-period="Tarde">Tarde</button>
+                <button type="button" class="period-pill" data-period="Primeiro horário livre">Primeiro horário livre</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-label="Resumo da sua primeira avaliação">
+            <div class="summary-metrics">
+              <div class="metric-big">
+                <span id="selected-count">1</span><small id="selected-label">interesse</small>
+              </div>
+              <span class="metric-time" id="estimated-time">~45 min de consulta</span>
+            </div>
+
+            <div class="summary-chips" id="summary-chips"></div>
+
+            <div class="summary-preview">
+              <span class="summary-preview-label">Resumo pronto para a recepção</span>
+              <p id="summary-text"></p>
+            </div>
+
+            <div class="summary-actions">
+              <a class="btn-primary" href="#avaliacao">Ligar para (00) 0000-0000</a>
+              <button type="button" class="btn-soft" id="copy-direct-btn">Copiar resumo para o Direct (@atelierlumiere.demo)</button>
+              <a class="btn-soft" href="#avaliacao" target="_blank" rel="noopener noreferrer">Abrir Instagram @atelierlumiere.demo</a>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-section" id="espaco" aria-labelledby="space-heading">
+      <div class="shell">
+        <div class="space-head">
+          <h2 id="space-heading">Um espaço calmo em Litoral Sul para cuidar do sorriso sem pressa.</h2>
+          <p>Na Av. Atlântica, 400, cada etapa acontece com luz natural, diálogo aberto e foco na preservação do dente natural.</p>
+        </div>
+
+        <div class="space-mosaic">
+          <figure class="space-figure">
+            <img src="assets/porcelana-tatil.jpg" alt="Detalhe de peças em porcelana odontológica sobre pedra natural" width="1376" height="768" loading="lazy">
+            <figcaption>
+              <strong>Cerâmica com leitura natural</strong>
+              <span>Acabamento que respeita brilho, translucidez e conforto mastigatório.</span>
+            </figcaption>
+          </figure>
+
+          <div class="space-stack">
+            <figure class="space-figure">
+              <img src="assets/recepcao-organica.jpg" alt="Recepção aconchegante da Atelier Lumière em tons claros e madeira" width="1376" height="768" loading="lazy">
+              <figcaption>
+                <strong>Recepção tranquila</strong>
+                <span>Horário reservado para você conversar com calma antes de iniciar qualquer etapa.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="space-figure">
+              <img src="assets/atelier-luz-natural.jpg" alt="Sala de atendimento odontológico iluminada em Litoral Sul" width="1376" height="768" loading="lazy">
+              <figcaption>
+                <strong>Atendimento individualizado</strong>
+                <span>Explicação passo a passo com fotografias clínicas e planejamento transparente.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing-section" id="contato">
+    <div class="shell">
+      <div class="closing-grid">
+        <div>
+          <h2>Pronto para conversar sobre o seu <em>sorriso?</em></h2>
+          <p class="closing-lead">Ligue direto para a nossa recepção em Litoral Sul ou envie o resumo montado acima no nosso Direct.</p>
+          <a class="btn-light" href="#avaliacao">Ligar agora: (00) 0000-0000</a>
+        </div>
+
+        <div class="closing-details">
+          <div class="closing-row">
+            <span>Endereço</span>
+            <strong>Av. Atlântica, 400, Litoral Sul (Endereço fictício)</strong>
+          </div>
+          <div class="closing-row">
+            <span>Telefone</span>
+            <a href="#avaliacao">(00) 0000-0000</a>
+          </div>
+          <div class="closing-row">
+            <span>Instagram</span>
+            <a href="#avaliacao" target="_blank" rel="noopener noreferrer">@atelierlumiere.demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Atelier Lumière · Litoral Sul, SC</span>
+        <span>Demonstração interativa local (sem envio automático)</span>
+      </div>
+      <p class="ascn-concept-note" style="font-size:12px;opacity:0.72;margin:20px 0 0;padding-top:14px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb, currentColor 14%, transparent);line-height:1.5;">Conceito demonstrativo Ascension Tecnologias (ascn.codes). Marca, contatos e endereço fictícios para demonstração técnica e visual.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('hero-stage');
+      const arch = document.getElementById('hero-arch');
+      const outerWord = document.getElementById('wordmark-outer');
+      const innerWord = document.getElementById('wordmark-inner');
+
+      function syncWordmark() {
+        if (!stage || !arch || !outerWord || !innerWord) return;
+        const stageRect = stage.getBoundingClientRect();
+        const archRect = arch.getBoundingClientRect();
+        const outerRect = outerWord.getBoundingClientRect();
+        const offsetLeft = outerRect.left - archRect.left;
+        const offsetBottom = archRect.bottom - outerRect.bottom;
+        innerWord.style.left = offsetLeft + 'px';
+        innerWord.style.bottom = offsetBottom + 'px';
+      }
+
+      window.addEventListener('resize', syncWordmark);
+      window.addEventListener('load', syncWordmark);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncWordmark);
+      }
+      syncWordmark();
+
+      const cards = Array.from(document.querySelectorAll('.desire-card'));
+      const periodBtns = Array.from(document.querySelectorAll('.period-pill'));
+      const countEl = document.getElementById('selected-count');
+      const labelEl = document.getElementById('selected-label');
+      const timeEl = document.getElementById('estimated-time');
+      const chipsEl = document.getElementById('summary-chips');
+      const textEl = document.getElementById('summary-text');
+      const copyBtn = document.getElementById('copy-direct-btn');
+      const feedbackEl = document.getElementById('copy-feedback');
+
+      let selectedPeriod = 'Manhã';
+
+      function getSelected() {
+        return cards.filter(function (c) { return c.classList.contains('is-selected'); });
+      }
+
+      function renderSummary() {
+        const chosen = getSelected();
+        const count = chosen.length;
+        countEl.textContent = String(count);
+        labelEl.textContent = count === 1 ? 'interesse' : 'interesses';
+
+        const baseMins = 30;
+        const extraMins = chosen.reduce(function (acc, c) {
+          return acc + Number(c.dataset.mins || 0);
+        }, 0);
+        const totalMins = count === 0 ? 30 : Math.min(90, baseMins + extraMins);
+        timeEl.textContent = '~' + totalMins + ' min de consulta';
+
+        chipsEl.innerHTML = '';
+        if (count === 0) {
+          const empty = document.createElement('span');
+          empty.className = 'summary-chip';
+          empty.textContent = 'Avaliação odontológica geral';
+          chipsEl.appendChild(empty);
+        } else {
+          chosen.forEach(function (card) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'summary-chip';
+            chip.textContent = card.dataset.label + ' ×';
+            chip.setAttribute('aria-label', 'Remover ' + card.dataset.label);
+            chip.addEventListener('click', function () {
+              card.classList.remove('is-selected');
+              card.setAttribute('aria-pressed', 'false');
+              card.querySelector('.desire-check').textContent = '+';
+              renderSummary();
+            });
+            chipsEl.appendChild(chip);
+          });
+        }
+
+        const listText = count === 0
+          ? 'avaliação odontológica geral'
+          : chosen.map(function (c) { return c.dataset.label; }).join(', ');
+
+        textEl.textContent =
+          'Olá, equipe da Atelier Lumière! Gostaria de agendar minha primeira avaliação com foco em: ' +
+          listText + '. Preferência de turno: ' + selectedPeriod + '.';
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const active = card.classList.toggle('is-selected');
+          card.setAttribute('aria-pressed', active ? 'true' : 'false');
+          card.querySelector('.desire-check').textContent = active ? '✓' : '+';
+          feedbackEl.textContent = '';
+          renderSummary();
+        });
+      });
+
+      periodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          periodBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          selectedPeriod = btn.dataset.period || 'Manhã';
+          feedbackEl.textContent = '';
+          renderSummary();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const msg = textEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            feedbackEl.textContent = 'Resumo copiado. Agora é só colar no Direct @atelierlumiere.demo.';
+          }).catch(function () {
+            feedbackEl.textContent = 'Selecione e copie o texto acima para enviar no Direct @atelierlumiere.demo.';
+          });
+        } else {
+          feedbackEl.textContent = 'Resumo pronto acima para enviar no Direct @atelierlumiere.demo.';
+        }
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

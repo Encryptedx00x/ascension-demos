@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demos Ascension</title>
+  <meta name="description" content="Dezesseis sites conceituais da Ascension Tecnologias, com marcas fictícias, para abrir e testar no navegador.">
+  <style>
+    :root { --ink: #191620; --muted: #5E5670; --paper: #F7F5FA; --lilac: #DCCCF3; --purple: #7447C4; --deep: #38205D; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0; }
+    .top img { height: 30px; width: auto; display: block; }
+    .top a.site { font-weight: 600; color: var(--purple); text-decoration: none; }
+    .intro { padding: 48px 0 56px; border-bottom: 1px solid var(--lilac); }
+    .intro h1 { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
+    .intro p { margin: 20px 0 0; max-width: 36em; color: var(--muted); font-size: 19px; }
+    .line { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 56px 0; border-bottom: 1px solid var(--lilac); }
+    .line-head { position: sticky; top: 24px; align-self: start; }
+    .line-head h2 { margin: 0; font-size: 26px; letter-spacing: -0.02em; color: var(--deep); }
+    .line-head p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+    .shot { display: block; border-radius: 10px; overflow: hidden; background: var(--lilac); box-shadow: 0 1px 0 rgba(25, 22, 32, 0.08); }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.4s ease; }
+    .shot:hover img { transform: scale(1.02); }
+    .demo h3 { margin: 16px 0 0; font-size: 20px; letter-spacing: -0.01em; }
+    .demo h3 a { text-decoration: none; }
+    .demo h3 a:hover { color: var(--purple); }
+    .demo p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+    .demo .code { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--purple); }
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; }
+    @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+    @media (max-width: 860px) {
+      .line { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; }
+      .line-head { position: static; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .grid { grid-template-columns: 1fr; gap: 36px; }
+      .intro { padding: 24px 0 40px; }
+      .intro p { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="https://ascn.codes"><img src="assets/ascension.svg" alt="Ascension Tecnologias" width="172" height="30"></a>
+      <a class="site" href="https://ascn.codes">ascn.codes</a>
+    </header>
+    <section class="intro">
+      <h1>Dezesseis sites para abrir, clicar e testar.</h1>
+      <p>Estudos de direção visual e interação da Ascension Tecnologias. Cada demo tem uma ferramenta que funciona de verdade no navegador. Marcas, endereços e pessoas são fictícios.</p>
+    </section>
+    <section class="line" aria-labelledby="l-imersivo">
+      <header class="line-head">
+        <h2 id="l-imersivo">Imersivo</h2>
+        <p>3D e movimento no navegador.</p>
+      </header>
+      <ul class="grid">
+        <li class="demo">
+          <a class="shot" href="demos/clinica-noctis-3d/"><img src="demos/clinica-noctis-3d/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/clinica-noctis-3d/">Clínica Noctis</a></h3>
+          <p>Clínica de urologia em tom escuro, com uma escultura 3D renderizada no navegador que acompanha a leitura.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/clinica-noctis-3d">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/termica-84/"><img src="demos/termica-84/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/termica-84/">Térmica 84</a></h3>
+          <p>Oficina de arrefecimento em que um mapa térmico em tempo real mostra o que o motor tenta avisar antes de ferver.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/termica-84">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/lamina-lab/"><img src="demos/lamina-lab/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/lamina-lab/">Lâmina Marcenaria</a></h3>
+          <p>Marcenaria apresentada num palco 3D: o cliente gira o módulo, abre o corte explodido e acompanha a obra em quatro etapas.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/lamina-lab">Ver o código</a>
+        </li>
+      </ul>
+    </section>
+    <section class="line" aria-labelledby="l-premium">
+      <header class="line-head">
+        <h2 id="l-premium">Premium</h2>
+        <p>Ofertas e serviços de ticket alto, com uma ferramenta que qualifica o contato.</p>
+      </header>
+      <ul class="grid">
+        <li class="demo">
+          <a class="shot" href="demos/ai-app-rescue-kit/"><img src="demos/ai-app-rescue-kit/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/ai-app-rescue-kit/">AI App Rescue Kit</a></h3>
+          <p>Página de oferta para estabilizar, em 7 dias, um app criado com Lovable, Bolt, v0 ou Cursor que travou na hora de cobrar.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/ai-app-rescue-kit">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/instituto-veritas/"><img src="demos/instituto-veritas/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/instituto-veritas/">Instituto Veritas</a></h3>
+          <p>Consultório de urologia com linguagem serena e direta, e um guia que prepara o paciente antes de marcar.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/instituto-veritas">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/sereno-urologia/"><img src="demos/sereno-urologia/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/sereno-urologia/">Dr. Marcelo Vidal</a></h3>
+          <p>Consultório de urologia em tom claro e sereno, com um assistente que prepara o pedido de horário em menos de um minuto.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/sereno-urologia">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/prisma-triagem/"><img src="demos/prisma-triagem/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/prisma-triagem/">Dr. Caio Ventura</a></h3>
+          <p>Página curta de urologia com triagem guiada em três passos e orientação de preparo antes da consulta.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/prisma-triagem">Ver o código</a>
+        </li>
+      </ul>
+    </section>
+    <section class="line" aria-labelledby="l-motion">
+      <header class="line-head">
+        <h2 id="l-motion">Motion</h2>
+        <p>Narrativa com animação e uma simulação interativa.</p>
+      </header>
+      <ul class="grid">
+        <li class="demo">
+          <a class="shot" href="demos/deu-match-commerce/"><img src="demos/deu-match-commerce/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/deu-match-commerce/">Deu Pedido</a></h3>
+          <p>Social commerce para quem vende pelo vídeo: o comentário vira conversa no WhatsApp e a conversa termina em Pix.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/deu-match-commerce">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/garagem-47/"><img src="demos/garagem-47/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/garagem-47/">Garagem 47</a></h3>
+          <p>Oficina mecânica apresentada em capítulos, com fotografia escura e agendamento direto pelo serviço escolhido.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/garagem-47">Ver o código</a>
+        </li>
+      </ul>
+    </section>
+    <section class="line" aria-labelledby="l-editorial">
+      <header class="line-head">
+        <h2 id="l-editorial">Editorial</h2>
+        <p>Tipografia e fotografia com cara de revista.</p>
+      </header>
+      <ul class="grid">
+        <li class="demo">
+          <a class="shot" href="demos/meridiano-mecanica/"><img src="demos/meridiano-mecanica/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/meridiano-mecanica/">Meridiano Mecânica</a></h3>
+          <p>Oficina independente com linguagem de revista: serifas, fotografia e um catálogo de serviços que explica cada etapa.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/meridiano-mecanica">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/atelier-lumiere/"><img src="demos/atelier-lumiere/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/atelier-lumiere/">Atelier Lumière</a></h3>
+          <p>Clínica odontológica com tom editorial: luz natural, serifas e uma primeira consulta planejada pelo próprio paciente.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/atelier-lumiere">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/forno-amora/"><img src="demos/forno-amora/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/forno-amora/">Forno Amora</a></h3>
+          <p>Confeitaria artesanal de cookies e brookies em que o cliente monta a própria caixa e envia o pedido pronto.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/forno-amora">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/veio-caderno/"><img src="demos/veio-caderno/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/veio-caderno/">Veio Marcenaria</a></h3>
+          <p>Marcenaria em formato de caderno editorial: uma prancha mostra a junta em 45° e uma mesa de projeto monta o pedido de orçamento.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/veio-caderno">Ver o código</a>
+        </li>
+      </ul>
+    </section>
+    <section class="line" aria-labelledby="l-essencial">
+      <header class="line-head">
+        <h2 id="l-essencial">Essencial</h2>
+        <p>Direto ao ponto, leve e pensado para o celular.</p>
+      </header>
+      <ul class="grid">
+        <li class="demo">
+          <a class="shot" href="demos/oficina-bairro/"><img src="demos/oficina-bairro/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/oficina-bairro/">Oficina Bairro Direta</a></h3>
+          <p>Oficina de bairro pensada para o celular: o cliente descobre prazo e faixa de preço antes de sair de casa.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/oficina-bairro">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/atelie-carvalho/"><img src="demos/atelie-carvalho/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/atelie-carvalho/">Ateliê Carvalho</a></h3>
+          <p>Marcenaria sob medida com galeria por ambiente e um orçamento guiado que organiza o pedido antes do primeiro contato.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/atelie-carvalho">Ver o código</a>
+        </li>
+        <li class="demo">
+          <a class="shot" href="demos/fase-mecanica/"><img src="demos/fase-mecanica/docs/desktop.jpg" alt="" width="1280" height="800" loading="lazy"></a>
+          <h3><a href="demos/fase-mecanica/">Fase Mecânica</a></h3>
+          <p>Oficina que explica o diagnóstico antes de trocar a peça: uma planta técnica mostra onde cada medição acontece.</p>
+          <a class="code" href="https://github.com/Encryptedx00x/ascension-demos/tree/main/demos/fase-mecanica">Ver o código</a>
+        </li>
+      </ul>
+    </section>
+    <footer>Código aberto sob licença MIT no <a href="https://github.com/Encryptedx00x/ascension-demos">GitHub</a>. Nada nestas páginas envia dados.</footer>
+  </div>
+</body>
+</html>

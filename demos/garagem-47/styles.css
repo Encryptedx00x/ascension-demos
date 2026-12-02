@@ -1,0 +1,997 @@
+:root {
+  --void: #050606;
+  --night: #0e1010;
+  --panel: #161918;
+  --panel-hover: #1c201e;
+  --light: #f5f6f4;
+  --light-muted: rgba(245, 246, 244, 0.68);
+  --light-subtle: rgba(245, 246, 244, 0.44);
+  --signal: #2e8b67;
+  --signal-bright: #78d1ac;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+}
+
+#servicos,
+#precisao,
+#processo,
+#agendamento,
+#contato {
+  scroll-margin-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--light);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--signal-bright);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* Navegacao silenciosa sobre o quadro escuro (Ferrari + Base Design) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px;
+  color: var(--light);
+  background: linear-gradient(180deg, rgba(5, 6, 6, 0.72) 0%, rgba(5, 6, 6, 0) 100%);
+  transition: background-color 240ms var(--ease-cinema), padding 240ms var(--ease-cinema);
+}
+
+.site-header.is-scrolled {
+  padding: 15px 48px;
+  background: rgba(5, 6, 6, 0.96);
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  transition: color 200ms ease;
+}
+
+.brand:hover {
+  color: var(--signal-bright);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.site-nav a:not(.nav-link-cta) {
+  position: relative;
+  padding: 4px 0;
+  color: var(--light-muted);
+  transition: color 200ms ease;
+}
+
+.site-nav a:not(.nav-link-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--signal-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-cinema);
+}
+
+.site-nav a:not(.nav-link-cta):hover {
+  color: var(--light);
+}
+
+.site-nav a:not(.nav-link-cta):hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link-cta {
+  padding: 10px 18px;
+  background: var(--light);
+  color: var(--void);
+  font-weight: 500;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-cinema);
+}
+
+.nav-link-cta:hover {
+  background: var(--signal);
+  color: var(--light);
+  transform: translateY(-1px);
+}
+
+/* CENA 01: Abertura cinematografica widescreen 100svh */
+.cinema-hero {
+  position: relative;
+  min-height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--void);
+  color: var(--light);
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 62% 45%;
+  filter: saturate(0.56) contrast(1.08) brightness(0.9);
+  transform: translate3d(0, 0, 0) scale(1.03);
+  will-change: transform;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 6, 0.36) 0%, rgba(5, 6, 6, 0.1) 42%, rgba(5, 6, 6, 0.92) 100%),
+    linear-gradient(90deg, rgba(5, 6, 6, 0.78) 0%, rgba(5, 6, 6, 0.22) 56%, rgba(5, 6, 6, 0) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding-top: 140px;
+  padding-bottom: 76px;
+}
+
+.hero-text {
+  max-width: 640px;
+  will-change: transform, opacity;
+}
+
+.hero-text h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(44px, 5.6vw, 80px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero-subtitle {
+  margin: 22px 0 0;
+  max-width: 52ch;
+  font-size: 16px;
+  color: var(--light-muted);
+  line-height: 1.62;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-top: 34px;
+}
+
+html.js-motion .cinema-hero .hero-text h1,
+html.js-motion .cinema-hero .hero-subtitle,
+html.js-motion .cinema-hero .hero-cta-row {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 760ms var(--ease-cinema), transform 760ms var(--ease-cinema);
+}
+
+html.js-motion .cinema-hero .hero-subtitle {
+  transition-delay: 110ms;
+}
+
+html.js-motion .cinema-hero .hero-cta-row {
+  transition-delay: 210ms;
+}
+
+html.js-motion .cinema-hero.is-entered .hero-text h1,
+html.js-motion .cinema-hero.is-entered .hero-subtitle,
+html.js-motion .cinema-hero.is-entered .hero-cta-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-cinema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  background: var(--light);
+  color: var(--void);
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-cinema);
+}
+
+.btn-cinema:hover {
+  background: var(--signal);
+  color: var(--light);
+  transform: translateY(-2px);
+}
+
+.link-under {
+  font-size: 14px;
+  color: var(--light);
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(245, 246, 244, 0.42);
+  transition: border-color 200ms ease, color 200ms ease, transform 200ms var(--ease-cinema);
+}
+
+.link-under:hover {
+  color: var(--signal-bright);
+  border-bottom-color: var(--signal-bright);
+  transform: translateY(-1px);
+}
+
+/* CENA 02: Palco escuro de capitulos de cena (8 servicos integrais sobre Void Black) */
+.chapters-stage {
+  background: var(--void);
+  color: var(--light);
+  padding: 112px 0 120px;
+}
+
+.chapters-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.chapters-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.8vw, 54px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.chapters-head p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--light-muted);
+}
+
+.chapters-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 52px;
+  align-items: start;
+}
+
+.chapter-list {
+  display: grid;
+  gap: 8px;
+}
+
+.service-entry {
+  background: transparent;
+  padding: 16px 20px;
+  transition: background-color 220ms ease;
+}
+
+.service-entry:hover {
+  background: var(--night);
+}
+
+.service-entry.is-active {
+  background: var(--panel);
+}
+
+.chapter-trigger {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapter-num {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--light-subtle);
+  min-width: 24px;
+  transition: color 200ms ease;
+}
+
+.service-entry:hover .chapter-num,
+.service-entry.is-active .chapter-num {
+  color: var(--signal-bright);
+}
+
+.chapter-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--light-muted);
+  transition: color 200ms ease, transform 200ms var(--ease-cinema);
+}
+
+.service-entry:hover .chapter-title,
+.service-entry.is-active .chapter-title {
+  color: var(--light);
+}
+
+.service-entry:hover .chapter-title {
+  transform: translateX(3px);
+}
+
+.chapter-detail {
+  padding: 8px 0 2px 42px;
+}
+
+.chapter-detail p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--light-muted);
+  line-height: 1.55;
+}
+
+.pick-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 0 0 2px;
+  border-bottom: 1px solid rgba(245, 246, 244, 0.28);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--light);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.pick-service::after {
+  content: '\2192';
+  display: inline-block;
+  transition: transform 200ms var(--ease-cinema);
+}
+
+.pick-service:hover {
+  color: var(--signal-bright);
+  border-bottom-color: var(--signal-bright);
+}
+
+.pick-service:hover::after {
+  transform: translateX(4px);
+}
+
+/* Quadro widescreen fixo do palco de capitulos */
+.chapter-screen {
+  position: sticky;
+  top: 100px;
+}
+
+.screen-frame {
+  position: relative;
+  min-height: 540px;
+  background: var(--night);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.screen-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 45%;
+  filter: saturate(0.62) contrast(1.08) brightness(0.84);
+  transition: opacity 280ms var(--ease-cinema), transform 520ms var(--ease-cinema), object-position 420ms var(--ease-cinema);
+}
+
+.screen-frame.is-switching img {
+  opacity: 0.35;
+  transform: scale(1.03);
+}
+
+.screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 6, 0.14) 0%, rgba(5, 6, 6, 0.56) 52%, rgba(5, 6, 6, 0.94) 100%);
+}
+
+.screen-meta {
+  position: relative;
+  z-index: 4;
+  padding: 36px;
+  max-width: 560px;
+}
+
+.screen-num {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--signal-bright);
+  margin-bottom: 10px;
+}
+
+.screen-meta h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.screen-meta p {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  color: var(--light-muted);
+}
+
+.screen-caption {
+  font-size: 13px !important;
+  color: var(--light-subtle) !important;
+  margin-top: 10px !important;
+  margin-bottom: 24px !important;
+}
+
+/* CENA 03: Quadro Full-Bleed de Precisao (Lightship / Base Design) */
+.cinema-plate {
+  position: relative;
+  min-height: 78dvh;
+  display: flex;
+  align-items: flex-end;
+  background: var(--night);
+  overflow: hidden;
+}
+
+.plate-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.plate-media img {
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  filter: saturate(0.68) contrast(1.08) brightness(0.76);
+  will-change: transform;
+}
+
+.plate-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 6, 0.25) 0%, rgba(5, 6, 6, 0.45) 45%, rgba(5, 6, 6, 0.92) 100%),
+    linear-gradient(90deg, rgba(5, 6, 6, 0.84) 0%, rgba(5, 6, 6, 0.34) 58%, rgba(5, 6, 6, 0.08) 100%);
+}
+
+.plate-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-top: 100px;
+  padding-bottom: 84px;
+}
+
+.plate-copy {
+  max-width: 640px;
+}
+
+.plate-copy h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.plate-copy p {
+  margin: 22px 0 0;
+  font-size: 15.5px;
+  color: var(--light-muted);
+}
+
+.plate-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 38px;
+}
+
+.plate-facts strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--light);
+}
+
+.plate-facts span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--light-muted);
+}
+
+/* CENA 04: Interludio panoramico dos boxes + 4 tempos em Night Surface */
+.interlude-band {
+  background: var(--void);
+}
+
+.interlude-media {
+  position: relative;
+  height: 68dvh;
+  min-height: 400px;
+  max-height: 680px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.interlude-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  filter: saturate(0.64) contrast(1.08) brightness(0.84);
+  will-change: transform;
+}
+
+.interlude-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 6, 0.16) 0%, rgba(14, 16, 16, 0.86) 100%);
+}
+
+.interlude-caption {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-bottom: 40px;
+  will-change: transform, opacity;
+}
+
+.interlude-caption p {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--light);
+}
+
+.process-band {
+  background: var(--night);
+  color: var(--light);
+  padding: 104px 0 112px;
+}
+
+.process-band h2 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.process-grid {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.step-idx {
+  display: block;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--signal-bright);
+  margin-bottom: 14px;
+}
+
+.process-grid h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.process-grid p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--light-muted);
+}
+
+/* CENA 05: Reserva de box em Void Black (zero bordas em excesso, zero filetes) */
+.contact-band {
+  background: var(--void);
+  color: var(--light);
+  padding: 112px 0 104px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.contact-lead {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  font-size: 15.5px;
+  color: var(--light-muted);
+}
+
+.shop-details {
+  margin: 40px 0 0;
+  display: grid;
+  gap: 20px;
+}
+
+.shop-details dt {
+  font-size: 12px;
+  color: var(--light-subtle);
+}
+
+.shop-details dd {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--light);
+}
+
+.booking-form {
+  display: grid;
+  gap: 22px;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--light-muted);
+  transition: color 180ms ease;
+}
+
+.field:focus-within label {
+  color: var(--signal-bright);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 11px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(245, 246, 244, 0.24);
+  font-size: 15px;
+  color: var(--light);
+  transition: border-color 200ms ease;
+}
+
+.field input::placeholder {
+  color: rgba(245, 246, 244, 0.36);
+}
+
+.field select {
+  background: var(--void);
+  cursor: pointer;
+}
+
+.field select option {
+  background: var(--night);
+  color: var(--light);
+}
+
+.field input:hover,
+.field select:hover {
+  border-bottom-color: rgba(245, 246, 244, 0.56);
+}
+
+.field input:focus,
+.field select:focus {
+  border-bottom-color: var(--signal-bright);
+  outline: none;
+}
+
+.booking-output {
+  display: block;
+  padding: 18px 20px;
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--light);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-footer {
+  background: var(--night);
+  color: var(--light-subtle);
+  padding: 28px 0;
+  font-size: 12.5px;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Revelacao cinematografica progressiva com stagger discreto */
+html.js-motion .reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 700ms var(--ease-cinema), transform 700ms var(--ease-cinema);
+}
+
+html.js-motion .process-grid .reveal:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+html.js-motion .process-grid .reveal:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+html.js-motion .process-grid .reveal:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+html.js-motion .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Meia-tela (820x900) */
+@media (max-width: 1024px) {
+  .site-header,
+  .site-header.is-scrolled {
+    padding: 16px 28px;
+  }
+
+  .wrap {
+    padding: 0 28px;
+  }
+
+  .chapters-head,
+  .chapters-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .chapter-screen {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
+
+  .screen-frame {
+    min-height: 400px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+/* Mobile (390x844 e 390x667) */
+@media (max-width: 640px) {
+  #servicos,
+  #precisao,
+  #processo,
+  #agendamento,
+  #contato {
+    scroll-margin-top: 72px;
+  }
+
+  .site-header,
+  .site-header.is-scrolled {
+    padding: 14px 18px;
+  }
+
+  .site-nav a:not(.nav-link-cta) {
+    display: none;
+  }
+
+  .nav-link-cta {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .wrap {
+    padding: 0 18px;
+  }
+
+  .hero-content {
+    padding-top: 108px;
+    padding-bottom: 44px;
+  }
+
+  .hero-text h1 {
+    font-size: 38px;
+  }
+
+  .hero-subtitle {
+    font-size: 14.5px;
+    margin-top: 14px;
+  }
+
+  .hero-cta-row {
+    margin-top: 24px;
+    gap: 18px;
+  }
+
+  .chapters-stage,
+  .process-band,
+  .contact-band {
+    padding: 64px 0;
+  }
+
+  .screen-frame {
+    min-height: 360px;
+  }
+
+  .screen-meta {
+    padding: 24px;
+  }
+
+  .service-entry {
+    padding: 14px 12px;
+  }
+
+  .chapter-detail {
+    padding-left: 0;
+    margin-top: 6px;
+  }
+
+  .plate-content {
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+
+  .plate-facts,
+  .process-grid,
+  .field-pair {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .interlude-media {
+    height: 48dvh;
+    min-height: 300px;
+  }
+}
+
+/* Suporte integral a prefers-reduced-motion: sequencia estatica legivel e imediata */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-motion .cinema-hero .hero-text h1,
+  html.js-motion .cinema-hero .hero-subtitle,
+  html.js-motion .cinema-hero .hero-cta-row,
+  html.js-motion .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

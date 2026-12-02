@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forno Amora | Cookies e Brookies Artesanais em Vila do Mar</title>
+  <meta name="description" content="Forno Amora em Vila do Mar. Monte sua caixa de 4 ou 6 cookies e brookies artesanais e envie seu pedido pronto no WhatsApp (00) 00000-0000.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    :root {
+      --butter: #fbf3e8;
+      --cream: #f4e4d1;
+      --card: #fffaf3;
+      --cocoa: #2c1810;
+      --cocoa-deep: #1d0f09;
+      --caramel: #c96a2b;
+      --caramel-deep: #a5501a;
+      --kraft: #c69661;
+      --kraft-edge: #9d6f3d;
+      --ink-muted: #654c3e;
+      --shadow-soft: 0 22px 52px rgba(44, 24, 16, 0.12), 0 6px 16px rgba(44, 24, 16, 0.06);
+      --shadow-card: 0 10px 26px rgba(44, 24, 16, 0.07);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--butter);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cocoa);
+      color: var(--butter);
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .shell {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Header sem filetes 1px */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 243, 232, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 16px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 0.95;
+      color: var(--cocoa);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 8px 4px;
+      transition: color 180ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--caramel);
+    }
+
+    .nav a.nav-order {
+      background: var(--cocoa);
+      color: var(--butter);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(44, 24, 16, 0.22);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .nav a.nav-order:hover,
+    .nav a.nav-order:focus-visible {
+      background: var(--caramel);
+      color: var(--butter);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Editorial com Recorte Ondulado (Scallop) e Palavra Monumental */
+    .hero {
+      padding: 24px 0 84px;
+      position: relative;
+    }
+
+    .hero-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 14px 0 clamp(68px, 9.5vw, 128px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--caramel-deep);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      margin: 0 0 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.9rem, 5vw, 4.7rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 0 0 20px;
+      color: var(--cocoa);
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      line-height: 1.66;
+      color: var(--ink-muted);
+      max-width: 44ch;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cocoa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--cocoa);
+      color: var(--butter);
+      border: none;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      box-shadow: 0 12px 28px rgba(44, 24, 16, 0.24);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-cocoa:hover,
+    .btn-cocoa:focus-visible {
+      background: var(--caramel);
+      transform: translateY(-2px);
+    }
+
+    .btn-cream {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      color: var(--cocoa);
+      border: none;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-cream:hover,
+    .btn-cream:focus-visible {
+      background: #ead4bc;
+      transform: translateY(-2px);
+    }
+
+    .hero-channels {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .channel-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .channel-item strong {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--cocoa);
+    }
+
+    /* Foto macro com borda ondulada artesanal */
+    .hero-photo-wrap {
+      position: relative;
+    }
+
+    .hero-scallop-frame {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      aspect-ratio: 4 / 3.45;
+      border-radius: 18px 28px 28px 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: var(--cocoa);
+    }
+
+    .hero-scallop-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-scallop-frame::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(29, 15, 9, 0.56), transparent);
+      pointer-events: none;
+    }
+
+    /* Recorte em onda (scallop) na margem esquerda simulando papel manteiga artesanal */
+    .scallop-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -1px;
+      width: 24px;
+      z-index: 4;
+      pointer-events: none;
+      background-image: radial-gradient(circle at 0 18px, var(--butter) 12px, transparent 12.6px);
+      background-size: 24px 36px;
+      background-repeat: repeat-y;
+    }
+
+    /* Palavra monumental Forno Amora cruzando o limite entre o papel amanteigado e a foto */
+    .forno-amora-word-outer {
+      position: absolute;
+      left: 52%;
+      bottom: -24px;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(4.8rem, 12vw, 9.6rem);
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+      color: var(--cocoa);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .forno-amora-word-inner {
+      position: absolute;
+      bottom: -24px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(4.8rem, 12vw, 9.6rem);
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+      color: var(--butter);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      text-shadow: 0 8px 26px rgba(29, 15, 9, 0.36);
+    }
+
+    /* Secao 2: Montador Tatil da Caixa (4 ou 6 Cookies/Brookies) */
+    .builder-section {
+      background: var(--cream);
+      padding: 96px 0;
+    }
+
+    .builder-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .builder-top h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.02;
+      margin: 0 0 10px;
+      color: var(--cocoa);
+    }
+
+    .builder-top h2 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .builder-top p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .size-switch {
+      display: inline-flex;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-card);
+      gap: 6px;
+    }
+
+    .size-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .size-btn.is-active {
+      background: var(--cocoa);
+      color: var(--butter);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sabores clicaveis */
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flavor-card {
+      text-align: left;
+      background: var(--card);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flavor-card:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .flavor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flavor-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: inset 0 -4px 8px rgba(29, 15, 9, 0.32), 0 4px 10px rgba(44, 24, 16, 0.16);
+    }
+
+    .flavor-qty {
+      background: var(--cream);
+      color: var(--cocoa);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .flavor-qty.has-items {
+      background: var(--caramel);
+      color: var(--butter);
+    }
+
+    .flavor-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--cocoa);
+    }
+
+    .flavor-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.44;
+    }
+
+    .flavor-action {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--caramel-deep);
+      margin-top: 2px;
+    }
+
+    .quick-presets {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .preset-btn {
+      background: var(--card);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      box-shadow: var(--shadow-card);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn:focus-visible {
+      background: var(--cocoa);
+      color: var(--butter);
+    }
+
+    .delivery-wrap {
+      margin-top: 24px;
+    }
+
+    .delivery-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--cocoa);
+    }
+
+    .delivery-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-pill {
+      background: var(--card);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-card);
+    }
+
+    .delivery-pill.is-active {
+      background: var(--cocoa);
+      color: var(--butter);
+    }
+
+    /* Caixa Kraft Visual */
+    .box-stage {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 94px;
+    }
+
+    .box-counter-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .box-counter {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      font-weight: 500;
+      line-height: 0.9;
+      color: var(--caramel);
+    }
+
+    .box-counter span {
+      font-size: 1.4rem;
+      color: var(--ink-muted);
+    }
+
+    .box-hint {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .kraft-tray {
+      background: linear-gradient(145deg, #cfa16d, #b8844c);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: inset 0 2px 4px rgba(255, 248, 236, 0.45), 0 18px 34px rgba(44, 24, 16, 0.18);
+      margin-bottom: 22px;
+    }
+
+    .kraft-inner {
+      background: #40261b;
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      box-shadow: inset 0 8px 20px rgba(17, 8, 4, 0.55);
+    }
+
+    .kraft-inner.size-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .cavity {
+      aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #523427, #2b170f 76%);
+      border: 2px dashed rgba(251, 243, 232, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      position: relative;
+      transition: transform 180ms ease;
+    }
+
+    .cavity.is-filled {
+      border: none;
+      padding: 0;
+    }
+
+    .cavity-empty-num {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: rgba(251, 243, 232, 0.34);
+    }
+
+    .cookie-token {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      color: var(--butter);
+      box-shadow: inset 0 -6px 12px rgba(20, 9, 4, 0.42), 0 8px 16px rgba(16, 7, 3, 0.42);
+      animation: dropIn 200ms ease-out;
+    }
+
+    .cookie-token:hover {
+      transform: scale(0.96);
+    }
+
+    .cookie-token strong {
+      font-size: 0.72rem;
+      line-height: 1.15;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    .cookie-token span {
+      font-size: 0.66rem;
+      opacity: 0.86;
+      margin-top: 2px;
+    }
+
+    @keyframes dropIn {
+      from { transform: scale(0.84); opacity: 0.4; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .order-preview {
+      background: var(--butter);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .order-preview-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--caramel-deep);
+      margin-bottom: 6px;
+    }
+
+    .order-preview p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.54;
+      color: var(--cocoa);
+    }
+
+    .box-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .box-actions .btn-cocoa,
+    .box-actions .btn-cream {
+      width: 100%;
+    }
+
+    .box-note {
+      margin: 12px 0 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Secao 3: Destaque Brookie Recheado */
+    .feature-section {
+      background: var(--butter);
+      padding: 96px 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .feature-photo {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .feature-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.04;
+      margin: 0 0 16px;
+      color: var(--cocoa);
+    }
+
+    .feature-copy h2 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .feature-copy p {
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 48ch;
+    }
+
+    .verified-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .verified-chip {
+      background: var(--cream);
+      color: var(--cocoa);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Rodape Chocolate Meio Amargo */
+    .footer {
+      background: var(--cocoa);
+      color: var(--butter);
+      padding: 76px 0 56px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .footer h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.02;
+      margin: 0 0 14px;
+    }
+
+    .footer h2 em {
+      font-style: italic;
+      color: #f0b37e;
+    }
+
+    .footer-lead {
+      color: rgba(251, 243, 232, 0.8);
+      max-width: 46ch;
+      margin: 0 0 26px;
+    }
+
+    .btn-caramel {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--caramel);
+      color: var(--butter);
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-caramel:hover,
+    .btn-caramel:focus-visible {
+      background: #df7b38;
+      transform: translateY(-2px);
+    }
+
+    .footer-card {
+      background: rgba(251, 243, 232, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .footer-row span {
+      display: block;
+      font-size: 0.78rem;
+      color: #f0b37e;
+      margin-bottom: 2px;
+    }
+
+    .footer-row strong,
+    .footer-row a {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--butter);
+    }
+
+    .footer-bottom {
+      margin-top: 44px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(251, 243, 232, 0.62);
+    }
+
+    /* Responsividade */
+    @media (max-width: 960px) {
+      .hero-stage,
+      .builder-grid,
+      .feature-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 10px 0 12px;
+      }
+
+      .box-stage {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .topbar {
+        padding: 14px 0;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .nav a {
+        font-size: 0.86rem;
+        padding: 10px 2px;
+      }
+
+      .nav a.nav-order {
+        padding: 10px 16px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        padding: 16px 0 60px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 11vw, 3.2rem);
+      }
+
+      .hero-actions .btn-cocoa,
+      .hero-actions .btn-cream {
+        width: 100%;
+      }
+
+      .forno-amora-word-outer,
+      .forno-amora-word-inner {
+        font-size: clamp(3.9rem, 19vw, 5.4rem);
+        bottom: -14px;
+      }
+
+      .builder-section,
+      .feature-section {
+        padding: 64px 0;
+      }
+
+      .flavor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .box-stage {
+        padding: 24px 18px;
+      }
+
+      .kraft-inner {
+        gap: 10px;
+        padding: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Forno Amora Vila do Mar, início">
+        <span class="brand-name">Forno Amora</span>
+        <span class="brand-sub">Forno artesanal · Vila do Mar</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#montar">Monte sua caixa</a>
+        <a href="#brookies">Brookies</a>
+        <a href="#contato">Canais</a>
+        <a class="nav-order" id="header-wa-link" href="#montar-caixa" target="_blank" rel="noopener noreferrer">Pedir (48)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-heading">
+      <div class="shell hero-stage" id="forno-amora-stage">
+        <div class="hero-copy">
+          <p class="hero-badge">Forno artesanal em Vila do Mar</p>
+          <h1 class="hero-title" id="hero-heading">
+            Cookies e brookies
+            <em>saídos do forno.</em>
+          </h1>
+          <p class="hero-lead">
+            Casquinha dourada por fora, centro macio de chocolate por dentro. Monte sua caixa de 4 ou 6 unidades aqui e envie o pedido pronto direto para o WhatsApp oficial de Vila do Mar.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-cocoa" href="#montar">Montar minha caixa</a>
+            <a class="btn-cream" href="#brookies">Ver brookies</a>
+          </div>
+          <div class="hero-channels">
+            <div class="channel-item">
+              <span>WhatsApp oficial Vila do Mar</span>
+              <strong><a href="#montar-caixa" target="_blank" rel="noopener noreferrer">(00) 00000-0000</a></strong>
+            </div>
+            <div class="channel-item">
+              <span>Instagram e TikTok</span>
+              <strong>@fornoamora.demo</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <figure class="hero-scallop-frame" id="forno-amora-frame">
+            <img src="assets/hero-cookies.png" alt="Cookies e brookies artesanais dourados com chocolate derretido e flor de sal sobre papel manteiga" width="1152" height="864" loading="eager">
+            <span class="scallop-edge" aria-hidden="true"></span>
+            <span class="forno-amora-word-inner" id="forno-amora-word-inner" aria-hidden="true">Forno Amora</span>
+          </figure>
+        </div>
+
+        <span class="forno-amora-word-outer" id="forno-amora-word-outer" aria-hidden="true">Forno Amora</span>
+      </div>
+    </section>
+
+    <section class="builder-section" id="montar" aria-labelledby="builder-heading">
+      <div class="shell">
+        <div class="builder-top">
+          <div>
+            <h2 id="builder-heading">Monte sua caixa <em>do seu jeito</em></h2>
+            <p>Escolha 4 ou 6 unidades, clique nos sabores para preencher cada espaço da embalagem e finalize direto no WhatsApp DDD 48 da Forno Amora.</p>
+          </div>
+          <div class="size-switch" role="group" aria-label="Tamanho da caixa">
+            <button type="button" class="size-btn" data-size="4" aria-pressed="false">Caixa com 4</button>
+            <button type="button" class="size-btn is-active" data-size="6" aria-pressed="true">Caixa com 6</button>
+          </div>
+        </div>
+
+        <div class="builder-grid">
+          <div>
+            <div class="flavor-grid" id="flavor-grid"></div>
+
+            <div class="quick-presets">
+              <button type="button" class="preset-btn" id="preset-lovers-btn">Preencher com Combo Brookie Lovers</button>
+              <button type="button" class="preset-btn" id="clear-box-btn">Limpar caixa</button>
+            </div>
+
+            <div class="delivery-wrap">
+              <span class="delivery-label">Como você prefere receber em Vila do Mar?</span>
+              <div class="delivery-pills" id="delivery-pills" role="group" aria-label="Entrega ou retirada">
+                <button type="button" class="delivery-pill is-active" data-mode="Entrega em Vila do Mar">Entrega em Vila do Mar</button>
+                <button type="button" class="delivery-pill" data-mode="Retirada combinada">Retirada combinada</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="box-stage" aria-label="Sua caixa de cookies e brookies">
+            <div class="box-counter-row">
+              <div class="box-counter">
+                <strong id="box-filled">2</strong><span> / <span id="box-capacity">6</span></span>
+              </div>
+              <span class="box-hint" id="box-hint">Toque em um sabor na caixa para remover</span>
+            </div>
+
+            <div class="kraft-tray">
+              <div class="kraft-inner" id="kraft-inner" aria-live="polite"></div>
+            </div>
+
+            <div class="order-preview">
+              <span class="order-preview-label">Pedido pronto para o WhatsApp (00) 00000-0000</span>
+              <p id="order-text"></p>
+            </div>
+
+            <div class="box-actions">
+              <a class="btn-cocoa" id="wa-order-btn" href="#montar-caixa" target="_blank" rel="noopener noreferrer">Enviar caixa no WhatsApp (48)</a>
+              <button type="button" class="btn-cream" id="copy-order-btn">Copiar pedido</button>
+            </div>
+            <p class="box-note" id="copy-note">Valores do dia e taxa de entrega são confirmados no WhatsApp oficial de Vila do Mar.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="brookies" aria-labelledby="brookies-heading">
+      <div class="shell feature-grid">
+        <figure class="feature-photo">
+          <img src="assets/brookie-recheado.png" alt="Brookie artesanal partido ao meio mostrando recheio cremoso de creme de avelã e pedaços de Oreo" width="1152" height="864" loading="lazy">
+        </figure>
+
+        <div class="feature-copy">
+          <h2 id="brookies-heading">Metade brownie, metade cookie, <em>100% artesanal.</em></h2>
+          <p>
+            Os sabores mais pedidos da Forno Amora em Vila do Mar reúnem massa amanteigada de cookie com base intensa de brownie e recheios generosos para comer ainda morninho.
+          </p>
+          <div class="verified-list" aria-label="Sabores em destaque">
+            <span class="verified-chip">Brookie Tradicional</span>
+            <span class="verified-chip">Brookie Nutella</span>
+            <span class="verified-chip">Brookie Oreo</span>
+            <span class="verified-chip">Combo Brookie Lovers</span>
+          </div>
+          <a class="btn-cocoa" href="#montar">Montar minha caixa agora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <h2>Bateu vontade em <em>Vila do Mar?</em></h2>
+          <p class="footer-lead">Todos os botões desta página falam direto com o WhatsApp oficial DDD 48 da Forno Amora, já levando sua seleção de sabores pronta.</p>
+          <a class="btn-caramel" id="footer-wa-btn" href="#montar-caixa" target="_blank" rel="noopener noreferrer">Pedir no WhatsApp: (00) 00000-0000</a>
+        </div>
+
+        <div class="footer-card">
+          <div class="footer-row">
+            <span>Cidade</span>
+            <strong>Vila do Mar, Santa Catarina</strong>
+          </div>
+          <div class="footer-row">
+            <span>WhatsApp oficial de pedidos</span>
+            <a href="#montar-caixa" target="_blank" rel="noopener noreferrer">(00) 00000-0000</a>
+          </div>
+          <div class="footer-row">
+            <span>Instagram e TikTok</span>
+            <strong>
+              <a href="#montar-caixa" target="_blank" rel="noopener noreferrer">@fornoamora.demo</a>
+              ·
+              <a href="#montar-caixa" target="_blank" rel="noopener noreferrer">@fornoamora.demo</a>
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Forno Amora · Cookies e Brookies Artesanais, Vila do Mar</span>
+        <span>Demonstração interativa local (sem envio automático)</span>
+      </div>
+      <p class="ascn-concept-note" style="font-size:12px;opacity:0.72;margin:20px 0 0;padding-top:14px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb, currentColor 14%, transparent);line-height:1.5;">Conceito demonstrativo Ascension Tecnologias (ascn.codes). Marca, contatos e endereço fictícios para demonstração técnica e visual.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('forno-amora-stage');
+      const frame = document.getElementById('forno-amora-frame');
+      const outerWord = document.getElementById('forno-amora-word-outer');
+      const innerWord = document.getElementById('forno-amora-word-inner');
+
+      function syncWordmark() {
+        if (!stage || !frame || !outerWord || !innerWord) return;
+        const frameRect = frame.getBoundingClientRect();
+        const outerRect = outerWord.getBoundingClientRect();
+        innerWord.style.left = (outerRect.left - frameRect.left) + 'px';
+        innerWord.style.bottom = (frameRect.bottom - outerRect.bottom) + 'px';
+      }
+
+      window.addEventListener('resize', syncWordmark);
+      window.addEventListener('load', syncWordmark);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncWordmark);
+      }
+      syncWordmark();
+
+      const flavors = [
+        {
+          id: 'tradicional',
+          name: 'Brookie Tradicional',
+          short: 'Tradicional',
+          desc: 'Base densa de brownie com topo de cookie amanteigado e gotas de chocolate.',
+          bg: 'radial-gradient(circle at 35% 30%, #a56436, #4b2414 78%)'
+        },
+        {
+          id: 'nutella',
+          name: 'Brookie Nutella',
+          short: 'Nutella',
+          desc: 'Recheio cremoso de creme de avelã derretido no centro do brookie.',
+          bg: 'radial-gradient(circle at 35% 30%, #7d4528, #2d140b 78%)'
+        },
+        {
+          id: 'oreo',
+          name: 'Brookie Oreo',
+          short: 'Oreo',
+          desc: 'Cacau intenso com pedaços crocantes de biscoito Oreo por cima e no recheio.',
+          bg: 'radial-gradient(circle at 35% 30%, #4e423d, #1b1412 78%)'
+        },
+        {
+          id: 'cookie-gotas',
+          name: 'Cookie Gotas 54%',
+          short: 'Gotas 54%',
+          desc: 'Massa dourada com borda crocante, gotas generosas de meio amargo e pitada de sal.',
+          bg: 'radial-gradient(circle at 35% 30%, #d49454, #874e24 78%)'
+        },
+        {
+          id: 'cookie-caramelo',
+          name: 'Cookie Caramelo e Sal',
+          short: 'Caramelo',
+          desc: 'Centro macio com toque de caramelo artesanal e flor de sal.',
+          bg: 'radial-gradient(circle at 35% 30%, #dd9047, #9c4a1a 78%)'
+        },
+        {
+          id: 'cookie-cacau',
+          name: 'Cookie Triplo Cacau',
+          short: 'Triplo Cacau',
+          desc: 'Massa de cacau escuro com chunks de chocolate ao leite e meio amargo.',
+          bg: 'radial-gradient(circle at 35% 30%, #5c3121, #210e08 78%)'
+        }
+      ];
+
+      let capacity = 6;
+      let boxItems = ['tradicional', 'nutella'];
+      let deliveryMode = 'Entrega em Vila do Mar';
+
+      const flavorGrid = document.getElementById('flavor-grid');
+      const kraftInner = document.getElementById('kraft-inner');
+      const boxFilledEl = document.getElementById('box-filled');
+      const boxCapEl = document.getElementById('box-capacity');
+      const orderTextEl = document.getElementById('order-text');
+      const waOrderBtn = document.getElementById('wa-order-btn');
+      const headerWaLink = document.getElementById('header-wa-link');
+      const footerWaBtn = document.getElementById('footer-wa-btn');
+      const copyOrderBtn = document.getElementById('copy-order-btn');
+      const copyNote = document.getElementById('copy-note');
+      const sizeBtns = Array.from(document.querySelectorAll('.size-btn'));
+      const deliveryBtns = Array.from(document.querySelectorAll('.delivery-pill'));
+      const presetBtn = document.getElementById('preset-lovers-btn');
+      const clearBtn = document.getElementById('clear-box-btn');
+
+      function findFlavor(id) {
+        return flavors.find(function (f) { return f.id === id; });
+      }
+
+      function countByFlavor(id) {
+        return boxItems.filter(function (item) { return item === id; }).length;
+      }
+
+      function renderFlavors() {
+        flavorGrid.innerHTML = '';
+        const isFull = boxItems.length >= capacity;
+
+        flavors.forEach(function (f) {
+          const qty = countByFlavor(f.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flavor-card';
+          btn.disabled = isFull;
+          btn.innerHTML =
+            '<span class="flavor-head">' +
+              '<span class="flavor-swatch" style="background:' + f.bg + ';" aria-hidden="true"></span>' +
+              '<span class="flavor-qty' + (qty > 0 ? ' has-items' : '') + '">' + (qty > 0 ? qty + ' na caixa' : 'Adicionar') + '</span>' +
+            '</span>' +
+            '<span class="flavor-name">' + f.name + '</span>' +
+            '<span class="flavor-desc">' + f.desc + '</span>' +
+            '<span class="flavor-action">' + (isFull ? 'Caixa completa' : '+ Colocar na caixa') + '</span>';
+
+          btn.addEventListener('click', function () {
+            if (boxItems.length < capacity) {
+              boxItems.push(f.id);
+              renderAll();
+            }
+          });
+          flavorGrid.appendChild(btn);
+        });
+      }
+
+      function renderBox() {
+        kraftInner.className = 'kraft-inner' + (capacity === 4 ? ' size-4' : '');
+        kraftInner.innerHTML = '';
+
+        for (let i = 0; i < capacity; i++) {
+          const slot = document.createElement('div');
+          const itemId = boxItems[i];
+          if (itemId) {
+            const f = findFlavor(itemId);
+            slot.className = 'cavity is-filled';
+            const token = document.createElement('button');
+            token.type = 'button';
+            token.className = 'cookie-token';
+            token.style.background = f.bg;
+            token.setAttribute('aria-label', 'Remover ' + f.name + ' da posição ' + (i + 1));
+            token.innerHTML = '<strong>' + f.short + '</strong><span>tirar ×</span>';
+            token.addEventListener('click', (function (idx) {
+              return function () {
+                boxItems.splice(idx, 1);
+                renderAll();
+              };
+            })(i));
+            slot.appendChild(token);
+          } else {
+            slot.className = 'cavity';
+            const num = document.createElement('span');
+            num.className = 'cavity-empty-num';
+            num.textContent = String(i + 1);
+            slot.appendChild(num);
+          }
+          kraftInner.appendChild(slot);
+        }
+
+        boxFilledEl.textContent = String(boxItems.length);
+        boxCapEl.textContent = String(capacity);
+      }
+
+      function renderOrderMessage() {
+        let msg = '';
+        if (boxItems.length === 0) {
+          msg = 'Olá, Forno Amora! Quero montar uma caixa de ' + capacity + ' unidades em Vila do Mar (' + deliveryMode + '). Pode me enviar os sabores disponíveis hoje?';
+        } else {
+          const summaryParts = [];
+          flavors.forEach(function (f) {
+            const q = countByFlavor(f.id);
+            if (q > 0) summaryParts.push(q + 'x ' + f.name);
+          });
+          msg =
+            'Olá, Forno Amora! Quero pedir uma caixa de ' + capacity + ' unidades (' +
+            boxItems.length + '/' + capacity + ' escolhidas): ' +
+            summaryParts.join(', ') + '. Modalidade: ' + deliveryMode +
+            '. Pode confirmar o valor total e o horário?';
+        }
+
+        orderTextEl.textContent = msg;
+        const href = '#montar-caixa?preview=' + encodeURIComponent(msg);
+        waOrderBtn.setAttribute('href', href);
+        headerWaLink.setAttribute('href', href);
+        footerWaBtn.setAttribute('href', href);
+      }
+
+      function renderAll() {
+        renderFlavors();
+        renderBox();
+        renderOrderMessage();
+      }
+
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeBtns.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+          capacity = Number(btn.dataset.size || 6);
+          if (boxItems.length > capacity) {
+            boxItems = boxItems.slice(0, capacity);
+          }
+          renderAll();
+        });
+      });
+
+      deliveryBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deliveryBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          deliveryMode = btn.dataset.mode || 'Entrega em Vila do Mar';
+          renderOrderMessage();
+        });
+      });
+
+      presetBtn.addEventListener('click', function () {
+        if (capacity === 4) {
+          boxItems = ['tradicional', 'nutella', 'oreo', 'nutella'];
+        } else {
+          boxItems = ['tradicional', 'tradicional', 'nutella', 'nutella', 'oreo', 'oreo'];
+        }
+        renderAll();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        boxItems = [];
+        renderAll();
+      });
+
+      copyOrderBtn.addEventListener('click', function () {
+        const txt = orderTextEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyNote.textContent = 'Pedido copiado! Você também pode tocar no botão acima para abrir direto no WhatsApp (48).';
+          }).catch(function () {
+            copyNote.textContent = 'Use o botão Enviar caixa no WhatsApp (48) acima.';
+          });
+        } else {
+          copyNote.textContent = 'Use o botão Enviar caixa no WhatsApp (48) acima.';
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

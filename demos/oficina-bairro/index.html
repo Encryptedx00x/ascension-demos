@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Oficina Bairro Direta | Mecânica de bairro com prazo combinado</title>
+  <meta name="description" content="Mecânica de bairro: prazo no box e faixa de mão de obra antes de sair de casa, orçamento por escrito e 90 dias de garantia.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Ir direto para o simulador de prazo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" id="topo">
+        <span class="brand-mark" aria-hidden="true">BD</span>
+        <span class="brand-name">Oficina Bairro Direta</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#servicos">Prazos</a>
+        <a href="#balcao">Como atendemos</a>
+        <a href="#horarios">Endereço</a>
+      </nav>
+      <a class="header-phone" href="#contato">(00) 00000-0000</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="simulador" aria-labelledby="titulo-abertura">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="titulo-abertura">Seu carro no box hoje. Prazo combinado antes de mexer.</h1>
+          <p class="lead">Escolha o serviço e diga o modelo do carro. Você vê quanto tempo ele fica no box, a faixa de mão de obra e o que a gente confere, antes de sair de casa.</p>
+
+          <ul class="promises">
+            <li><strong>Orçamento por escrito.</strong> Nenhuma peça é trocada sem o seu sim.</li>
+            <li><strong>Mesmo dia.</strong> Freio, bateria e revisão costumam sair no dia.</li>
+            <li><strong>90 dias de garantia</strong> na mão de obra, anotada na nota.</li>
+          </ul>
+
+          <p class="hero-hours">Aberto de segunda a sexta, 7h30 às 18h. Sábado até 12h30.</p>
+        </div>
+
+        <div class="sim" aria-labelledby="titulo-simulador">
+          <h2 id="titulo-simulador">Quanto tempo meu carro fica no box?</h2>
+
+          <form id="sim-form" class="sim-form" novalidate>
+            <fieldset class="service-fieldset">
+              <legend>Serviço</legend>
+              <div class="service-options">
+                <button type="button" class="srv-btn" data-service="revisao" aria-pressed="true"><span class="srv-name">Revisão</span><span class="srv-time">2h30 a 4h</span></button>
+                <button type="button" class="srv-btn" data-service="freio" aria-pressed="false"><span class="srv-name">Freio</span><span class="srv-time">1h15 a 2h</span></button>
+                <button type="button" class="srv-btn" data-service="bateria" aria-pressed="false"><span class="srv-name">Bateria</span><span class="srv-time">30 min a 1h</span></button>
+                <button type="button" class="srv-btn" data-service="ar" aria-pressed="false"><span class="srv-name">Ar-condicionado</span><span class="srv-time">1h30 a 3h</span></button>
+                <button type="button" class="srv-btn" data-service="suspensao" aria-pressed="false"><span class="srv-name">Barulho na suspensão</span><span class="srv-time">2h a 4h30</span></button>
+              </div>
+            </fieldset>
+
+            <div class="vehicle-row">
+              <div class="field">
+                <label for="car-model">Modelo do carro</label>
+                <input id="car-model" name="model" type="text" placeholder="Onix, HB20, Strada..." autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="car-year">Ano</label>
+                <select id="car-year" name="year">
+                  <option value="2021 a 2026">2021 a 2026</option>
+                  <option value="2016 a 2020" selected>2016 a 2020</option>
+                  <option value="2010 a 2015">2010 a 2015</option>
+                  <option value="Anterior a 2010">Anterior a 2010</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="car-note">O que você percebeu (opcional)</label>
+              <input id="car-note" name="note" type="text" placeholder="Barulho na lombada, luz acesa no painel..." autocomplete="off">
+            </div>
+
+            <div class="slip" id="sim-result" aria-live="polite">
+              <div class="slip-head">
+                <span>Ordem de serviço, prévia</span>
+                <span class="slip-no">Nº 0412</span>
+              </div>
+              <dl class="slip-lines">
+                <div class="slip-line slip-line-main">
+                  <dt>Tempo no box</dt>
+                  <dd id="res-time">2h30 a 4h00 (entrega no mesmo dia)</dd>
+                </div>
+                <div class="slip-line">
+                  <dt>Garantia</dt>
+                  <dd id="res-warranty">90 dias mão de obra</dd>
+                </div>
+                <div class="slip-line">
+                  <dt>Mão de obra</dt>
+                  <dd id="res-price">R$ 240 a R$ 380 (peças orçadas à parte após conferência)</dd>
+                </div>
+                <div class="slip-line">
+                  <dt>A gente confere</dt>
+                  <dd id="res-scope">Troca de óleo e filtros, nível de fluidos, correias, velas, freios e leitura de falhas.</dd>
+                </div>
+              </dl>
+
+              <label class="slip-label" for="res-summary">Resumo para mandar no WhatsApp ou mostrar no balcão</label>
+              <textarea id="res-summary" class="summary-text" rows="5" readonly>Pedido de atendimento · Oficina Bairro Direta
+Serviço: Revisão preventiva completa
+Veículo: Não informado (2016 a 2020)
+Prazo estimado no box: 2h30 a 4h00 (entrega no mesmo dia)
+Observação: Sem observação adicional.</textarea>
+
+              <div class="sim-actions">
+                <button type="button" id="btn-copy-summary" class="btn-primary">Copiar resumo</button>
+                <button type="button" id="btn-reset-sim" class="btn-ghost">Limpar</button>
+              </div>
+              <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+          <noscript>
+            <p class="noscript-note">Sem JavaScript, os prazos estão na tabela abaixo. Ou ligue: (00) 00000-0000.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <div class="band-head">
+          <h2 id="titulo-servicos">Os cinco serviços que mais chegam aqui</h2>
+          <p>O tempo conta a partir da entrada do carro no box. Se aparecer surpresa na desmontagem, a gente liga antes de continuar.</p>
+        </div>
+
+        <table class="service-table">
+          <thead>
+            <tr>
+              <th scope="col">Serviço</th>
+              <th scope="col">Quando procurar</th>
+              <th scope="col">No box</th>
+              <th scope="col">Garantia</th>
+              <th scope="col"><span class="sr-only">Simular</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Revisão preventiva</th>
+              <td data-label="Quando">A cada 10 mil km, 12 meses ou antes de pegar estrada.</td>
+              <td data-label="No box" class="t-time">2h30 a 4h</td>
+              <td data-label="Garantia">90 dias na mão de obra e garantia do fabricante nas peças</td>
+              <td><button type="button" class="table-sim-btn" data-pick="revisao">Simular</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Freio (pastilha e disco)</th>
+              <td data-label="Quando">Assobio ao frear, pedal baixo ou volante vibrando.</td>
+              <td data-label="No box" class="t-time">1h15 a 2h</td>
+              <td data-label="Garantia">90 dias na mão de obra, fluido conferido junto</td>
+              <td><button type="button" class="table-sim-btn" data-pick="freio">Simular</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Bateria e partida</th>
+              <td data-label="Quando">Carro pesado para ligar de manhã ou luz da bateria acesa.</td>
+              <td data-label="No box" class="t-time">30 min a 1h</td>
+              <td data-label="Garantia">Teste do alternador na hora e garantia da bateria na nota</td>
+              <td><button type="button" class="table-sim-btn" data-pick="bateria">Simular</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Ar-condicionado</th>
+              <td data-label="Quando">Vento fraco, ar sem gelar ou cheiro de mofo.</td>
+              <td data-label="No box" class="t-time">1h30 a 3h</td>
+              <td data-label="Garantia">90 dias na recarga, vedação e higienização</td>
+              <td><button type="button" class="table-sim-btn" data-pick="ar">Simular</button></td>
+            </tr>
+            <tr>
+              <th scope="row">Barulho na suspensão</th>
+              <td data-label="Quando">Batida seca no buraco, estalo ao virar ou carro puxando.</td>
+              <td data-label="No box" class="t-time">2h a 4h30</td>
+              <td data-label="Garantia">90 dias na mão de obra, folgas anotadas em checklist</td>
+              <td><button type="button" class="table-sim-btn" data-pick="suspensao">Simular</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band band-concrete" id="balcao" aria-labelledby="titulo-balcao">
+      <div class="container">
+        <div class="band-head">
+          <h2 id="titulo-balcao">Do balcão até a chave na sua mão</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Você conta o sintoma</h3>
+            <p>O que sentiu ao dirigir, quando começou. A gente olha o básico no pátio ou no elevador e combina o horário de retorno.</p>
+          </li>
+          <li>
+            <h3>Orçamento por escrito, por prioridade</h3>
+            <p>O que precisa ser feito hoje para rodar seguro e o que pode esperar a próxima revisão. Nada é trocado sem o seu sim.</p>
+          </li>
+          <li>
+            <h3>Entrega no prazo, garantia na nota</h3>
+            <p>Ordem numerada, quilometragem anotada, 90 dias de garantia na mão de obra. As peças antigas ficam separadas para você conferir.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="horarios" aria-labelledby="titulo-horarios">
+      <div class="container location-grid">
+        <div>
+          <div class="band-head">
+            <h2 id="titulo-horarios">Onde fica e quando passar</h2>
+          </div>
+
+          <table class="hours-table">
+            <tbody>
+              <tr><th scope="row">Segunda a sexta</th><td>7h30 às 12h e 13h15 às 18h</td></tr>
+              <tr><th scope="row">Sábado</th><td>8h às 12h30, só revisão rápida e bateria</td></tr>
+              <tr><th scope="row">Domingo e feriado</th><td>Fechado</td></tr>
+              <tr><th scope="row">Orçamento</th><td>Em até 40 minutos depois que o carro chega</td></tr>
+            </tbody>
+          </table>
+
+          <div class="address-block" id="contato">
+            <p class="address-main">Rua das Palmeiras, 412, Vila Nova</p>
+            <p>Em frente ao Posto Central, 200 m depois da rotatória da Av. Brasil.</p>
+            <p>Balcão: <a href="#contato">(00) 00000-0000</a></p>
+            <div class="address-actions">
+              <button type="button" id="btn-copy-address" class="btn-secondary">Copiar endereço e telefone</button>
+              <span class="copy-feedback" id="address-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="map-box">
+          <svg viewBox="0 0 480 310" role="img" aria-label="Croqui ilustrativo da Vila Nova com a Rua das Palmeiras, a Av. Brasil e o Posto Central">
+            <rect width="480" height="310" fill="#DCDBD5"/>
+            <rect x="24" y="24" width="160" height="96" fill="#F3F2EE"/>
+            <rect x="220" y="24" width="236" height="96" fill="#F3F2EE"/>
+            <rect x="24" y="156" width="160" height="130" fill="#F3F2EE"/>
+            <rect x="220" y="156" width="236" height="130" fill="#F3F2EE"/>
+            <path d="M0 138H480" stroke="#FFFFFF" stroke-width="22"/>
+            <path d="M202 0V310" stroke="#FFFFFF" stroke-width="22"/>
+            <path d="M0 138H480M202 0V310" stroke="#B9B7AF" stroke-width="1" stroke-dasharray="8 8"/>
+            <circle cx="202" cy="138" r="22" fill="#DCDBD5" stroke="#1E3A5C" stroke-width="2"/>
+            <circle cx="202" cy="138" r="7" fill="#F3F2EE" stroke="#1E3A5C" stroke-width="1.5"/>
+            <rect x="304" y="172" width="110" height="44" fill="#FFFFFF" stroke="#1E3A5C" stroke-width="1.5"/>
+            <text x="359" y="198" text-anchor="middle" fill="#1E3A5C" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="12" font-weight="600">Posto Central</text>
+            <rect x="282" y="50" width="154" height="56" fill="#1E3A5C"/>
+            <rect x="282" y="50" width="8" height="56" fill="#F5C518"/>
+            <text x="363" y="74" text-anchor="middle" fill="#FFFFFF" font-family="Archivo,Segoe UI,sans-serif" font-size="13" font-weight="700">Bairro Direta</text>
+            <text x="363" y="93" text-anchor="middle" fill="#C9D3E0" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="11">Rua das Palmeiras, 412</text>
+            <circle cx="359" cy="126" r="6" fill="#F5C518" stroke="#1E3A5C" stroke-width="2"/>
+            <text x="34" y="142" fill="#17191C" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="11" font-weight="600">Rua das Palmeiras</text>
+            <text x="190" y="254" fill="#17191C" font-family="IBM Plex Sans,Segoe UI,sans-serif" font-size="11" font-weight="600" transform="rotate(-90 190 254)">Av. Brasil</text>
+          </svg>
+          <figcaption>Croqui ilustrativo, sem mapa externo.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Oficina Bairro Direta</strong> é uma demonstração da <a href="https://ascn.codes">Ascension Tecnologias</a>.</p>
+      <p>Endereço, telefone e valores são fictícios. Nada do que você digita sai do navegador.</p>
+    </div>
+  </footer>
+</body>
+</html>

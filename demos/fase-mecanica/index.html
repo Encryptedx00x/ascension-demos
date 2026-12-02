@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fase Mecânica | Antes da peça, a explicação</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="oficina-02-fase-exemplar-v2.css">
+  <script src="oficina-02-fase-exemplar-v2.js" defer></script>
+</head>
+<body class="fase-v2" data-study="fase-v2" data-motion="dynamic">
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <div class="lab">
+    <span>Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real)</span>
+    <a href="../../">Todas as demos</a>
+  </div>
+
+  <header class="mast">
+    <div class="mast-brand">
+      <div class="mark">Fase mecânica</div>
+      <span class="serial">Oficina automotiva · Caderno 02</span>
+    </div>
+    <nav class="subnav" aria-label="Seções do caderno técnico">
+      <a href="#prancha">01 Prancha</a>
+      <a href="#metodo">02 Método</a>
+      <a href="#escopo">03 Escopo</a>
+      <a href="#agendamento">04 Pré-diagnóstico</a>
+    </nav>
+    <div class="mast-tools">
+      <button type="button" id="toggle-static-motion" class="motion-toggle" aria-pressed="false" title="Alternar entre animação suave e modo estático imediato">
+        Modo estático: desligado
+      </button>
+    </div>
+  </header>
+
+  <main id="prancha" class="stage-shell">
+    <aside class="command-deck" aria-label="Controles da prancha técnica">
+      <div class="deck-intro">
+        <p class="serial">Caderno de diagnóstico</p>
+        <h1>Antes da peça, a explicação.</h1>
+        <p class="deck-lead">Uma leitura por vez. Sem siglas no caminho.</p>
+      </div>
+
+      <div class="deck-controls">
+        <div class="system-tabs" role="group" aria-label="Selecionar sistema mecânico">
+          <button type="button" data-fase="freio" aria-pressed="true">01 / Freio</button>
+          <button type="button" data-fase="suspensao" aria-pressed="false">02 / Suspensão</button>
+          <button type="button" data-fase="eletrica" aria-pressed="false">03 / Elétrica</button>
+        </div>
+
+        <div class="foco-panel">
+          <div class="foco-head">
+            <span class="foco-label">Foco da prancha</span>
+            <span class="foco-readout" id="zoom-readout">Vista 100% · Conjunto</span>
+          </div>
+          <div class="foco-buttons" role="group" aria-label="Destacar ponto de inspeção">
+            <button type="button" data-ponto="todos" aria-pressed="true">Conjunto</button>
+            <button type="button" data-ponto="01" aria-pressed="false">Ponto 01</button>
+            <button type="button" data-ponto="02" aria-pressed="false">Ponto 02</button>
+          </div>
+          <div class="inspect-scrub">
+            <label for="inspect-range">Varredura contínua da inspeção (01 a 02)</label>
+            <input id="inspect-range" type="range" min="0" max="100" value="0" aria-valuetext="Conjunto completo">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="diagram" aria-label="Prancha técnica interativa">
+      <div class="diagram-head">
+        <span>Laboratório visual de mecânica</span>
+        <span id="sheet-code">Prancha conceitual 001 / Freio</span>
+      </div>
+
+      <div class="svg-frame">
+        <svg id="fase-svg" viewBox="0 0 700 400" role="img" aria-label="Prancha técnica interativa com zoom e foco nos diagramas de freio, suspensão e elétrica">
+          <defs>
+            <pattern id="grid-v2" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M28 0H0V28" fill="none" stroke="#d7e0f4" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="-120" y="-120" width="940" height="640" fill="url(#grid-v2)"/>
+
+          <g id="svg-freio" class="sheet-group">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="310" cy="195" r="148"/>
+              <circle cx="310" cy="195" r="118"/>
+              <circle cx="310" cy="195" r="58"/>
+              <circle cx="310" cy="195" r="20"/>
+              <path d="M310 25V365M135 195H485" stroke-dasharray="5 7"/>
+              <circle cx="330" cy="150" r="6"/>
+              <circle cx="265" cy="185" r="6"/>
+              <circle cx="312" cy="242" r="6"/>
+              <circle cx="290" cy="155" r="4"/>
+              <circle cx="352" cy="210" r="4"/>
+            </g>
+            <g class="callout-01" data-callout="01">
+              <path d="M428 68L470 94L466 218L430 245L396 216L404 100Z" fill="#e9eef2" stroke="currentColor" stroke-width="3.5"/>
+              <circle cx="445" cy="135" r="7" fill="currentColor"/>
+              <path d="M452 135H555V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="570" y="34" width="106" height="32" fill="#103ad1"/>
+              <text x="623" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 PINÇA</text>
+            </g>
+            <g class="callout-02" data-callout="02">
+              <circle cx="348" cy="306" r="7" fill="currentColor"/>
+              <path d="M355 306H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="570" y="318" width="106" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
+              <text x="623" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 DISCO</text>
+            </g>
+          </g>
+
+          <g id="svg-suspensao" class="sheet-group" hidden>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M320 22V370M145 310H505" stroke-dasharray="5 7"/>
+              <rect x="336" y="220" width="54" height="82" fill="#e9eef2" stroke-width="2.5"/>
+              <circle cx="363" cy="261" r="18"/>
+              <circle cx="363" cy="261" r="6" fill="currentColor"/>
+            </g>
+            <g class="callout-01" data-callout="01">
+              <rect x="275" y="42" width="90" height="22" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="308" y="64" width="24" height="86" fill="#d7e0f4" stroke="currentColor" stroke-width="2"/>
+              <rect x="298" y="150" width="44" height="118" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M272 80L368 96L270 114L368 130L270 148L368 164L274 180" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="368" cy="114" r="7" fill="currentColor"/>
+              <path d="M375 114H550V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="556" y="34" width="120" height="32" fill="#103ad1"/>
+              <text x="616" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 MOLA/TORRE</text>
+            </g>
+            <g class="callout-02" data-callout="02">
+              <path d="M180 302L355 292L355 312L180 326Z" fill="#e9eef2" stroke="currentColor" stroke-width="3"/>
+              <circle cx="184" cy="314" r="14" fill="#d7e0f4" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="184" cy="314" r="5" fill="currentColor"/>
+              <circle cx="358" cy="302" r="10" fill="currentColor"/>
+              <path d="M368 302H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="556" y="318" width="120" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
+              <text x="616" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 BANDEJA</text>
+            </g>
+          </g>
+
+          <g id="svg-eletrica" class="sheet-group" hidden>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M90 195H520M285 60V340" stroke-dasharray="5 7"/>
+              <path d="M135 245V320H210M120 320H150M126 327H144" stroke-width="2"/>
+            </g>
+            <g class="callout-01" data-callout="01">
+              <rect x="105" y="110" width="130" height="92" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="122" y="96" width="22" height="14" fill="currentColor"/>
+              <rect x="196" y="96" width="22" height="14" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
+              <text x="133" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">+</text>
+              <text x="207" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">-</text>
+              <text x="170" y="176" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="700">12.6V · CCA</text>
+              <circle cx="335" cy="135" r="42" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="335" cy="135" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M235 135H293" stroke="currentColor" stroke-width="3.5"/>
+              <circle cx="377" cy="135" r="7" fill="currentColor"/>
+              <path d="M384 135H545V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="556" y="34" width="120" height="32" fill="#103ad1"/>
+              <text x="616" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 CARGA 14V</text>
+            </g>
+            <g class="callout-02" data-callout="02">
+              <rect x="275" y="232" width="150" height="78" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M295 256H405M295 274H375M295 292H395" stroke="currentColor" stroke-width="2"/>
+              <path d="M170 202V270H275" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="425" cy="272" r="7" fill="currentColor"/>
+              <path d="M432 272H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="556" y="318" width="120" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
+              <text x="616" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 SENSORES</text>
+            </g>
+          </g>
+
+          <g id="focus-reticle" transform="translate(350, 195)" opacity="0.22" pointer-events="none">
+            <circle cx="0" cy="0" r="24" fill="none" stroke="#103ad1" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M-32 0H-14M14 0H32M0 -32V-14M0 14V32" stroke="#103ad1" stroke-width="1.5"/>
+          </g>
+
+          <text x="20" y="378" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" letter-spacing="0.04em">ESTUDO 2D AUTORAL / SEM ESCALA EXECUTIVA</text>
+        </svg>
+      </div>
+
+      <div class="readout">
+        <div class="readout-head">
+          <span class="serial" id="callout-tag">Leitura do conjunto · 01 e 02</span>
+          <h2 id="part">Freio</h2>
+        </div>
+        <div class="readout-body">
+          <p class="status" id="result" aria-live="polite">A frenagem começa no pedal e depende da folga entre pinça (01) e disco ventilado (02). Medimos espessura em milímetros antes de sugerir troca.</p>
+          <div class="callout-cards">
+            <button type="button" class="c-card" id="card-01" data-card-focus="01" aria-pressed="false">
+              <strong>Ponto 01 · Pinça e pastilhas</strong>
+              <span id="desc-01">Verifica-se o desgaste par a par e o recuo livre do êmbolo hidráulico.</span>
+            </button>
+            <button type="button" class="c-card" id="card-02" data-card-focus="02" aria-pressed="false">
+              <strong>Ponto 02 · Pista do disco</strong>
+              <span id="desc-02">Leitura de empenamento lateral e espessura mínima gravada na borda.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="fase-section" id="metodo" aria-labelledby="titulo-metodo">
+    <div class="section-head">
+      <p class="serial">Caderno de processo / seção 02</p>
+      <h2 id="titulo-metodo">Como o diagnóstico é documentado em 3 etapas</h2>
+      <p class="prose">Nenhuma chave entra no cofre sem antes registrar o sintoma relatado, medir a tolerância física e mostrar a peça antiga ao lado da especificação.</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-box">
+        <div class="step-num">ETAPA 01 / ESCUTA E PROVA DE RODAGEM</div>
+        <h3>Reprodução do sintoma</h3>
+        <p>Registramos em ficha aberta a velocidade, a temperatura do motor e o tipo de piso em que o ruído, vibração ou aviso ocorre. O motorista acompanha o apontamento inicial.</p>
+        <p class="step-meta">Entregável: Ficha de entrada numerada</p>
+      </article>
+      <article class="step-box">
+        <div class="step-num">ETAPA 02 / MEDIÇÃO COMPARATIVA</div>
+        <h3>Instrumento antes de palpite</h3>
+        <p>Usamos paquímetro, relógio comparador, teste de queda de tensão e leitura de parâmetros em tempo real. Cada número medido é comparado com a faixa nominal do fabricante.</p>
+        <p class="step-meta">Entregável: Prancha com medidas 01 e 02</p>
+      </article>
+      <article class="step-box">
+        <div class="step-num">ETAPA 03 / APROVAÇÃO POR PRIORIDADE</div>
+        <h3>O que é urgente e o que pode esperar</h3>
+        <p>Separamos o orçamento em itens de segurança imediata e itens de acompanhamento preventivo para os próximos meses, sem venda casada nem troca por tentativa.</p>
+        <p class="step-meta">Entregável: Laudo claro + peças trocadas separadas</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="fase-section" id="escopo" aria-labelledby="titulo-escopo">
+    <div class="section-head">
+      <p class="serial">Transparência técnica / seção 03</p>
+      <h2 id="titulo-escopo">Matriz de escopo e critério de decisão</h2>
+      <p class="prose">O que examinamos em cada sistema, qual instrumento define a saúde do componente e quando recomendamos manter a peça atual.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Sistema</th>
+            <th>Pontos medidos na bancada</th>
+            <th>Critério para manter a peça</th>
+            <th>Critério para intervir</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01 / Freio</strong></td>
+            <td>Espessura de pastilha e disco, ponto de ebulição do fluido e curso de retorno das pinças.</td>
+            <td>Acima da marca mínima em milímetros, desgaste simétrico e umidade do fluido abaixo de 1,5%.</td>
+            <td>Sulco profundo, espessura abaixo do limite gravado no rotor ou contaminação higroscópica do fluido.</td>
+          </tr>
+          <tr>
+            <td><strong>02 / Suspensão</strong></td>
+            <td>Folga axial de pivôs e terminais, integridade de coifas, buchas de bandeja e estanqueidade de amortecedores.</td>
+            <td>Borracha íntegra sem rasgo estrutural e amortecimento firme sem suor de óleo na haste.</td>
+            <td>Folga perceptível na alavanca de inspeção, batente esfarelado ou perda de pressão hidráulica.</td>
+          </tr>
+          <tr>
+            <td><strong>03 / Elétrica</strong></td>
+            <td>Tensão em repouso, queda na partida, ondulação (ripple) do alternador e consumo parasitário em espera.</td>
+            <td>Bateria acima de 12,4V em repouso, carga estável entre 13,8V e 14,4V e fuga inferior a 50 mA.</td>
+            <td>Queda abaixo de 9,8V no arranque, oscilação de regulador ou chicote com resistência elevada no aterramento.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fase-section" id="agendamento" aria-labelledby="titulo-agenda">
+    <div class="agenda-grid">
+      <div>
+        <p class="serial">Ficha de bancada / seção 04</p>
+        <h2 id="titulo-agenda">Monte sua ficha de pré-diagnóstico</h2>
+        <p class="prose">Preencha os sintomas observados para gerar uma pauta técnica estruturada antes de levar o veículo. Nenhum dado sai do seu navegador.</p>
+        <p class="muted">Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real).</p>
+      </div>
+      <form class="fase-form" id="fase-form" novalidate>
+        <div class="field-row">
+          <label for="fase-sistema">Sistema principal a investigar</label>
+          <select id="fase-sistema" name="sistema">
+            <option value="01 / Freio (pedal, ruído ou vibração)">01 / Freio (pedal, ruído ou vibração)</option>
+            <option value="02 / Suspensão (impacto seco, direção puxando)">02 / Suspensão (impacto seco, direção puxando)</option>
+            <option value="03 / Elétrica (partida lenta, luz de bateria/injeção)">03 / Elétrica (partida lenta, luz de bateria/injeção)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="fase-veiculo">Modelo, ano e quilometragem aproximada</label>
+          <input id="fase-veiculo" name="veiculo" type="text" placeholder="Ex.: Hatch 1.6 · 2019 · 68.000 km">
+        </div>
+        <div class="field-row">
+          <label for="fase-condicao">Em que condição o sintoma aparece?</label>
+          <select id="fase-condicao" name="condicao">
+            <option value="Na primeira partida da manhã (motor frio)">Na primeira partida da manhã (motor frio)</option>
+            <option value="Ao frear ou reduzir em velocidade">Ao frear ou reduzir em velocidade</option>
+            <option value="Em piso irregular, lombada ou esterçamento">Em piso irregular, lombada ou esterçamento</option>
+            <option value="Revisão preventiva por tempo ou quilometragem">Revisão preventiva por tempo ou quilometragem</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="fase-relato">Observação livre para o técnico (opcional)</label>
+          <textarea id="fase-relato" name="relato" rows="2" placeholder="Ex.: Trocou pastilhas há 15 mil km; pedal parece mais baixo após viagem."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Gerar pauta técnica local</button>
+          <button type="button" id="fase-copy" class="btn-secondary">Copiar ficha</button>
+        </div>
+        <pre id="fase-output" class="fase-output" aria-live="polite">PAUTA TÉCNICA #001 · FASE MECÂNICA (SIMULAÇÃO LOCAL)
+Sistema: 01 / Freio (pedal, ruído ou vibração)
+Condição: Na primeira partida da manhã (motor frio)
+Protocolo: Medir Ponto 01 e Ponto 02 antes de orçar componentes.</pre>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    Identidade fictícia · demonstração da Ascension Tecnologias (não é site de empresa real).
+    <noscript> JavaScript desligado: a composição e as seções técnicas permanecem visíveis; a alternância dinâmica e o zoom suave requerem scripts.</noscript>
+  </footer>
+</body>
+</html>

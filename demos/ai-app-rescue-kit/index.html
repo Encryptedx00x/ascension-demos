@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI App Rescue Kit | Seu app feito com IA pronto para cobrar em 7 dias</title>
+  <meta name="description" content="Piloto de 7 dias para estabilizar apps feitos com Lovable, Bolt, v0 ou Cursor: chaves no servidor, pagamento validado, banco fechado e deploy testado.">
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+    /* Triage chart: the app is the patient. Cool clinical surface, triage colors carry meaning only. */
+    :root {
+      --surface: #ECEFF3;
+      --card: #FFFFFF;
+      --ink: #0E1A2B;
+      --muted: #4D5B6E;
+      --line: #D3D9E1;
+      --red: #C8102E;
+      --red-soft: #FBE7EA;
+      --amber: #9A6700;
+      --amber-soft: #FFF1CC;
+      --green: #1B7F4C;
+      --green-soft: #E2F4EA;
+      --blue: #2350B8;
+      --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+    /* Header */
+    .top { display: flex; align-items: center; gap: 24px; padding: 20px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; }
+    .logo-cross { width: 26px; height: 26px; position: relative; background: var(--red); border-radius: 6px; }
+    .logo-cross::before, .logo-cross::after { content: ""; position: absolute; background: #fff; border-radius: 1px; }
+    .logo-cross::before { left: 11px; top: 6px; width: 4px; height: 14px; }
+    .logo-cross::after { left: 6px; top: 11px; width: 14px; height: 4px; }
+    .top nav { display: flex; gap: 22px; margin-left: auto; }
+    .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    .top nav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 40px 0 96px; }
+    .hero h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; }
+    .lead { margin-top: 22px; font-size: 19px; color: var(--muted); max-width: 32em; }
+    .offer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+    .offer-price { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .offer-price small { font-size: 15px; font-weight: 400; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; }
+    .btn:hover { background: #22324A; }
+
+    /* Chart (the memorable element) */
+    .chart { background: var(--card); border-radius: 14px; box-shadow: 0 1px 0 var(--line), 0 30px 60px -30px rgba(14, 26, 43, 0.35); overflow: hidden; }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .patient { font-size: 14px; color: var(--muted); }
+    .patient strong { display: block; font-family: var(--mono); font-size: 14px; color: var(--ink); font-weight: 600; }
+    .toggle { display: inline-flex; background: var(--surface); border-radius: 9px; padding: 3px; }
+    .toggle button { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); padding: 7px 14px; border-radius: 7px; cursor: pointer; min-height: 36px; }
+    .toggle button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(14, 26, 43, 0.18); }
+
+    .vitals { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px; }
+    .score { font-size: 64px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--state); transition: color 0.3s; }
+    .score small { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    .ecg { width: 100%; height: 64px; display: block; }
+    .ecg path { fill: none; stroke: var(--state); stroke-width: 2.5; stroke-linejoin: round; transition: stroke 0.3s; }
+    .chart[data-state="antes"] { --state: var(--red); }
+    .chart[data-state="depois"] { --state: var(--green); }
+
+    .rows { list-style: none; margin: 0; padding: 0 20px; }
+    .row { display: grid; grid-template-columns: 9.5em 6.2em minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line); }
+    .row-name { font-weight: 600; font-size: 15px; }
+    .tag { justify-self: start; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .tag[data-level="critico"] { background: var(--red-soft); color: var(--red); }
+    .tag[data-level="atencao"] { background: var(--amber-soft); color: var(--amber); }
+    .tag[data-level="estavel"] { background: var(--green-soft); color: var(--green); }
+    .row-text { font-size: 15px; color: var(--muted); }
+
+    .code { margin: 8px 0 0; padding: 16px 20px; background: #0E1A2B; color: #DCE4EE; font: 13px/1.6 var(--mono); overflow-x: auto; }
+    .code .c { color: #8C9BB0; }
+    .code .bad { color: #FF8A9A; }
+    .code .ok { color: #7FD8A6; }
+
+    @media (prefers-reduced-motion: reduce) { .score, .ecg path { transition: none; } }
+
+    /* Sections */
+    .section { padding: 88px 0; background: var(--card); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.02em; max-width: 22em; }
+    .section-lead { margin-top: 14px; color: var(--muted); max-width: 38em; }
+
+    /* Seven days: a real sequence */
+    .days { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+    .days li { padding: 18px 18px 0 0; position: relative; }
+    .days li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+    .days li:last-child::before { background: var(--green); border-color: var(--green); }
+    .day { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .days h3 { margin-top: 4px; font-size: 18px; line-height: 1.25; }
+    .days p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+    /* Scope */
+    .scope { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; margin-top: 40px; }
+    .scope h3 { font-size: 18px; margin-bottom: 8px; }
+    .scope ul { margin: 0; padding: 0; list-style: none; }
+    .scope li { padding: 14px 0; border-top: 1px solid var(--line); }
+    .scope li strong { display: block; }
+    .scope .in li span { color: var(--muted); font-size: 16px; }
+    .scope .out li { color: var(--muted); font-size: 16px; }
+
+    /* Price */
+    .price { background: var(--ink); color: #fff; }
+    .price-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .price h2 { color: #fff; }
+    .price .section-lead { color: #B7C3D3; }
+    .amount { font-size: clamp(44px, 6vw, 72px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .amount-alt { margin-top: 10px; font-size: 18px; color: #B7C3D3; }
+    .terms { margin-top: 24px; padding-top: 20px; border-top: 1px solid #2B3B52; color: #DCE4EE; }
+    .after { margin-top: 28px; padding: 18px 20px; border: 1px solid #2B3B52; border-radius: 10px; color: #B7C3D3; font-size: 16px; }
+    .after strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    footer { padding: 32px 0; font-size: 15px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+
+    @media (max-width: 980px) {
+      .hero, .scope, .price-grid { grid-template-columns: 1fr; gap: 40px; }
+      .days { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .wrap { width: calc(100% - 28px); }
+      .top nav { display: none; }
+      .hero { padding: 16px 0 64px; }
+      .lead { font-size: 17px; }
+      .chart-head { flex-wrap: wrap; }
+      .toggle { width: 100%; }
+      .toggle button { flex: 1; }
+      .vitals { grid-template-columns: 1fr; gap: 8px; }
+      .score { font-size: 52px; }
+      .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+      .row-text { grid-column: 1 / -1; }
+      .section { padding: 64px 0; }
+      .days { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); margin-left: 6px; }
+      .days li { padding: 0 0 24px 22px; }
+      .days li::before { top: 4px; left: -7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="#"><span class="logo-cross" aria-hidden="true"></span>AI App Rescue Kit</a>
+      <nav aria-label="Seções">
+        <a href="#dias">Os 7 dias</a>
+        <a href="#escopo">Escopo</a>
+        <a href="#preco">Preço</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Seu app feito com IA funciona na demo. A gente faz ele funcionar com cliente pagando.</h1>
+        <p class="lead">Lovable, Bolt, v0 e Cursor tiram a ideia do papel. Chave exposta, Pix sem confirmação e banco aberto impedem que ela cobre. O piloto resolve isso em 7 dias, com escopo e preço fechados.</p>
+        <div class="offer">
+          <p class="offer-price">R$ 1.190 <small>ou US$ 290</small></p>
+          <a class="btn" href="#escopo">Ver o que entra</a>
+        </div>
+      </div>
+
+      <article class="chart" id="chart" data-state="antes" aria-labelledby="chart-title">
+        <div class="chart-head">
+          <p class="patient" id="chart-title">Prontuário do app <strong>seu-app.exemplo.com</strong></p>
+          <div class="toggle" role="group" aria-label="Momento do prontuário">
+            <button type="button" data-state="antes" aria-pressed="true">Na chegada</button>
+            <button type="button" data-state="depois" aria-pressed="false">Na alta</button>
+          </div>
+        </div>
+
+        <div class="vitals">
+          <p class="score"><span id="score">18</span><small>saúde, de 100</small></p>
+          <svg class="ecg" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true">
+            <path id="ecg" d="M0 30 L40 30 L48 12 L56 48 L64 30 L110 30 L114 22 L120 52 L128 6 L136 30 L190 30 L196 40 L200 30 L250 30 L256 10 L262 54 L270 30 L320 30"/>
+          </svg>
+        </div>
+
+        <ul class="rows" aria-live="polite">
+          <li class="row" data-before="critico|Token do gateway e chave de admin dentro do código que vai para o navegador." data-after="estavel|Chaves só no servidor, em variáveis de ambiente e Edge Functions.">
+            <span class="row-name">Chaves de API</span><span class="tag"></span><span class="row-text"></span>
+          </li>
+          <li class="row" data-before="critico|O preço vem do navegador. O webhook não confere assinatura nem repetição." data-after="estavel|Preço calculado no servidor, webhook assinado e baixa automática do Pix.">
+            <span class="row-name">Pagamento</span><span class="tag"></span><span class="row-text"></span>
+          </li>
+          <li class="row" data-before="critico|Tabelas do Supabase sem Row Level Security: qualquer usuário lê tudo." data-after="estavel|RLS ativa em todas as tabelas, com política por usuário.">
+            <span class="row-name">Banco de dados</span><span class="tag"></span><span class="row-text"></span>
+          </li>
+          <li class="row" data-before="atencao|A sessão cai no meio da compra e o cliente desiste." data-after="estavel|Sessão renovada, cadastro até pagamento testado ponta a ponta.">
+            <span class="row-name">Login</span><span class="tag"></span><span class="row-text"></span>
+          </li>
+          <li class="row" data-before="atencao|Publicado na mão, sem teste e sem como voltar atrás." data-after="estavel|Deploy repetível, checklist escrito e vídeo de 5 minutos.">
+            <span class="row-name">Deploy</span><span class="tag"></span><span class="row-text"></span>
+          </li>
+        </ul>
+
+        <pre class="code" id="code-antes"><span class="c">// checkout.ts, na chegada</span>
+<span class="bad">const MP_TOKEN = "APP_USR-EXEMPLO-EXPOSTO";</span>
+fetch("/api/checkout", {
+  method: "POST",
+  body: JSON.stringify({ <span class="bad">amount: inputPrice</span> })
+});</pre>
+        <pre class="code" id="code-depois" hidden><span class="c">// checkout.ts, na alta (roda no servidor)</span>
+<span class="ok">const priceCents = await db.getProductPrice(productId);</span>
+const payment = await gateway.createPix({
+  amountCents: priceCents,
+  <span class="ok">idempotencyKey: orderId</span>
+});</pre>
+      </article>
+    </section>
+  </div>
+
+  <section class="section" id="dias" aria-labelledby="dias-titulo">
+    <div class="wrap">
+      <h2 id="dias-titulo">Do diagnóstico à alta em 7 dias</h2>
+      <p class="section-lead">Você acompanha cada etapa e só paga a segunda metade depois de testar tudo no seu ambiente.</p>
+      <ol class="days">
+        <li><span class="day">Dia 1</span><h3>Diagnóstico</h3><p>Leitura do código e do banco. Você recebe a lista do que trava a venda.</p></li>
+        <li><span class="day">Dia 2</span><h3>Segredos e banco</h3><p>Chaves saem do navegador. RLS em todas as tabelas.</p></li>
+        <li><span class="day">Dias 3 e 4</span><h3>Pagamento</h3><p>Mercado Pago ou Stripe, com preço no servidor e webhook validado.</p></li>
+        <li><span class="day">Dia 5</span><h3>Bugs críticos</h3><p>Até 3 bugs que impedem cadastro, login ou compra.</p></li>
+        <li><span class="day">Dia 6</span><h3>Testes</h3><p>Fluxo completo em sandbox e em produção.</p></li>
+        <li><span class="day">Dia 7</span><h3>Alta</h3><p>Deploy estável, checklist escrito e vídeo de 5 minutos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="escopo" aria-labelledby="escopo-titulo">
+    <div class="wrap">
+      <h2 id="escopo-titulo">O que entra e o que fica de fora</h2>
+      <div class="scope">
+        <div class="in">
+          <h3>Entra no piloto</h3>
+          <ul>
+            <li><strong>Auditoria de segurança e estabilidade</strong><span>Chaves expostas, regras do banco, autenticação e rotas sensíveis, com checklist.</span></li>
+            <li><strong>Até 3 bugs críticos</strong><span>Os que impedem cadastro, login ou compra.</span></li>
+            <li><strong>Um gateway de pagamento funcionando</strong><span>Mercado Pago (Pix e checkout transparente) ou Stripe, com webhook validado.</span></li>
+            <li><strong>Deploy e entrega</strong><span>Checklist de testes ponta a ponta e um vídeo curto mostrando a operação.</span></li>
+          </ul>
+        </div>
+        <div class="out">
+          <h3>Fica de fora</h3>
+          <ul>
+            <li>Redesign de telas fora do fluxo de compra</li>
+            <li>Integração fiscal ou ERP (NF-e, PDV com várias lojas)</li>
+            <li>Suporte ilimitado depois da entrega</li>
+            <li>Hospedagem, domínio e taxas do gateway</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price" id="preco" aria-labelledby="preco-titulo">
+    <div class="wrap price-grid">
+      <div>
+        <h2 id="preco-titulo">Preço fechado</h2>
+        <p class="section-lead">Sem hora extra e sem contrato longo. Se o escopo mudar, a gente combina antes.</p>
+      </div>
+      <div>
+        <p class="amount">R$ 1.190</p>
+        <p class="amount-alt">US$ 290 para fora do Brasil, via Stripe ou Wise</p>
+        <p class="terms">Metade na entrada. A outra metade depois que você validar a entrega.</p>
+        <p class="after"><strong>Depois da alta, se quiser</strong>R$ 490 ou US$ 149 por mês, sem fidelidade: monitoramento de erros e webhooks, até 4 horas de ajustes e uma revisão de segurança por mês.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Conceito demonstrativo da <a href="https://ascn.codes">Ascension Tecnologias</a>. App, código e diagnóstico são ilustrativos.</p>
+      <p>Nada desta página envia dados.</p>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+    (function () {
+      var chart = document.getElementById("chart");
+      var buttons = chart.querySelectorAll(".toggle button");
+      var rows = chart.querySelectorAll(".row");
+      var scoreEl = document.getElementById("score");
+      var ecg = document.getElementById("ecg");
+      var LABELS = { critico: "Crítico", atencao: "Atenção", estavel: "Estável" };
+      var ECG = {
+        antes: "M0 30 L40 30 L48 12 L56 48 L64 30 L110 30 L114 22 L120 52 L128 6 L136 30 L190 30 L196 40 L200 30 L250 30 L256 10 L262 54 L270 30 L320 30",
+        depois: "M0 30 L40 30 L46 22 L52 30 L60 30 L66 6 L72 50 L78 30 L146 30 L152 22 L158 30 L166 30 L172 6 L178 50 L184 30 L252 30 L258 22 L264 30 L272 30 L278 6 L284 50 L290 30 L320 30"
+      };
+      var SCORE = { antes: 18, depois: 94 };
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var raf = 0;
+
+      function countTo(target) {
+        cancelAnimationFrame(raf);
+        var from = parseInt(scoreEl.textContent, 10) || 0;
+        if (reduce || from === target) { scoreEl.textContent = target; return; }
+        var t0 = performance.now();
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / 600);
+          scoreEl.textContent = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) raf = requestAnimationFrame(step);
+        })(t0);
+      }
+
+      function setState(state) {
+        chart.setAttribute("data-state", state);
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-state") === state)); });
+        rows.forEach(function (row) {
+          var parts = row.getAttribute(state === "antes" ? "data-before" : "data-after").split("|");
+          var tag = row.querySelector(".tag");
+          tag.setAttribute("data-level", parts[0]);
+          tag.textContent = LABELS[parts[0]];
+          row.querySelector(".row-text").textContent = parts[1];
+        });
+        ecg.setAttribute("d", ECG[state]);
+        document.getElementById("code-antes").hidden = state !== "antes";
+        document.getElementById("code-depois").hidden = state !== "depois";
+        countTo(SCORE[state]);
+      }
+
+      buttons.forEach(function (b) { b.addEventListener("click", function () { setState(b.getAttribute("data-state")); }); });
+      setState("antes");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lâmina Marcenaria | Arquitetura em madeira sob medida</title>
+  <meta name="description" content="Exploracao Experimental (Lab C) para Lâmina Marcenaria em Vila Serena: palco espacial 3D interativo, tipografia cinetica, scroll storytelling e fallback para reduced motion.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    @font-face {
+      font-family: "Barlow Condensed";
+      src: url("assets/fonts/barlow-condensed.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/instrument-serif.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0c0e;
+      --bg-panel: #121418;
+      --bg-card: #171a20;
+      --ivory: #f3efe6;
+      --muted: #a39f96;
+      --brass: #cfa170;
+      --brass-bright: #e7c093;
+      --mineral: #5e8c76;
+      --line: rgba(243, 239, 230, 0.14);
+      --line-strong: rgba(243, 239, 230, 0.28);
+      --display: "Barlow Condensed", Impact, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ivory);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    a, button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brass-bright);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--brass);
+      color: var(--bg);
+      padding: 12px 18px;
+      z-index: 1000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Barra superior estilo Lusion */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 3vw, 40px);
+      background: rgba(11, 12, 14, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hud-brand {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .hud-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 12px rgba(207, 161, 112, 0.7);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--ivory);
+    }
+
+    .pill-btn.primary {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #110e0a;
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--brass-bright);
+      border-color: var(--brass-bright);
+    }
+
+    /* Barra de progresso do scroll */
+    .scroll-meter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: var(--progress, 0%);
+      background: linear-gradient(90deg, var(--mineral), var(--brass));
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    /* Secao Hero + Palco 3D Espacial */
+    .hero-lab {
+      padding: clamp(22px, 3vw, 42px) clamp(16px, 3vw, 40px) 32px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    .lab-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3rem, 7.6vw, 6.8rem);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    h1 .serif-accent {
+      font-family: var(--serif);
+      text-transform: none;
+      font-weight: 400;
+      color: var(--brass-bright);
+      font-size: 0.92em;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-self: end;
+      max-width: 44ch;
+    }
+
+    .hero-summary p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Palco 3D emoldurado inspirado em Lusion */
+    .stage-shell {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(circle at 70% 25%, rgba(207, 161, 112, 0.16), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(94, 140, 118, 0.14), transparent 48%),
+        #0f1115;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 56vh, 540px);
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    #marcenaria-3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      pointer-events: auto;
+      background: rgba(11, 12, 14, 0.78);
+      border: 1px solid rgba(243, 239, 230, 0.2);
+      color: var(--ivory);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-switcher {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(11, 12, 14, 0.78);
+      border: 1px solid rgba(243, 239, 230, 0.2);
+      padding: 4px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mode-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--ivory);
+      color: var(--bg);
+    }
+
+    .stage-overlay-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .telemetry {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d6cfc3;
+      background: rgba(11, 12, 14, 0.76);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 239, 230, 0.16);
+    }
+
+    /* Faixa de miras arquitetonicas estilo Lusion */
+    .crosshair-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 4px 0;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .crosshair-bar .plus {
+      color: var(--brass);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .crosshair-center {
+      text-align: center;
+      color: var(--ivory);
+    }
+
+    /* Faixa de Tipografia Cinetica vinculada ao Scroll */
+    .kinetic-ribbon {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      margin: 26px 0 42px;
+      overflow: hidden;
+      background: #0f1115;
+    }
+
+    .kinetic-track {
+      display: flex;
+      gap: 32px;
+      white-space: nowrap;
+      will-change: transform;
+      transform: translate3d(var(--shift, 0px), 0, 0);
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 230, 0.88);
+    }
+
+    .kinetic-track span.accent {
+      font-family: var(--serif);
+      text-transform: none;
+      color: var(--brass-bright);
+    }
+
+    /* Storytelling em 4 Capitulos + Visual Real */
+    .story-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px clamp(16px, 3vw, 40px) 56px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--ivory);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--brass);
+      transform: translateX(3px);
+    }
+
+    .chapter-btn[aria-pressed="true"] {
+      background: #1b1d23;
+      border-color: var(--brass);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .chapter-num {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      line-height: 1;
+      color: var(--brass);
+    }
+
+    .chapter-btn h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .chapter-btn p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .story-visual {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .story-photo-wrap {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .story-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-meta {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .story-meta h3 {
+      margin: 0 0 4px;
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .story-meta p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .credit-bar {
+      padding: 10px 24px;
+      font-size: 0.74rem;
+      color: #8f8b83;
+      background: #0d0e11;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+
+    /* Secao Orcamento Direto */
+    .quote-exp {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px clamp(16px, 3vw, 40px) 48px;
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, #161920 0%, #101216 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .quote-card h2 {
+      font-family: var(--display);
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .quote-card p {
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .quote-card a.phone {
+      color: var(--brass-bright);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .exp-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .exp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #d6cfc3;
+    }
+
+    .exp-field select,
+    .exp-field textarea {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #0b0c0e;
+      color: var(--ivory);
+      font-size: 0.92rem;
+    }
+
+    /* Dock Flutuante estilo Awwwards */
+    .awwwards-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(18, 20, 24, 0.92);
+      border: 1px solid rgba(243, 239, 230, 0.22);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+
+    .dock-link {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .dock-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .dock-link.cta {
+      background: var(--ivory);
+      color: var(--bg);
+    }
+
+    @media (max-width: 960px) {
+      .hero-top-grid,
+      .story-grid,
+      .quote-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-summary {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hud-header {
+        padding: 10px 14px;
+      }
+      #btn-toggle-motion {
+        display: none;
+      }
+      .exp-row {
+        grid-template-columns: 1fr;
+      }
+      .canvas-wrap {
+        height: 320px;
+      }
+      .crosshair-bar {
+        grid-template-columns: auto 1fr auto;
+      }
+      .crosshair-bar .hide-sm {
+        display: none;
+      }
+      .dock-link {
+        padding: 8px 10px;
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .kinetic-track {
+        transform: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" id="scroll-meter" aria-hidden="true"></div>
+  <a class="skip-link" href="#palco">Pular para o palco 3D</a>
+
+  <header class="hud-header">
+    <a class="hud-brand" href="#palco">
+      <span class="hud-dot" aria-hidden="true"></span>
+      <span>Lâmina Marcenaria · Lab C</span>
+    </a>
+
+    <div class="hud-controls">
+      <button type="button" class="pill-btn" id="btn-toggle-motion" aria-pressed="false">Pausar rotacao</button>
+      <a class="pill-btn primary" href="#orcamento-c">Orcamento 3D &#8594;</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-lab" id="palco" aria-labelledby="titulo-c">
+      <div class="hero-top-grid">
+        <div>
+          <p class="lab-label">Lab C Experimental · Vila Serena</p>
+          <h1 id="titulo-c">Arquitetura <span class="serif-accent">em madeira</span> sob medida.</h1>
+        </div>
+        <div class="hero-summary">
+          <p>Arraste o modulo 3D abaixo para girar a volumetria, alterne entre solido, raio-x e corte explodido, e explore como a Lâmina Marcenaria une projeto 3D e usinagem propria.</p>
+          <div class="hero-cta-row">
+            <a class="pill-btn primary" href="#orcamento-c">Solicitar projeto 3D</a>
+            <a class="pill-btn" href="#historia">Explorar etapas</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-shell">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="marcenaria-3d" role="img" aria-label="Modelo 3D interativo de modulo arquitetonico de marcenaria sob medida com ilha, prateleiras e iluminacao linear"></canvas>
+
+          <div class="stage-overlay-top">
+            <span class="hud-chip" id="modo-label">Modo: Solido Arquitetonico</span>
+            <div class="mode-switcher" role="group" aria-label="Modo de visualizacao 3D">
+              <button type="button" class="mode-btn" data-mode="solid" aria-pressed="true">Solido</button>
+              <button type="button" class="mode-btn" data-mode="wire" aria-pressed="false">Raio-X</button>
+              <button type="button" class="mode-btn" data-mode="exploded" aria-pressed="false">Explodido</button>
+            </div>
+          </div>
+
+          <div class="stage-overlay-bottom">
+            <span class="telemetry" id="telemetria">Arraste para orbitar · Escala 1:20 · CNC Proprio</span>
+            <span class="telemetry" id="angulo-readout">Azimute 34 deg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="crosshair-bar" aria-hidden="true">
+        <span class="plus">+</span>
+        <span class="hide-sm"></span>
+        <span class="crosshair-center">Role para expandir o corte</span>
+        <span class="hide-sm"></span>
+        <span class="plus">+</span>
+      </div>
+    </section>
+
+    <div class="kinetic-ribbon" aria-hidden="true">
+      <div class="kinetic-track" id="kinetic-track">
+        <span>Medicao em obra</span>
+        <span class="accent">Projeto 3D proprio</span>
+        <span>Usinagem CNC</span>
+        <span class="accent">Montagem dedicada</span>
+        <span>Vila Serena</span>
+        <span class="accent">Desde 2012</span>
+      </div>
+    </div>
+
+    <section class="story-section" id="historia" aria-labelledby="titulo-historia">
+      <div class="story-grid">
+        <div>
+          <p class="lab-label">Scroll Storytelling · 04 Capitulos</p>
+          <h2 id="titulo-historia" style="font-family:var(--serif); font-size:clamp(2rem, 3.4vw, 3rem); font-weight:400; margin:0 0 18px; line-height:1.08;">Cada etapa altera a precisao do ambiente final.</h2>
+
+          <div class="chapter-list" role="group" aria-label="Capitulos do processo construtivo">
+            <button type="button" class="chapter-btn" data-cap="0" aria-pressed="true">
+              <span class="chapter-num">01</span>
+              <span>
+                <h3>Levantamento milimetrico em obra</h3>
+                <p>Compatibilizacao direta com a planta arquitetonica e pontos hidraulicos e eletricos reais.</p>
+              </span>
+            </button>
+            <button type="button" class="chapter-btn" data-cap="1" aria-pressed="false">
+              <span class="chapter-num">02</span>
+              <span>
+                <h3>Modelagem 3D e detalhamento tecnico</h3>
+                <p>Designers internos apresentam vistas em 3D para validacao de proporcao antes do corte.</p>
+              </span>
+            </button>
+            <button type="button" class="chapter-btn" data-cap="2" aria-pressed="false">
+              <span class="chapter-num">03</span>
+              <span>
+                <h3>Centro de usinagem e marcenaria fina</h3>
+                <p>Corte CNC aliado ao acabamento manual para juncoes limpas e alinhamento de veios.</p>
+              </span>
+            </button>
+            <button type="button" class="chapter-btn" data-cap="3" aria-pressed="false">
+              <span class="chapter-num">04</span>
+              <span>
+                <h3>Montagem propria e regulagem fina</h3>
+                <p>Equipe interna instala, nivela e ajusta cada porta e ferragem no imovel.</p>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <article class="story-visual">
+          <div class="story-photo-wrap">
+            <img id="story-img" src="assets/img/cozinha.webp" alt="Armarios verticais em madeira clara integrados a uma bancada escura.">
+          </div>
+          <div class="story-meta">
+            <div>
+              <h3 id="story-title">Cozinhas e area social integrada</h3>
+              <p id="story-desc">Volumetria limpa, frentes sem puxador aparente e compatibilizacao total com bancada.</p>
+            </div>
+            <a class="pill-btn primary" href="#orcamento-c">Orcar este escopo</a>
+          </div>
+          <p class="credit-bar" id="story-credit">Foto: Caroline Badran / Unsplash</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-exp" id="orcamento-c" aria-labelledby="titulo-orcamento-c">
+      <div class="quote-card">
+        <div>
+          <p class="lab-label">Conversao Direta · Sem Friccao</p>
+          <h2 id="titulo-orcamento-c">Inicie seu projeto sob medida.</h2>
+          <p>Atendimento para Vila Serena, Praia Mansa, Porto Alto, Vila Serena, Costa Norte e Enseada. Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC.</p>
+          <p>Telefone e WhatsApp: <a class="phone" href="tel:5500000000000">(00) 00000-0000</a> · Seg a Sex, 09h as 19h.</p>
+        </div>
+
+        <form class="exp-form" id="form-exp" novalidate>
+          <div class="exp-row">
+            <label class="exp-field">Ambiente desejado
+              <select id="exp-ambiente">
+                <option>Cozinhas</option>
+                <option>Living e home theater</option>
+                <option>Closets e dormitorios</option>
+                <option>Metalon sob medida</option>
+                <option>Home office e corporativo</option>
+                <option>Decks e pergolados</option>
+              </select>
+            </label>
+            <label class="exp-field">Cidade da obra
+              <select id="exp-cidade">
+                <option>Vila Serena</option>
+                <option>Praia Mansa</option>
+                <option>Porto Alto</option>
+                <option>Costa Norte</option>
+                <option>Enseada</option>
+              </select>
+            </label>
+          </div>
+          <label class="exp-field">Resumo do briefing (gerado localmente)
+            <textarea id="exp-resumo" rows="4" readonly></textarea>
+          </label>
+          <div class="hero-cta-row">
+            <button type="submit" class="pill-btn primary">Gerar resumo</button>
+            <button type="button" class="pill-btn" id="exp-copiar">Copiar resumo</button>
+          </div>
+          <p id="exp-status" role="status" aria-live="polite" style="margin:0; font-size:0.84rem; color:var(--brass-bright); min-height:1.3em;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="awwwards-dock" aria-label="Navegacao flutuante">
+    <a class="dock-link" href="#palco">Palco 3D</a>
+    <a class="dock-link" href="#historia">Processo</a>
+    <a class="dock-link cta" href="#orcamento-c">Orcamento</a>
+  </nav>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("marcenaria-3d");
+      const wrap = document.getElementById("canvas-wrap");
+      const ctx = canvas.getContext("2d");
+      const modoLabel = document.getElementById("modo-label");
+      const anguloReadout = document.getElementById("angulo-readout");
+      const btnMotion = document.getElementById("btn-toggle-motion");
+      const kineticTrack = document.getElementById("kinetic-track");
+      const scrollMeter = document.getElementById("scroll-meter");
+
+      const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let motionPaused = reducedQuery.matches;
+      let mode = "solid";
+      let rotY = 0.58;
+      let rotX = 0.34;
+      let targetRotY = 0.58;
+      let targetRotX = 0.34;
+      let explodeTarget = 0;
+      let explodeCurrent = 0;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      if (motionPaused && btnMotion) {
+        btnMotion.setAttribute("aria-pressed", "true");
+        btnMotion.textContent = "Ativar rotacao";
+      }
+
+      // Blocos 3D compondo uma cozinha/estante monolitica de marcenaria sob medida
+      const boxes = [
+        // Torre vertical esquerda (madeira nogueira)
+        { x: -1.35, y: 0.0, z: -0.45, w: 0.72, h: 1.85, d: 0.62, dx: -0.55, dy: 0, dz: -0.2, fill: "#5a3e2b", top: "#73523b", side: "#3d291c" },
+        // Painel ripado central fundo
+        { x: 0.25, y: 0.08, z: -0.66, w: 2.35, h: 1.68, d: 0.12, dx: 0, dy: 0.1, dz: -0.55, fill: "#8e6645", top: "#a67c58", side: "#6a4a31" },
+        // Armario aereo superior (carvalho claro)
+        { x: 0.28, y: -0.56, z: -0.44, w: 2.15, h: 0.44, d: 0.38, dx: 0.1, dy: -0.52, dz: 0.1, fill: "#c6a47e", top: "#d8ba97", side: "#9e7e5b" },
+        // Prateleira iluminada com filete latao
+        { x: 0.28, y: -0.14, z: -0.42, w: 1.95, h: 0.07, d: 0.28, dx: 0.25, dy: -0.12, dz: 0.35, fill: "#cfa170", top: "#e7c093", side: "#9e7244" },
+        // Ilha monolitica frontal (pedra escura + base madeira)
+        { x: 0.18, y: 0.56, z: 0.45, w: 2.2, h: 0.74, d: 0.78, dx: 0.18, dy: 0.35, dz: 0.62, fill: "#282c33", top: "#3b414b", side: "#1b1e23" },
+        // Tampo de pedra da ilha
+        { x: 0.18, y: 0.17, z: 0.45, w: 2.28, h: 0.08, d: 0.84, dx: 0.18, dy: -0.05, dz: 0.62, fill: "#d8d1c5", top: "#ede7dc", side: "#afa79a" }
+      ];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = wrap.getBoundingClientRect();
+        canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(260, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderFrame();
+      }
+
+      function project(pt, w, h) {
+        const cy = Math.cos(rotY);
+        const sy = Math.sin(rotY);
+        const cx = Math.cos(rotX);
+        const sx = Math.sin(rotX);
+
+        const x1 = pt[0] * cy - pt[2] * sy;
+        const z1 = pt[0] * sy + pt[2] * cy;
+        const y2 = pt[1] * cx - z1 * sx;
+        const z2 = pt[1] * sx + z1 * cx;
+
+        const fov = Math.min(w, h) * 0.92;
+        const dist = 5.1;
+        const scale = fov / (dist + z2);
+        return [w * 0.5 + x1 * scale, h * 0.52 + y2 * scale, z2];
+      }
+
+      function buildFaces(box, ex) {
+        const bx = box.x + box.dx * ex;
+        const by = box.y + box.dy * ex;
+        const bz = box.z + box.dz * ex;
+        const hw = box.w / 2;
+        const hh = box.h / 2;
+        const hd = box.d / 2;
+
+        const v = [
+          [bx - hw, by - hh, bz - hd],
+          [bx + hw, by - hh, bz - hd],
+          [bx + hw, by + hh, bz - hd],
+          [bx - hw, by + hh, bz - hd],
+          [bx - hw, by - hh, bz + hd],
+          [bx + hw, by - hh, bz + hd],
+          [bx + hw, by + hh, bz + hd],
+          [bx - hw, by + hh, bz + hd]
+        ];
+
+        return [
+          { idx: [4, 5, 6, 7], color: box.fill, pts: v },
+          { idx: [0, 1, 2, 3], color: box.side, pts: v },
+          { idx: [0, 4, 7, 3], color: box.side, pts: v },
+          { idx: [1, 5, 6, 2], color: box.side, pts: v },
+          { idx: [0, 1, 5, 4], color: box.top, pts: v },
+          { idx: [3, 2, 6, 7], color: box.side, pts: v }
+        ];
+      }
+
+      function renderFrame() {
+        const w = wrap.clientWidth || 800;
+        const h = wrap.clientHeight || 420;
+        ctx.clearRect(0, 0, w, h);
+
+        // Grade arquitetonica de piso em perspectiva
+        ctx.strokeStyle = "rgba(243, 239, 230, 0.08)";
+        ctx.lineWidth = 1;
+        for (let i = -3; i <= 3; i++) {
+          const a = project([i * 0.85, 0.96, -2.2], w, h);
+          const b = project([i * 0.85, 0.96, 2.2], w, h);
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.stroke();
+
+          const c = project([-2.6, 0.96, i * 0.72], w, h);
+          const d = project([2.6, 0.96, i * 0.72], w, h);
+          ctx.beginPath();
+          ctx.moveTo(c[0], c[1]);
+          ctx.lineTo(d[0], d[1]);
+          ctx.stroke();
+        }
+
+        const allFaces = [];
+        for (let i = 0; i < boxes.length; i++) {
+          const faces = buildFaces(boxes[i], explodeCurrent);
+          for (let j = 0; j < faces.length; j++) {
+            const p = faces[j].idx.map(function (k) {
+              return project(faces[j].pts[k], w, h);
+            });
+            const avgZ = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4;
+            allFaces.push({ p: p, z: avgZ, color: faces[j].color });
+          }
+        }
+
+        allFaces.sort(function (a, b) {
+          return b.z - a.z;
+        });
+
+        for (let i = 0; i < allFaces.length; i++) {
+          const f = allFaces[i];
+          ctx.beginPath();
+          ctx.moveTo(f.p[0][0], f.p[0][1]);
+          ctx.lineTo(f.p[1][0], f.p[1][1]);
+          ctx.lineTo(f.p[2][0], f.p[2][1]);
+          ctx.lineTo(f.p[3][0], f.p[3][1]);
+          ctx.closePath();
+
+          if (mode === "wire") {
+            ctx.fillStyle = "rgba(94, 140, 118, 0.08)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(231, 192, 147, 0.85)";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = f.color;
+            ctx.fill();
+            ctx.strokeStyle = "rgba(243, 239, 230, 0.22)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        const deg = Math.round(((rotY * 180) / Math.PI) % 360);
+        anguloReadout.textContent = "Azimute " + (deg < 0 ? deg + 360 : deg) + " deg";
+      }
+
+      function tick() {
+        if (!motionPaused && !dragging) {
+          targetRotY += 0.0045;
+        }
+        rotY += (targetRotY - rotY) * 0.08;
+        rotX += (targetRotX - rotX) * 0.08;
+        explodeCurrent += (explodeTarget - explodeCurrent) * 0.08;
+        renderFrame();
+        if (!reducedQuery.matches) {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      wrap.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button, a")) return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
+      });
+
+      wrap.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetRotY += dx * 0.008;
+        targetRotX = Math.max(-0.25, Math.min(0.85, targetRotX + dy * 0.006));
+        if (reducedQuery.matches) {
+          rotY = targetRotY;
+          rotX = targetRotX;
+          renderFrame();
+        }
+      });
+
+      wrap.addEventListener("pointerup", function () {
+        dragging = false;
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          mode = btn.dataset.mode;
+          document.querySelectorAll(".mode-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          explodeTarget = mode === "exploded" ? 1 : 0;
+          const labels = {
+            solid: "Modo: Solido Arquitetonico",
+            wire: "Modo: Raio-X Estrutural",
+            exploded: "Modo: Corte Explodido CNC"
+          };
+          modoLabel.textContent = labels[mode];
+          if (reducedQuery.matches) {
+            explodeCurrent = explodeTarget;
+            renderFrame();
+          }
+        });
+      });
+
+      if (btnMotion) {
+        btnMotion.addEventListener("click", function () {
+          motionPaused = !motionPaused;
+          btnMotion.setAttribute("aria-pressed", motionPaused ? "true" : "false");
+          btnMotion.textContent = motionPaused ? "Ativar rotacao" : "Pausar rotacao";
+        });
+      }
+
+      window.addEventListener("scroll", function () {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        scrollMeter.style.setProperty("--progress", (ratio * 100).toFixed(1) + "%");
+        if (!reducedQuery.matches) {
+          kineticTrack.style.setProperty("--shift", (-ratio * 240).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      // Capitulos interativos
+      const capitulos = [
+        {
+          title: "Cozinhas e area social integrada",
+          desc: "Volumetria limpa, frentes sem puxador aparente e compatibilizacao total com bancada.",
+          img: "assets/img/cozinha.webp",
+          alt: "Armarios verticais em madeira clara integrados a uma bancada escura.",
+          credit: "Foto: Caroline Badran / Unsplash"
+        },
+        {
+          title: "Living e estantes arquitetonicas",
+          desc: "Modelagem 3D previa garante alinhamento de nichos, iluminacao embutida e proporcao exata.",
+          img: "assets/img/living.webp",
+          alt: "Estante embutida em madeira na sala de estar integrada.",
+          credit: "Foto de referencia · Clay Banks · nao e obra da Lâmina Marcenaria"
+        },
+        {
+          title: "Dormitorios e closets planejados",
+          desc: "Usinagem CNC propria permite aproveitamento integral do pe-direito e divisoes sob medida.",
+          img: "assets/img/suite.webp",
+          alt: "Dormitorio em tons neutros com armario alto de madeira.",
+          credit: "Foto de referencia · Clay Banks · nao e obra da Lâmina Marcenaria"
+        },
+        {
+          title: "Bancadas, metalon e acabamento final",
+          desc: "Montagem propria com regulagem fina de ferragens e entrega limpa em Vila Serena e regiao.",
+          img: "assets/img/bancada.webp",
+          alt: "Detalhe de bancada escura com acabamento arquitetonico.",
+          credit: "Foto de referencia · acervo de estudo · nao e obra da Lâmina Marcenaria"
+        }
+      ];
+
+      const storyImg = document.getElementById("story-img");
+      const storyTitle = document.getElementById("story-title");
+      const storyDesc = document.getElementById("story-desc");
+      const storyCredit = document.getElementById("story-credit");
+
+      document.querySelectorAll(".chapter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const idx = Number(btn.dataset.cap);
+          const item = capitulos[idx];
+          document.querySelectorAll(".chapter-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          storyImg.src = item.img;
+          storyImg.alt = item.alt;
+          storyTitle.textContent = item.title;
+          storyDesc.textContent = item.desc;
+          storyCredit.textContent = item.credit;
+        });
+      });
+
+      // Orcamento local
+      const expAmbiente = document.getElementById("exp-ambiente");
+      const expCidade = document.getElementById("exp-cidade");
+      const expResumo = document.getElementById("exp-resumo");
+      const expStatus = document.getElementById("exp-status");
+
+      function montarResumo() {
+        expResumo.value = [
+          "Solicitacao de projeto 3D (Lâmina Marcenaria):",
+          "Ambiente: " + expAmbiente.value,
+          "Cidade da obra: " + expCidade.value,
+          "Referencia visual: Lab C"
+        ].join("\n");
+      }
+
+      document.getElementById("form-exp").addEventListener("submit", function (e) {
+        e.preventDefault();
+        montarResumo();
+        expStatus.textContent = "Resumo gerado localmente no navegador.";
+      });
+
+      document.getElementById("exp-copiar").addEventListener("click", function () {
+        montarResumo();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(expResumo.value).then(function () {
+            expStatus.textContent = "Resumo copiado para a area de transferencia.";
+          }).catch(function () {
+            expResumo.select();
+            expStatus.textContent = "Texto selecionado para copia manual.";
+          });
+        }
+      });
+
+      montarResumo();
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      if (!reducedQuery.matches) {
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Garagem 47 | Oficina Mecânica Completa</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header" id="site-header">
+    <a href="#top" class="brand" aria-label="Garagem 47 Início">GARAGEM 47</a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#precisao">Método</a>
+      <a href="#processo">No box</a>
+      <a href="#contato">Local e horários</a>
+      <a href="#agendamento" class="nav-link-cta">Agendar revisão</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CENA 01: ABERTURA CINEMATOGRÁFICA WIDESCREEN (VOID BLACK + LUZ FILTRADA) -->
+    <section class="cinema-hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-garage.jpg" alt="" class="hero-img k-parallax" data-speed="0.16" id="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-text">
+          <h1 id="hero-title">Mecânica completa, feita às claras.</h1>
+          <p class="hero-subtitle">
+            Revisão preventiva, freios, suspensão, injeção, motor, câmbio, elétrica e ar-condicionado para carros nacionais e importados, com orçamento aprovado antes de qualquer troca.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#agendamento" class="btn-cinema">Agendar horário no box</a>
+            <a href="#servicos" class="link-under">Explorar os 8 serviços</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 02: PALCO ESCURO DE CAPÍTULOS DE CENA (OS 8 SERVIÇOS INTEGRAIS DA OFICINA) -->
+    <section class="chapters-stage" id="servicos" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="chapters-head reveal">
+          <h2 id="services-title">Oito frentes técnicas sob o mesmo teto.</h2>
+          <p>Atendimento multimarcas para veículos nacionais e importados. Selecione qualquer capítulo para inspecionar o escopo no palco ou pré-preencher seu agendamento.</p>
+        </div>
+
+        <div class="chapters-layout">
+          <div class="chapter-list" role="list">
+            <article class="service-entry is-active reveal" role="listitem" data-chapter="0" data-scene="assets/hero-garage.jpg" data-pos="62% 45%" data-caption="Plano real da montadora aplicado em box dedicado com registro por quilometragem.">
+              <button type="button" class="chapter-trigger" aria-pressed="true">
+                <span class="chapter-num">01</span>
+                <span class="chapter-title">Revisão preventiva por quilometragem</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Troca de óleo sintético, filtros de óleo, ar, combustível e cabine, velas, correias e fluidos seguindo o plano real da montadora.</p>
+                <button type="button" class="pick-service" data-service-name="Revisão preventiva por quilometragem">Agendar revisão preventiva</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="1" data-scene="assets/scene-precision.jpg" data-pos="50% 50%" data-caption="Medição de discos com paquímetro e relógio comparador, seguida de aperto no torquímetro.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">02</span>
+                <span class="chapter-title">Freios e segurança</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Medição de discos e pastilhas com paquímetro e relógio comparador, limpeza dos guias de pinça, sensores ABS e sangria pressurizada de fluido DOT 4 ou 5.1.</p>
+                <button type="button" class="pick-service" data-service-name="Freios e segurança">Agendar revisão de freios</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="2" data-scene="assets/scene-precision.jpg" data-pos="75% 42%" data-caption="Inspeção de amortecedores, molas, buchas e geometria computadorizada 3D.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">03</span>
+                <span class="chapter-title">Suspensão, direção e alinhamento 3D</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Teste de amortecedores, molas, batentes, buchas de bandeja, pivôs, bieletas, caixa de direção, geometria computadorizada e balanceamento.</p>
+                <button type="button" class="pick-service" data-service-name="Suspensão, direção e alinhamento 3D">Agendar suspensão e alinhamento</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="3" data-scene="assets/scene-bay.jpg" data-pos="72% 48%" data-caption="Scanner automotivo dedicado junto ao box para leitura de falhas e parâmetros em tempo real.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">04</span>
+                <span class="chapter-title">Injeção eletrônica e diagnóstico</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Leitura por scanner automotivo, teste de sensores, limpeza e equalização de bicos injetores, corpo de borboleta, falhas de partida e consumo alto.</p>
+                <button type="button" class="pick-service" data-service-name="Injeção eletrônica e diagnóstico">Agendar diagnóstico eletrônico</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="4" data-scene="assets/scene-bay.jpg" data-pos="60% 44%" data-caption="Circuito de arrefecimento testado sob pressão, aditivo na proporção exata e correias.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">05</span>
+                <span class="chapter-title">Motor e arrefecimento</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Radiador, bomba d'água, válvula termostática, teste de pressão do circuito, aditivo na proporção correta, correia dentada ou corrente e correção de vazamentos.</p>
+                <button type="button" class="pick-service" data-service-name="Motor e arrefecimento">Agendar motor e arrefecimento</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="5" data-scene="assets/hero-garage.jpg" data-pos="55% 60%" data-caption="Manutenção de embreagem, atuadores hidráulicos e fluido de câmbio no elevador.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">06</span>
+                <span class="chapter-title">Câmbio e embreagem</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Substituição de kit de embreagem, atuadores hidráulicos, retentores e troca preventiva de fluido de câmbio manual e automático.</p>
+                <button type="button" class="pick-service" data-service-name="Câmbio e embreagem">Agendar câmbio e embreagem</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="6" data-scene="assets/scene-bay.jpg" data-pos="42% 45%" data-caption="Teste real de partida, alternador, bateria e módulos eletrônicos na bancada.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">07</span>
+                <span class="chapter-title">Bateria, alternador e elétrica</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Teste real de saúde da bateria, carga do alternador, motor de partida, chicotes, módulos eletrônicos e regulagem de iluminação.</p>
+                <button type="button" class="pick-service" data-service-name="Bateria, alternador e elétrica">Agendar elétrica e bateria</button>
+              </div>
+            </article>
+
+            <article class="service-entry reveal" role="listitem" data-chapter="7" data-scene="assets/hero-garage.jpg" data-pos="70% 40%" data-caption="Higienização do sistema, filtro de cabine e recarga de gás na balança calibrada.">
+              <button type="button" class="chapter-trigger" aria-pressed="false">
+                <span class="chapter-num">08</span>
+                <span class="chapter-title">Ar-condicionado automotivo</span>
+              </button>
+              <div class="chapter-detail">
+                <p>Higienização completa, troca do filtro de cabine, teste de estanqueidade, recarga de gás na balança e manutenção de compressor.</p>
+                <button type="button" class="pick-service" data-service-name="Ar-condicionado automotivo">Agendar ar-condicionado</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="chapter-screen reveal" aria-live="polite" aria-label="Quadro visual do serviço selecionado">
+            <div class="screen-frame">
+              <img src="assets/hero-garage.jpg" alt="Cena técnica da Garagem 47" id="stage-img">
+              <div class="screen-scrim"></div>
+              <div class="screen-meta">
+                <span class="screen-num" id="stage-num">01</span>
+                <h3 id="stage-title">Revisão preventiva por quilometragem</h3>
+                <p id="stage-desc">Troca de óleo sintético, filtros de óleo, ar, combustível e cabine, velas, correias e fluidos seguindo o plano real da montadora.</p>
+                <p class="screen-caption" id="stage-caption">Plano real da montadora aplicado em box dedicado com registro por quilometragem.</p>
+                <button type="button" class="btn-cinema" id="stage-cta" data-service-name="Revisão preventiva por quilometragem">Reservar box para este serviço</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 03: QUADRO WIDESCREEN FULL-BLEED DE PRECISÃO (LIGHTSHIP / BASE DESIGN) -->
+    <section class="cinema-plate" id="precisao" aria-labelledby="precision-title">
+      <div class="plate-media">
+        <img src="assets/scene-precision.jpg" alt="Disco de freio ventilado, conjunto de suspensão e torquímetro calibrado sobre bancada técnica" class="k-parallax" data-speed="0.14">
+        <div class="plate-scrim"></div>
+      </div>
+      <div class="wrap plate-content">
+        <div class="plate-copy reveal">
+          <h2 id="precision-title">Você entra no box sabendo o que será medido e sai sabendo exatamente o que foi feito.</h2>
+          <p>
+            Na Garagem 47, o diagnóstico começa no elevador e nos instrumentos calibrados, não em listas prontas de peças. Se um disco de freio, um amortecedor ou uma correia ainda têm vida útil segura, continuam no carro. Quando há desgaste fora da tolerância, enviamos um vídeo curto direto do elevador com o orçamento item por item.
+          </p>
+          <div class="plate-facts">
+            <div>
+              <strong>90 dias ou 5.000 km</strong>
+              <span>Garantia em peças e mão de obra</span>
+            </div>
+            <div>
+              <strong>Aprovação prévia</strong>
+              <span>Nenhuma peça é trocada sem autorização item por item</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 04: QUADRO PANORÂMICO DOS BOXES + SEQUÊNCIA DE 4 TEMPOS -->
+    <section class="interlude-band" aria-label="Interior dos boxes da Garagem 47">
+      <div class="interlude-media">
+        <img src="assets/scene-bay.jpg" alt="Boxes organizados da oficina com elevadores hidráulicos, carro com capô aberto e ferramentas" class="k-parallax" data-speed="0.14">
+        <div class="interlude-scrim"></div>
+        <div class="wrap interlude-caption">
+          <p>Boxes limpos, iluminação dedicada e histórico técnico registrado por placa a cada visita.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-band" id="processo" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title" class="reveal">Quatro tempos no box, do recebimento à entrega.</h2>
+
+        <ol class="process-grid">
+          <li class="reveal">
+            <span class="step-idx">01</span>
+            <h3>Recebimento no horário</h3>
+            <p>Ouvimos o que você sentiu ao dirigir, conferimos o histórico do carro e colocamos o veículo no elevador na faixa reservada.</p>
+          </li>
+          <li class="reveal">
+            <span class="step-idx">02</span>
+            <h3>Vídeo e medidas reais</h3>
+            <p>Qualquer peça com desgaste ou vazamento é filmada direto do elevador com a leitura do instrumento ao lado.</p>
+          </li>
+          <li class="reveal">
+            <span class="step-idx">03</span>
+            <h3>Aprovação item por item</h3>
+            <p>Separamos o que é segurança imediata do que pode ficar para a próxima revisão. Você aprova o orçamento antes de montarmos.</p>
+          </li>
+          <li class="reveal">
+            <span class="step-idx">04</span>
+            <h3>Teste de rodagem e garantia</h3>
+            <p>Conferência final de torque, teste em rua quando aplicável e entrega com garantia de 90 dias ou 5.000 km.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CENA 05: RESERVA DE BOX EM VOID BLACK (DADOS REAIS E AGENDAMENTO LOCAL) -->
+    <section class="contact-band" id="agendamento" aria-labelledby="booking-title">
+      <div class="wrap contact-grid">
+        <div class="contact-info reveal" id="contato">
+          <h2 id="booking-title">Reserve o seu horário no box.</h2>
+          <p class="contact-lead">
+            Escolha o serviço ou conte o sinal que o carro apresentou. Preparamos o resumo pronto para você confirmar o atendimento.
+          </p>
+
+          <dl class="shop-details">
+            <div>
+              <dt>Endereço</dt>
+              <dd>Av. das Oficinas, 470 · Vila Técnica, São Paulo - SP</dd>
+            </div>
+            <div>
+              <dt>Horário de atendimento</dt>
+              <dd>Segunda a sexta, 08h às 18h · Sábado, 08h às 12h</dd>
+            </div>
+            <div>
+              <dt>Telefone e WhatsApp</dt>
+              <dd>(11) 90000-0047</dd>
+            </div>
+            <div>
+              <dt>Garantia</dt>
+              <dd>90 dias ou 5.000 km em peças e mão de obra</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="booking-form reveal" id="booking-form" onsubmit="return false">
+          <div class="field">
+            <label for="service-select">Serviço desejado</label>
+            <select id="service-select">
+              <option value="Revisão preventiva por quilometragem" selected>Revisão preventiva por quilometragem</option>
+              <option value="Freios e segurança">Freios e segurança</option>
+              <option value="Suspensão, direção e alinhamento 3D">Suspensão, direção e alinhamento 3D</option>
+              <option value="Injeção eletrônica e diagnóstico">Injeção eletrônica e diagnóstico</option>
+              <option value="Motor e arrefecimento">Motor e arrefecimento</option>
+              <option value="Câmbio e embreagem">Câmbio e embreagem</option>
+              <option value="Bateria, alternador e elétrica">Bateria, alternador e elétrica</option>
+              <option value="Ar-condicionado automotivo">Ar-condicionado automotivo</option>
+            </select>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="car-model">Modelo e ano do carro</label>
+              <input id="car-model" type="text" placeholder="Ex.: Corolla 2021 ou Onix 2020">
+            </div>
+            <div class="field">
+              <label for="car-km">Quilometragem atual</label>
+              <input id="car-km" type="text" value="60.000 km">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="car-notes">Observação ou sintoma (opcional)</label>
+            <input id="car-notes" type="text" placeholder="Ex.: barulho na dianteira, luz de injeção ou revisão antes de viajar">
+          </div>
+
+          <div class="field">
+            <label for="period-select">Melhor período</label>
+            <select id="period-select">
+              <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+              <option value="Tarde (13h30 às 18h)">Tarde (13h30 às 18h)</option>
+              <option value="Sábado manhã (08h às 12h)">Sábado manhã (08h às 12h)</option>
+            </select>
+          </div>
+
+          <output id="booking-summary" class="booking-output" aria-live="polite"></output>
+
+          <div class="form-actions">
+            <button type="button" id="copy-booking" class="btn-cinema">Copiar resumo para agendamento</button>
+            <a href="#top" class="link-under">Voltar ao início</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Garagem 47 · Oficina Mecânica Multimarcas.</span>
+      <span>Protótipo demonstrativo local (nenhum dado é enviado externamente).</span>
+    </div>
+  </footer>
+
+  <script src="cinema-app.js" defer></script>
+</body>
+</html>

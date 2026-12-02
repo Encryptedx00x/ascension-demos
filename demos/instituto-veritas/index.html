@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Henrique Alencar · Instituto Veritas | Urologia em Costa Sul</title>
+  <meta name="description" content="Consultório de Urologia do Dr. Henrique Alencar · Instituto Veritas na Av. Central, 900, Bairro Bairro Jardim, Costa Sul. Prepare sua consulta e agende pelo WhatsApp (00) 00000-0000.">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    :root {
+      --slate: #102331;
+      --slate-mid: #1a3548;
+      --stone: #f6f5f0;
+      --stone-deep: #eae7dd;
+      --white: #ffffff;
+      --cyan: #2c8ca1;
+      --cyan-bright: #6fd3e8;
+      --ink: #12202b;
+      --ink-muted: #4b5e6c;
+      --shadow-soft: 0 22px 52px rgba(16, 35, 49, 0.12), 0 4px 14px rgba(16, 35, 49, 0.05);
+      --shadow-card: 0 10px 26px rgba(16, 35, 49, 0.06);
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cyan-bright);
+      color: var(--slate);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .shell {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Header em bloco solido azul ardosia */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 35, 49, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      padding: 16px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      line-height: 1;
+      letter-spacing: 0.005em;
+      color: var(--white);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      padding: 8px 4px;
+      transition: color 180ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--cyan-bright);
+    }
+
+    .nav a.nav-wa {
+      background: var(--cyan-bright);
+      color: var(--slate);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .nav a.nav-wa:hover,
+    .nav a.nav-wa:focus-visible {
+      background: #8be0f1;
+      color: var(--slate);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Full-Bleed Arquitetonico com Gradiente Lateral */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background-color: var(--slate);
+      color: var(--white);
+      overflow: hidden;
+      padding: 76px 0 88px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        102deg,
+        rgba(16, 35, 49, 0.94) 0%,
+        rgba(16, 35, 49, 0.84) 44%,
+        rgba(16, 35, 49, 0.34) 76%,
+        rgba(16, 35, 49, 0.22) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cyan-bright);
+      background: rgba(111, 211, 232, 0.14);
+      padding: 7px 15px;
+      border-radius: 999px;
+      margin: 0 0 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      margin: 0 0 22px;
+      color: var(--white);
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--cyan-bright);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      line-height: 1.66;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 46ch;
+      margin: 0 0 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cyan {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--cyan-bright);
+      color: var(--slate);
+      border: none;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      box-shadow: 0 12px 28px rgba(10, 26, 38, 0.34);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-cyan:hover,
+    .btn-cyan:focus-visible {
+      background: #8ee2f2;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: none;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      backdrop-filter: blur(8px);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-ghost-light:hover,
+    .btn-ghost-light:focus-visible {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .hero-facts {
+      display: flex;
+      gap: 34px;
+      flex-wrap: wrap;
+      margin-top: 44px;
+    }
+
+    .fact span {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 3px;
+    }
+
+    .fact strong {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* Secao 2: Preparador Interativo de Consulta + Checklist de Exames */
+    .prep-section {
+      background: var(--stone);
+      padding: 96px 0;
+    }
+
+    .prep-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .prep-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 0 0 14px;
+      color: var(--slate);
+    }
+
+    .prep-head h2 em {
+      font-style: italic;
+      color: var(--cyan);
+    }
+
+    .prep-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    .prep-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .group-block {
+      margin-bottom: 30px;
+    }
+
+    .group-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 14px;
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .reason-btn {
+      text-align: left;
+      background: var(--white);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .reason-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .reason-btn.is-selected {
+      background: var(--slate);
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(16, 35, 49, 0.22);
+    }
+
+    .reason-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reason-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .reason-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--stone);
+      color: var(--slate);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .reason-btn.is-selected .reason-mark {
+      background: var(--cyan-bright);
+      color: var(--slate);
+    }
+
+    .reason-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .reason-btn.is-selected .reason-sub {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-pill {
+      background: var(--white);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-card);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .choice-pill.is-active {
+      background: var(--slate);
+      color: var(--white);
+    }
+
+    /* Painel Checklist + Mensagem Pronta */
+    .dossier-panel {
+      background: var(--slate);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 94px;
+    }
+
+    .dossier-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dossier-header h3 {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 400;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .dossier-badge {
+      background: rgba(111, 211, 232, 0.16);
+      color: var(--cyan-bright);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .checklist-box {
+      background: var(--slate-mid);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .checklist-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      margin-bottom: 10px;
+    }
+
+    .checklist-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.48;
+    }
+
+    .checklist-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(111, 211, 232, 0.2);
+      color: var(--cyan-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .checklist-note {
+      margin: 12px 0 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .wa-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .wa-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+    }
+
+    .wa-preview {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.56;
+      color: var(--white);
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dossier-actions .btn-cyan,
+    .dossier-actions .btn-ghost-light {
+      width: 100%;
+    }
+
+    .copy-status {
+      min-height: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cyan-bright);
+      text-align: center;
+      margin: 6px 0 0;
+    }
+
+    /* Secao 3: O Consultorio no Bairro Jardim */
+    .clinic-section {
+      background: var(--stone-deep);
+      padding: 96px 0;
+    }
+
+    .clinic-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .clinic-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 0;
+      max-width: 18ch;
+      color: var(--slate);
+    }
+
+    .clinic-head p {
+      margin: 0;
+      max-width: 44ch;
+      color: var(--ink-muted);
+    }
+
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .clinic-card {
+      margin: 0;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .clinic-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .clinic-card figcaption {
+      padding: 24px 26px 26px;
+    }
+
+    .clinic-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .clinic-card span {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.56;
+    }
+
+    /* Rodape em azul ardosia profundo */
+    .footer {
+      background: var(--slate);
+      color: var(--white);
+      padding: 76px 0 56px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .footer h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin: 0 0 16px;
+    }
+
+    .footer h2 em {
+      font-style: italic;
+      color: var(--cyan-bright);
+    }
+
+    .footer-lead {
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 46ch;
+      margin: 0 0 26px;
+    }
+
+    .footer-card {
+      background: var(--slate-mid);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .footer-row span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--cyan-bright);
+      margin-bottom: 3px;
+    }
+
+    .footer-row strong,
+    .footer-row a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      margin-top: 44px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsividade */
+    @media (max-width: 960px) {
+      .prep-grid,
+      .clinic-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .topbar {
+        padding: 14px 0;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .nav a {
+        font-size: 0.85rem;
+        padding: 10px 2px;
+      }
+
+      .nav a.nav-wa {
+        padding: 10px 15px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        min-height: 540px;
+        padding: 44px 0 56px;
+      }
+
+      .hero-bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(16, 35, 49, 0.88) 0%,
+          rgba(16, 35, 49, 0.82) 60%,
+          rgba(16, 35, 49, 0.92) 100%
+        );
+      }
+
+      .hero-title {
+        font-size: clamp(2.65rem, 12vw, 3.5rem);
+      }
+
+      .hero-actions .btn-cyan,
+      .hero-actions .btn-ghost-light {
+        width: 100%;
+      }
+
+      .prep-section,
+      .clinic-section {
+        padding: 64px 0;
+      }
+
+      .reason-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-panel {
+        padding: 26px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Dr. Henrique Alencar · Instituto Veritas, início">
+        <span class="brand-name">Dr. Henrique Alencar · Instituto Veritas</span>
+        <span class="brand-sub">Urologia · Bairro Jardim, Costa Sul</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#preparar">Preparar consulta</a>
+        <a href="#consultorio">O consultório</a>
+        <a href="#contato">Como chegar</a>
+        <a class="nav-wa" href="#triagem" target="_blank" rel="noopener noreferrer">(00) 00000-0000</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/hero-consultorio.jpg" alt="" width="1376" height="768" loading="eager">
+      </div>
+      <div class="shell">
+        <div class="hero-content">
+          <span class="hero-tag">Av. Central, 900 · Bairro Jardim</span>
+          <h1 class="hero-title" id="hero-heading">
+            Urologia direta.
+            <em>Sem rodeios nem pressa.</em>
+          </h1>
+          <p class="hero-lead">
+            Atendimento reservado em Costa Sul para prevenção masculina, cálculos renais, saúde prostática e andrologia, com explicação clara de cada exame.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-cyan" href="#preparar">Preparar minha consulta</a>
+            <a class="btn-ghost-light" href="#triagem" target="_blank" rel="noopener noreferrer">Abrir WhatsApp agora</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact">
+              <span>WhatsApp da recepção</span>
+              <strong>(00) 00000-0000</strong>
+            </div>
+            <div class="fact">
+              <span>Consultório presencial</span>
+              <strong>Av. Central, 900 · Jardim</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prep-section" id="preparar" aria-labelledby="prep-heading">
+      <div class="shell">
+        <div class="prep-head">
+          <h2 id="prep-heading">Prepare sua consulta <em>em segundos</em></h2>
+          <p>Toque nos motivos que se aplicam a você. O site monta o checklist do que vale levar e gera uma mensagem discreta pronta para a recepção no WhatsApp.</p>
+        </div>
+
+        <div class="prep-grid">
+          <div>
+            <div class="group-block">
+              <span class="group-title">O que você quer conversar na consulta? (pode marcar mais de um)</span>
+              <div class="reason-grid" id="reason-grid" role="group" aria-label="Motivos da consulta">
+                <button type="button" class="reason-btn is-selected" data-id="checkup" data-label="Check-up preventivo" aria-pressed="true">
+                  <span class="reason-top">
+                    <span class="reason-name">Check-up preventivo</span>
+                    <span class="reason-mark" aria-hidden="true">✓</span>
+                  </span>
+                  <span class="reason-sub">Acompanhamento de rotina, avaliação prostática e prevenção urológica.</span>
+                </button>
+
+                <button type="button" class="reason-btn" data-id="rins" data-label="Pedra nos rins" aria-pressed="false">
+                  <span class="reason-top">
+                    <span class="reason-name">Pedra nos rins</span>
+                    <span class="reason-mark" aria-hidden="true">+</span>
+                  </span>
+                  <span class="reason-sub">Cálculos renais, dor lombar, histórico de cólica ou prevenção de novos cálculos.</span>
+                </button>
+
+                <button type="button" class="reason-btn" data-id="fluxo" data-label="Fluxo urinário e próstata" aria-pressed="false">
+                  <span class="reason-top">
+                    <span class="reason-name">Fluxo urinário</span>
+                    <span class="reason-mark" aria-hidden="true">+</span>
+                  </span>
+                  <span class="reason-sub">Jato fraco, levantar várias vezes à noite ou dúvida sobre crescimento da próstata.</span>
+                </button>
+
+                <button type="button" class="reason-btn" data-id="sexual" data-label="Saúde sexual e andrologia" aria-pressed="false">
+                  <span class="reason-top">
+                    <span class="reason-name">Saúde sexual</span>
+                    <span class="reason-mark" aria-hidden="true">+</span>
+                  </span>
+                  <span class="reason-sub">Avaliação hormonal, desempenho, fertilidade ou orientações em andrologia.</span>
+                </button>
+
+                <button type="button" class="reason-btn" data-id="infeccao" data-label="Desconforto ou infecção urinária" aria-pressed="false">
+                  <span class="reason-top">
+                    <span class="reason-name">Desconforto urinário</span>
+                    <span class="reason-mark" aria-hidden="true">+</span>
+                  </span>
+                  <span class="reason-sub">Ardência, infecções recorrentes ou sintoma recente que precisa de avaliação.</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <span class="group-title">Tipo de atendimento</span>
+              <div class="pill-row" data-group="visit" role="group" aria-label="Tipo de atendimento">
+                <button type="button" class="choice-pill is-active" data-value="Primeira consulta">Primeira consulta</button>
+                <button type="button" class="choice-pill" data-value="Retorno com exames">Retorno com exames</button>
+                <button type="button" class="choice-pill" data-value="Avaliação por sintoma recente">Sintoma recente</button>
+              </div>
+            </div>
+
+            <div class="group-block">
+              <span class="group-title">Turno que funciona melhor</span>
+              <div class="pill-row" data-group="period" role="group" aria-label="Turno preferido">
+                <button type="button" class="choice-pill is-active" data-value="Manhã">Manhã</button>
+                <button type="button" class="choice-pill" data-value="Tarde">Tarde</button>
+                <button type="button" class="choice-pill" data-value="Primeiro horário disponível">Primeiro horário disponível</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dossier-panel" aria-label="Checklist e mensagem pronta para WhatsApp">
+            <div class="dossier-header">
+              <h3>Seu guia de consulta</h3>
+              <span class="dossier-badge" id="reason-count">1 assunto</span>
+            </div>
+
+            <div class="checklist-box">
+              <span class="checklist-label">O que vale levar (se você já tiver)</span>
+              <ul class="checklist-items" id="checklist-items"></ul>
+              <p class="checklist-note">Não é obrigatório ter exames prontos para a primeira consulta.</p>
+            </div>
+
+            <div class="wa-box">
+              <span class="wa-label">Mensagem discreta pronta para o WhatsApp</span>
+              <p class="wa-preview" id="wa-preview"></p>
+            </div>
+
+            <div class="dossier-actions">
+              <a class="btn-cyan" id="wa-link" href="#triagem" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp (00) 00000-0000</a>
+              <button type="button" class="btn-ghost-light" id="copy-wa-btn">Copiar texto da mensagem</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="clinic-section" id="consultorio" aria-labelledby="clinic-heading">
+      <div class="shell">
+        <div class="clinic-head">
+          <h2 id="clinic-heading">Privacidade, conversa clara e hora marcada no Bairro Jardim.</h2>
+          <p>Você entende o porquê de cada exame e sai da consulta com um plano objetivo, sem termos difíceis nem filas demoradas.</p>
+        </div>
+
+        <div class="clinic-grid">
+          <figure class="clinic-card">
+            <img src="assets/scene-diagnostico.jpg" alt="Sala de avaliação clínica com iluminação suave e bancada limpa" width="1376" height="768" loading="lazy">
+            <figcaption>
+              <strong>Explicação sem pressa</strong>
+              <span>Leitura conjunta de exames de sangue e imagem para decisões seguras em cada fase da vida.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="clinic-card">
+            <img src="assets/scene-recepcao.jpg" alt="Recepção reservada e silenciosa do consultório no Bairro Bairro Jardim" width="1376" height="768" loading="lazy">
+            <figcaption>
+              <strong>Ambiente reservado</strong>
+              <span>Acesso fácil pela Av. Central, 900, com recepção direta via WhatsApp para agendar ou tirar dúvidas práticas.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <h2>Agende direto pelo <em>WhatsApp</em></h2>
+          <p class="footer-lead">Atendimento presencial com hora marcada em Costa Sul. Escolha seu horário direto com a recepção.</p>
+          <a class="btn-cyan" id="footer-wa-link" href="#triagem" target="_blank" rel="noopener noreferrer">Falar com a recepção: (00) 00000-0000</a>
+        </div>
+
+        <div class="footer-card">
+          <div class="footer-row">
+            <span>Endereço do consultório</span>
+            <strong>Av. Central, 900, Bairro Jardim, Costa Sul (Endereço fictício)</strong>
+          </div>
+          <div class="footer-row">
+            <span>WhatsApp oficial</span>
+            <a href="#triagem" target="_blank" rel="noopener noreferrer">(00) 00000-0000</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Dr. Henrique Alencar · Instituto Veritas · Urologia, Costa Sul, SC</span>
+        <span>Demonstração interativa local (sem envio automático)</span>
+      </div>
+      <p class="ascn-concept-note" style="font-size:12px;opacity:0.72;margin:20px 0 0;padding-top:14px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb, currentColor 14%, transparent);line-height:1.5;">Conceito demonstrativo Ascension Tecnologias (ascn.codes). Marca, contatos e endereço fictícios para demonstração técnica e visual.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const checklistCatalog = {
+        checkup: 'Exames de sangue dos últimos 12 meses (PSA, creatinina, glicemia) e ultrassom, se já tiver.',
+        rins: 'Ultrassom ou tomografia anterior das vias urinárias e anotação de crises anteriores.',
+        fluxo: 'Lista de medicamentos de uso contínuo e exames de próstata ou urina feitos recentemente.',
+        sexual: 'Exames hormonais anteriores (como testosterona) e lista de remédios em uso diário.',
+        infeccao: 'Resultado de exame de urina (EAS ou urocultura) e nome de antibióticos já usados.'
+      };
+
+      const reasonBtns = Array.from(document.querySelectorAll('.reason-btn'));
+      const visitBtns = Array.from(document.querySelectorAll('[data-group="visit"] .choice-pill'));
+      const periodBtns = Array.from(document.querySelectorAll('[data-group="period"] .choice-pill'));
+      const countEl = document.getElementById('reason-count');
+      const checklistEl = document.getElementById('checklist-items');
+      const previewEl = document.getElementById('wa-preview');
+      const waLink = document.getElementById('wa-link');
+      const footerWaLink = document.getElementById('footer-wa-link');
+      const copyBtn = document.getElementById('copy-wa-btn');
+      const statusEl = document.getElementById('copy-status');
+
+      let visitType = 'Primeira consulta';
+      let period = 'Manhã';
+
+      function updateView() {
+        const selected = reasonBtns.filter(function (b) { return b.classList.contains('is-selected'); });
+        const count = selected.length;
+        countEl.textContent = count === 1 ? '1 assunto' : count + ' assuntos';
+
+        checklistEl.innerHTML = '';
+        const itemsToShow = count === 0
+          ? ['Documento com foto e lista de medicamentos de uso contínuo, se houver.']
+          : selected.map(function (b) { return checklistCatalog[b.dataset.id]; }).filter(Boolean);
+
+        itemsToShow.push('Documento com foto e lista de remédios de uso contínuo.');
+
+        itemsToShow.forEach(function (text) {
+          const li = document.createElement('li');
+          const dot = document.createElement('span');
+          dot.className = 'checklist-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          dot.textContent = '✓';
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.appendChild(dot);
+          li.appendChild(span);
+          checklistEl.appendChild(li);
+        });
+
+        const topicsText = count === 0
+          ? 'consulta urológica'
+          : selected.map(function (b) { return b.dataset.label; }).join(', ');
+
+        const msg =
+          'Olá, recepção do Dr. Henrique Alencar · Instituto Veritas. Gostaria de consultar disponibilidade para ' +
+          visitType.toLowerCase() + ' em urologia (' + topicsText + '), preferencialmente no turno: ' +
+          period + '.';
+
+        previewEl.textContent = msg;
+        const href = '#triagem?preview=' + encodeURIComponent(msg);
+        waLink.setAttribute('href', href);
+        footerWaLink.setAttribute('href', href);
+      }
+
+      reasonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const active = btn.classList.toggle('is-selected');
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.querySelector('.reason-mark').textContent = active ? '✓' : '+';
+          statusEl.textContent = '';
+          updateView();
+        });
+      });
+
+      visitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          visitBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          visitType = btn.dataset.value || 'Primeira consulta';
+          statusEl.textContent = '';
+          updateView();
+        });
+      });
+
+      periodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          periodBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          period = btn.dataset.value || 'Manhã';
+          statusEl.textContent = '';
+          updateView();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const msg = previewEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            statusEl.textContent = 'Mensagem copiada para a área de transferência.';
+          }).catch(function () {
+            statusEl.textContent = 'Você também pode tocar em Enviar no WhatsApp acima.';
+          });
+        } else {
+          statusEl.textContent = 'Use o botão Enviar no WhatsApp acima.';
+        }
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>
