@@ -234,7 +234,7 @@
       0.1,
       100
     );
-    camera.position.set(0, 0, 7.2);
+    camera.position.set(0, 0, 9.2);
 
     const sculptureGroup = new window.THREE.Group();
     scene.add(sculptureGroup);
@@ -296,14 +296,26 @@
     let pointerY = 0;
     let currentRotX = 0.2;
     let currentRotY = 0.4;
-    let currentPosX = 1.65;
+    let currentPosX = 2.05;
+    let currentPosY = 0.06;
     let currentScroll = 0;
     const accentColor = new window.THREE.Color(targetAccentColor);
 
     function updateLayoutPosition() {
       const w = window.innerWidth;
-      currentPosX = w < 900 ? 0.0 : 1.75;
-      sculptureGroup.scale.setScalar(w < 680 ? 0.72 : w < 1024 ? 0.86 : 1.0);
+      if (w < 680) {
+        currentPosX = 0.0;
+        currentPosY = 0.42;
+        sculptureGroup.scale.setScalar(0.62);
+      } else if (w < 1024) {
+        currentPosX = w < 900 ? 0.0 : 1.55;
+        currentPosY = 0.14;
+        sculptureGroup.scale.setScalar(0.76);
+      } else {
+        currentPosX = 2.05;
+        currentPosY = 0.06;
+        sculptureGroup.scale.setScalar(0.86);
+      }
     }
 
     updateLayoutPosition();
@@ -339,7 +351,7 @@
     }
 
     renderStaticFrame = function () {
-      sculptureGroup.position.set(currentPosX, 0.1, 0);
+      sculptureGroup.position.set(currentPosX, currentPosY, 0);
       sculptureGroup.rotation.set(0.28, 0.55 + targetChapterRot * 0.4, 0);
       rimLight.color.setHex(targetAccentColor);
       renderer.render(scene, camera);
@@ -369,7 +381,7 @@
       sculptureGroup.rotation.y = currentRotY;
       sculptureGroup.rotation.x = currentRotX;
       sculptureGroup.position.x = currentPosX * (1 - currentScroll * 0.55);
-      sculptureGroup.position.y = Math.sin(t * 2.2) * 0.12 - currentScroll * 0.25;
+      sculptureGroup.position.y = currentPosY + Math.sin(t * 2.2) * 0.10 - currentScroll * 0.22;
 
       ring1.rotation.z = t * 0.9;
       ring2.rotation.y = -t * 0.7;

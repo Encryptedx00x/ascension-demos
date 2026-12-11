@@ -1,4 +1,4 @@
-﻿/* Tailored motion and micro-interactions: forno-amora (editorial-warm) */
+/* Tailored motion and micro-interactions: forno-amora (editorial-warm) */
 :root {
   --as-accent: #B85C2E;
   --as-accent-soft: rgba(184, 92, 46, 0.16);
@@ -58,16 +58,22 @@ html.as-motion-ready .as-reveal.as-in {
   transform: translateY(0);
 }
 
-/* Smooth image loading (zero black flash) */
+/* Smooth image loading (zero black flash, pre-JS palette shimmer + blur-up) */
 .as-img-host {
-  background: linear-gradient(125deg, var(--as-shimmer-a) 25%, var(--as-shimmer-b) 50%, var(--as-shimmer-a) 75%);
-  background-size: 220% 100%;
-  animation: asShimmer 1.5s ease-in-out infinite;
+  background-color: var(--as-shimmer-a);
+  background-image: linear-gradient(
+    115deg,
+    var(--as-shimmer-a) 18%,
+    var(--as-shimmer-b) 48%,
+    var(--as-shimmer-a) 78%
+  );
+  background-size: 240% 100%;
+  animation: asShimmer 1.65s ease-in-out infinite;
 }
 
 .as-img-host.as-img-host-ready {
   animation: none;
-  background: transparent;
+  background-image: none;
 }
 
 @keyframes asShimmer {
@@ -75,20 +81,28 @@ html.as-motion-ready .as-reveal.as-in {
   100% { background-position: -100% 0; }
 }
 
+img[data-as-reveal],
 img.as-smart-img {
-  transition: opacity 480ms var(--as-ease), filter 480ms var(--as-ease), transform 600ms var(--as-ease);
+  transition:
+    opacity 550ms var(--as-ease),
+    filter 550ms var(--as-ease),
+    transform 550ms var(--as-ease);
 }
 
+html.as-js img[data-as-reveal]:not(.as-img-ready),
 img.as-smart-img.as-img-pending {
   opacity: 0;
-  filter: blur(8px);
-  transform: scale(1.025);
+  filter: blur(10px);
+  transform: scale(1.03);
+  will-change: opacity, filter, transform;
 }
 
+img[data-as-reveal].as-img-ready,
 img.as-smart-img.as-img-ready {
   opacity: 1;
   filter: blur(0);
   transform: scale(1);
+  will-change: auto;
 }
 
 /* Card hover elevation and image zoom */
@@ -174,10 +188,12 @@ header nav a:hover::after {
   .as-img-host {
     animation: none !important;
   }
+  html.as-js img[data-as-reveal]:not(.as-img-ready),
   img.as-smart-img.as-img-pending {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
+    transition: none !important;
   }
   .as-card-interactive,
   .as-btn-sheen,

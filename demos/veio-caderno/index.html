@@ -1,524 +1,126 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Marcenaria sob medida em formato de caderno editorial, com corte axonométrico interativo e mesa de orçamento.">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="data:,">
-  <title>Veio Marcenaria | Caderno do habitar</title>
-  <link rel="stylesheet" href="03-caderno-exemplar-v2.css">
-  <script src="03-caderno-exemplar-v2.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veio Marcenaria | Móveis sob medida para cozinha, sala e closet</title>
+  <meta name="description" content="Marcenaria sob medida: cozinhas, salas, closets, banheiros e escritórios, com projeto 3D, fabricação e montagem próprias. Demonstração conceitual.">
+  <link rel="preload" as="image" href="assets/hero-cozinha-nogueira.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
+  <script>(function(d){d.classList.add('as-js');setTimeout(function(){if(!window.__asReady)d.classList.remove('as-js')},4000)})(document.documentElement)</script>
+  <script src="motion.js" defer></script>
 </head>
-<body id="top">
-  <div class="scroll-progress-track" aria-hidden="true">
-    <div class="scroll-progress-bar"></div>
-  </div>
-
-  <div class="qa-banner" role="region" aria-label="Aviso de demonstração">
-    <div><span>Veio Marcenaria é uma marca fictícia, criada pela Ascension Tecnologias.</span></div>
-    <div class="qa-banner-controls">
-      <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pausar animação</button>
-    </div>
-  </div>
-
-  <div class="editorial-top">
-    <span class="edition-id">Marcenaria sob medida</span>
-    <nav class="editorial-nav" aria-label="Navegação principal do caderno">
-      <a href="#abertura">Prancha</a>
-      <a href="#ambientes">Ambientes</a>
-      <a href="#ensaio">Método</a>
-      <a href="#orcamento" class="talk-cta">Pedir orçamento</a>
-    </nav>
-  </div>
-
-  <header class="masthead-wrap">
-    <div class="masthead-brand">Veio</div>
-    <div class="masthead-meta">
-      <strong>desde 2012 em Vila Serena, Praia Mansa e Porto Alto</strong><br>
-      Rua das Acácias, 120, Bairro Jardim. (00) 00000-0000
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#conteudo">Veio Marcenaria<span>Móveis sob medida desde 2012</span></a>
+      <nav aria-label="Principal"><a href="#ambientes">Ambientes</a><a href="#acabamento">Acabamento</a><a href="#processo">Como fazemos</a></nav>
+      <a class="btn btn-main" href="#orcamento">Pedir orçamento</a>
     </div>
   </header>
 
-  <main>
-    <section class="opening" id="abertura" aria-labelledby="hero-title">
-      <div class="edition-grid">
-        <div class="article-col">
-          <h1 id="hero-title">
-            <span class="h1-line">A casa também</span>
-            <span class="h1-line">é um gesto.</span>
-          </h1>
-          <p class="deck">
-            O desenho começa no encontro entre a matéria, a luz oblíqua do litoral e a usinagem própria sem restrições de modulação padronizada.
-          </p>
-
-          <div class="cut-controller" aria-label="Inspeção interativa do encontro construtivo">
-            <div class="cut-controller-head">
-              <span>Corte Axonométrico Interativo</span>
-              <span>Escala 1:2, 45°</span>
-            </div>
-            <div class="cut-stage-buttons" role="group" aria-label="Estágios do corte">
-              <button type="button" class="cut-stage-btn" data-cut-stage="0.08" aria-pressed="false">Volume</button>
-              <button type="button" class="cut-stage-btn" data-cut-stage="0.35" aria-pressed="true">Chanfro 45°</button>
-              <button type="button" class="cut-stage-btn" data-cut-stage="0.88" aria-pressed="false">Estrutura</button>
-            </div>
-            <div class="cut-slider-row">
-              <label for="cut-slider">
-                <span>Abertura axial do encontro</span>
-                <span id="cut-val-label">35%</span>
-              </label>
-              <input type="range" id="cut-slider" min="0" max="100" value="35">
-            </div>
-            <p class="cut-readout" id="cut-readout" aria-live="polite">
-              Estágio 02 (Meia-Esquadria 45°): Abertura axial demonstrando o chanfro usinado e a selagem nas 6 faces para estabilidade contra umidade salina.
-            </p>
-          </div>
-
-          <blockquote class="inline-epigraph">
-            “Um espaço não se mede só em metros: mede-se pela sombra da junta seca e pela precisão do encontro entre madeira e arquitetura.”
-            <cite>Caderno técnico Veio, Vila Serena</cite>
-          </blockquote>
+  <main id="conteudo">
+    <div class="wrap hero-head">
+      <h1>Móveis sob medida para a sua cozinha, sala e quarto.</h1>
+      <div>
+        <p>Marcenaria própria em Vila Serena. Fazemos o projeto em 3D, fabricamos e montamos na sua casa.</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#orcamento">Pedir orçamento</a>
+          <a class="btn btn-line" href="#ambientes">Ver ambientes</a>
         </div>
+      </div>
+    </div>
+    <figure class="wide as-img-host">
+      <img src="assets/hero-cozinha-nogueira.jpg" width="1344" height="756" alt="Cozinha sob medida em nogueira, com ilha curva de tampo claro e vista para o mar" fetchpriority="high" decoding="async" data-as-reveal>
+    </figure>
 
-        <figure class="editorial-plate" id="editorial-plate">
-          <div class="plate-light-overlay" aria-hidden="true"></div>
-          <div class="plate-header">
-            <span>Encontro de nogueira, MDF Hidrófugo e Metalon</span>
-            <span class="plate-badge">Mova o cursor ou o controle de corte</span>
-          </div>
-
-          <div class="plate-svg-stage">
-            <svg viewBox="0 0 640 420" role="img" aria-label="Corte axonométrico interativo de meia-esquadria a 45 graus com alma interna e perfil LED recuado">
-              <defs>
-                <pattern id="tech-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ccbda0" stroke-width="0.7"/>
-                </pattern>
-                <linearGradient id="walnut-top" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#9e734c"/>
-                  <stop offset="100%" stop-color="#755030"/>
-                </linearGradient>
-                <linearGradient id="walnut-side" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6e4a2c"/>
-                  <stop offset="100%" stop-color="#482f1b"/>
-                </linearGradient>
-                <linearGradient id="stone-core" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#efe8d8"/>
-                  <stop offset="100%" stop-color="#d5cab4"/>
-                </linearGradient>
-              </defs>
-
-              <rect x="20" y="16" width="600" height="388" fill="url(#tech-grid)" opacity="0.55"/>
-              <g stroke="#8a7e66" stroke-width="1" stroke-dasharray="4 5" fill="none">
-                <line x1="320" y1="30" x2="320" y2="390"/>
-                <line x1="90" y1="210" x2="550" y2="210"/>
-              </g>
-
-              <g id="svg-core-substrate" class="svg-layer">
-                <polygon points="320,122 476,178 320,236 164,178" fill="#f2ece0" stroke="#4a3e2d" stroke-width="1.5"/>
-                <polygon points="164,178 320,236 320,356 164,296" fill="url(#stone-core)" stroke="#4a3e2d" stroke-width="1.5"/>
-                <polygon points="320,236 476,178 476,296 320,356" fill="#cfc3ab" stroke="#4a3e2d" stroke-width="1.5"/>
-                <polygon points="304,158 336,158 352,174 320,186 288,174" fill="#8c6239" stroke="#2c2419" stroke-width="1.2"/>
-              </g>
-
-              <g id="svg-led-channel" class="svg-layer" opacity="0.65">
-                <polygon points="316,232 474,174 474,184 316,242" fill="#231d16"/>
-                <line x1="322" y1="236" x2="468" y2="180" stroke="#ffcf78" stroke-width="3.5" stroke-linecap="round"/>
-              </g>
-
-              <g id="svg-miter-left" class="svg-layer">
-                <polygon points="134,166 164,178 164,296 134,284" fill="url(#walnut-side)" stroke="#2c2014" stroke-width="1.5"/>
-                <polygon points="134,166 320,98 320,122 164,178" fill="#8b623e" stroke="#2c2014" stroke-width="1.5"/>
-                <g stroke="#3d2817" stroke-width="0.9" opacity="0.45">
-                  <line x1="142" y1="172" x2="142" y2="287"/>
-                  <line x1="150" y1="175" x2="150" y2="290"/>
-                  <line x1="157" y1="177" x2="157" y2="293"/>
-                </g>
-              </g>
-
-              <g id="svg-miter-top" class="svg-layer">
-                <polygon points="320,76 506,144 476,178 320,122 164,178 134,166" fill="url(#walnut-top)" stroke="#2c2014" stroke-width="1.6"/>
-                <polygon points="476,178 506,144 506,282 476,296" fill="#543820" stroke="#2c2014" stroke-width="1.6"/>
-                <path d="M 320,76 L 320,122" stroke="#f7f2e6" stroke-width="1.4" stroke-dasharray="3 3"/>
-                <circle cx="320" cy="98" r="11" fill="#242019"/>
-                <text x="320" y="102" text-anchor="middle" fill="#f7f2e6" font-size="10" font-weight="700">01</text>
-              </g>
-              <g>
-                <circle cx="242" cy="260" r="11" fill="#242019"/>
-                <text x="242" y="264" text-anchor="middle" fill="#f7f2e6" font-size="10" font-weight="700">02</text>
-                <circle cx="412" cy="204" r="11" fill="#8c6239"/>
-                <text x="412" y="208" text-anchor="middle" fill="#f7f2e6" font-size="10" font-weight="700">03</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="plate-callouts" aria-label="Cotas numeradas da prancha">
-            <div class="callout-chip chip-miter" id="chip-miter">
-              <strong>Chanfro 45°</strong>
-              Meia-esquadria sem topo aparente
-            </div>
-            <div class="callout-chip chip-core" id="chip-core">
-              <strong>MDF hidrófugo</strong>
-              18 a 36 mm selado nas 6 faces
-            </div>
-            <div class="callout-chip chip-led" id="chip-led">
-              <strong>Junta 2 mm com LED</strong>
-              Cava recuada 2700K sem pontos
-            </div>
-          </div>
-
-          <figcaption class="plate-footer">
-            <span>Diagrama ilustrativo.</span>
-          </figcaption>
-        </figure>
-
-        <aside class="marginalia-col" aria-label="Notas marginais de edição">
-          <p class="marginalia-quote">
-            “Um espaço não se mede só em metros: mede-se pela sombra da junta seca e pela precisão do encontro.”
-          </p>
-          <div class="marginalia-notes">
-            <div>
-              <strong>Tradição e Usinagem</strong>
-              Operação própria em Vila Serena desde 2012, unindo centro de usinagem e acabamento manual.
-            </div>
-            <div>
-              <strong>Atendimento Regional</strong>
-              Vila Serena, Praia Mansa, Porto Alto, Costa Norte e Enseada.
-            </div>
-            <div>
-              <strong>Montagem Própria</strong>
-              Instalação e regulagem fina executadas por equipe interna da marcenaria.
-            </div>
-          </div>
-        </aside>
+    <section class="block" id="ambientes">
+      <div class="wrap">
+        <h2>Ambientes que saem da nossa oficina</h2>
+        <p class="lead">Cada peça é desenhada para o seu espaço, sem módulos prontos.</p>
+        <article class="room">
+          <figure class="as-img-host" data-reveal><img src="assets/hero-cozinha-nogueira.jpg" width="1344" height="756" alt="Detalhe da ilha em nogueira com cuba e banquetas" loading="lazy" decoding="async" data-as-reveal style="object-position:62% 70%"></figure>
+          <div data-reveal><h3>Cozinhas</h3><p>Ilhas, torres de forno, despensas e armários até o teto, com proteção contra umidade e ferragens com amortecimento.</p><a href="#orcamento" data-pick="Cozinha">Orçar minha cozinha</a></div>
+        </article>
+        <article class="room flip">
+          <figure class="as-img-host" data-reveal><img src="assets/ambiente-living-carvalho.jpg" width="1152" height="864" alt="Sala com painel ripado em carvalho, nichos metálicos iluminados e sofá claro" loading="lazy" decoding="async" data-as-reveal></figure>
+          <div data-reveal><h3>Salas e home theater</h3><p>Painéis ripados, estantes com estrutura em metal, portas disfarçadas e fiação escondida.</p><a href="#orcamento" data-pick="Sala">Orçar minha sala</a></div>
+        </article>
+        <ul class="more-rooms">
+          <li data-reveal><h3>Quartos e closets</h3><p>Roupeiros até o forro, divisórias internas e cabeceiras com luz.</p><a href="#orcamento" data-pick="Quarto ou closet">Orçar quarto</a></li>
+          <li data-reveal><h3>Banheiros e lavanderias</h3><p>Gabinetes suspensos, espelheiras e armários que aproveitam cada vão.</p><a href="#orcamento" data-pick="Banheiro ou lavanderia">Orçar áreas úmidas</a></li>
+          <li data-reveal><h3>Escritórios e comércios</h3><p>Mesas, estantes, recepções e salas de reunião com passagem de cabos.</p><a href="#orcamento" data-pick="Escritório ou comércio">Orçar espaço de trabalho</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section-block alt-bg" id="ambientes" aria-labelledby="ambientes-title">
-      <div class="section-inner">
-        <div class="section-header">
+    <section class="block details" id="acabamento">
+      <div class="wrap split">
+        <figure class="crop as-img-host" data-reveal><img src="assets/ambiente-living-carvalho.jpg" width="1152" height="864" alt="Nicho iluminado com estrutura metálica preta e painel ripado em carvalho" loading="lazy" decoding="async" data-as-reveal></figure>
+        <div data-reveal>
+          <h2>O acabamento que você vê todo dia</h2>
+          <dl>
+            <dt>Madeira com veio contínuo</dt><dd>As portas vizinhas saem da mesma sequência de lâminas, para o desenho não quebrar.</dd>
+            <dt>Feito para o litoral</dt><dd>Painel resistente à umidade, com as bordas seladas.</dd>
+            <dt>Luz embutida</dt><dd>Iluminação quente planejada no projeto, sem fio aparente.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="processo">
+      <div class="wrap">
+        <h2>Da visita à montagem</h2>
+        <ol class="steps">
+          <li data-reveal><h3>Visita e medição</h3><p>Entendemos como você usa o espaço e medimos o ambiente, ou partimos da sua planta.</p></li>
+          <li data-reveal><h3>Projeto 3D</h3><p>Você vê o móvel antes de fabricar e aprova materiais, cores e valor.</p></li>
+          <li data-reveal><h3>Fabricação</h3><p>Corte de precisão e acabamento manual na nossa oficina.</p></li>
+          <li data-reveal><h3>Montagem</h3><p>A nossa equipe instala, regula portas e gavetas e entrega limpo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block quote" id="orcamento">
+      <div class="wrap">
+        <h2>Conte o que você quer fazer</h2>
+        <p class="lead">Marque os ambientes, copie a mensagem e envie no WhatsApp (00) 00000-0000.</p>
+        <noscript><p>Ligue ou chame no WhatsApp: (00) 00000-0000.</p></noscript>
+        <form class="book" data-composer data-intro="Olá, quero um orçamento da Veio Marcenaria.">
           <div>
-            <h2 id="ambientes-title">Oito frentes de marcenaria sob medida</h2>
+            <fieldset><legend>Ambientes</legend><div class="chips">
+              <label><input type="checkbox" value="Cozinha" data-label="Ambientes" checked><span>Cozinha</span></label>
+              <label><input type="checkbox" value="Sala" data-label="Ambientes"><span>Sala</span></label>
+              <label><input type="checkbox" value="Quarto ou closet" data-label="Ambientes"><span>Quarto ou closet</span></label>
+              <label><input type="checkbox" value="Banheiro ou lavanderia" data-label="Ambientes"><span>Banheiro ou lavanderia</span></label>
+              <label><input type="checkbox" value="Escritório ou comércio" data-label="Ambientes"><span>Escritório ou comércio</span></label>
+              <label><input type="checkbox" value="Área externa" data-label="Ambientes"><span>Área externa</span></label>
+            </div></fieldset>
+            <fieldset><legend>Situação do imóvel</legend><div class="chips">
+              <label><input type="radio" name="fase" value="Pronto para medir" data-label="Imóvel" checked><span>Pronto para medir</span></label>
+              <label><input type="radio" name="fase" value="Em obra ou reforma" data-label="Imóvel"><span>Em obra ou reforma</span></label>
+              <label><input type="radio" name="fase" value="Na planta" data-label="Imóvel"><span>Na planta</span></label>
+            </div></fieldset>
+            <label class="field" for="cidade">Cidade ou bairro</label>
+            <input id="cidade" type="text" data-label="Local" autocomplete="off" placeholder="Ex.: Praia Mansa">
           </div>
-          <p>
-            Cada projeto é usinado e montado sem amarras de módulos seriados. Selecione um ou mais ambientes abaixo para alimentar automaticamente sua ficha na Mesa de Orçamento.
-          </p>
-        </div>
-
-        <div class="ambients-grid">
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 1: Área Gourmet e Copa</span>
-              <h3>Cozinhas sob medida</h3>
-              <p>Ilhas, bancadas integradas, torres quentes, despensas ocultas e frentes com proteção contra umidade e vapor.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Substrato hidrófugo + ferragens com amortecimento</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Cozinhas sob medida" aria-pressed="true">
-                <span class="btn-state">Incluído ✓</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 2: Área Social</span>
-              <h3>Living e home theater</h3>
-              <p>Painéis piso-teto, portas mimetizadas, estantes arquitetônicas e passagem técnica oculta para cabeamento e climatização.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Paginação contínua de lâminas e cavas para LED</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Living e home theater" aria-pressed="true">
-                <span class="btn-state">Incluído ✓</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 3: Área Íntima</span>
-              <h3>Closets e dormitórios</h3>
-              <p>Roupeiros até o forro, divisores internos revestidos, cabeceiras sob medida e iluminação interna acionada por abertura.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Ventilação discreta contra umidade costeira</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Closets e dormitórios" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 4: Áreas Úmidas</span>
-              <h3>Banheiros e lavabos</h3>
-              <p>Gabinetes suspensos, nichos usinados e espelheiras com selagem de bordas resistente ao vapor diário.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Compatibilização com cubas esculpidas e metais</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Banheiros e lavabos" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 5: Apoio Técnico</span>
-              <h3>Lavanderias planejadas</h3>
-              <p>Armários ergonômicos para máquinas lava-e-seca, tanques embutidos, pranchas retráteis e organização de insumos.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Aproveitamento milimétrico de vãos técnicos</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Lavanderias planejadas" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 6: Serralheria Fina</span>
-              <h3>Metalon sob medida</h3>
-              <p>Estruturas metálicas esbeltas integradas à marcenaria para estantes suspensas, adegas, divisórias e apoios estruturais.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Pintura eletrostática e encaixe sem solda aparente</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Metalon sob medida" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 7: Trabalho e Recepção</span>
-              <h3>Home office e corporativo</h3>
-              <p>Mesas de comando, salas de reunião, recepções de clínicas e escritórios com tratamento acústico e calhas de conectividade.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Ergonomia e presença institucional sob medida</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Home office e corporativo" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="ambient-card">
-            <div>
-              <span class="ambient-num">Linha 8: Áreas Externas</span>
-              <h3>Decks e pergolados</h3>
-              <p>Estruturas em madeira para terraços, coberturas, piscinas e áreas externas com tratamento para insolação e maresia.</p>
-            </div>
-            <div>
-              <p class="ambient-meta">Madeira tratada e fixação dimensionada para o litoral</p>
-              <button type="button" class="ambient-select-btn" data-ambient-item="Decks e pergolados" aria-pressed="false">
-                <span class="btn-state">Incluir no orçamento</span>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block" id="ensaio" aria-labelledby="ensaio-title">
-      <div class="section-inner">
-        <div class="section-header">
-          <div>
-            <h2 id="ensaio-title">Critério construtivo e execução própria do início ao fim</h2>
+          <div class="message">
+            <h3>Sua mensagem</h3>
+            <pre data-preview></pre>
+            <button class="btn btn-main" type="submit">Copiar mensagem</button>
+            <p class="note" role="status" aria-live="polite" data-status></p>
           </div>
-          <p>
-            Da medição presencial ao ajuste final de dobradiças, cada etapa é conduzida pela própria equipe da Veio Marcenaria em Vila Serena.
-          </p>
-        </div>
-
-        <div class="chapter-grid">
-          <article class="chapter-card">
-            <h3>A Junta Seca e o Encontro em 45°</h3>
-            <p>
-              Na marcenaria arquitetônica, a qualidade de um volume revela-se onde duas superfícies se encontram. Cada encontro recebe usinagem precisa com alma interna oculta, preservando o alinhamento das frestas.
-            </p>
-            <dl class="tech-list">
-              <div><dt>Espessura estrutural</dt><dd>MDF hidrófugo de 18 a 36 mm e acabamentos selecionados</dd></div>
-              <div><dt>Tolerância de folga</dt><dd>2,0 mm constantes entre frentes móveis e painéis fixos</dd></div>
-              <div><dt>Serralheria integrada</dt><dd>Perfis em metalon sob medida compatibilizados na fábrica</dd></div>
-            </dl>
-          </article>
-
-          <article class="chapter-card">
-            <h3>O Vão, a Maresia e a Luz do Litoral</h3>
-            <p>
-              Projetar para Vila Serena, Praia Mansa e Porto Alto exige considerar a umidade costeira e a insolação intensa. Painéis e estruturas externas em deck/pergolado recebem especificação adequada a cada microclima.
-            </p>
-            <dl class="tech-list">
-              <div><dt>Estabilidade costeira</dt><dd>Proteção de bordas e faces contra variações de umidade salina</dd></div>
-              <div><dt>Ferragens de precisão</dt><dd>Sistemas de amortecimento e corrediças ocultas dimensionadas por carga</dd></div>
-              <div><dt>Iluminação integrada</dt><dd>Canais usinados para perfis LED 2700K sem fiação aparente</dd></div>
-            </dl>
-          </article>
-
-          <article class="chapter-card">
-            <h3>Atendimento a Proprietários e Arquitetos</h3>
-            <p>
-              Atendemos tanto clientes que já possuem projeto executivo de arquitetura quanto proprietários que necessitam de medição completa em obra e desenvolvimento do projeto em 3D pela nossa equipe interna de designers.
-            </p>
-            <dl class="tech-list">
-              <div><dt>Compatibilização</dt><dd>Conferência de pontos hidráulicos, elétricos, gás e climatização</dd></div>
-              <div><dt>Visualização prévia</dt><dd>Vistas em 3D e detalhamento aprovados antes do corte das chapas</dd></div>
-              <div><dt>Montagem interna</dt><dd>Montadores próprios da Veio Marcenaria, sem repasse a terceiros avulsos</dd></div>
-            </dl>
-          </article>
-        </div>
-
-        <div class="process-strip" aria-labelledby="processo-real-title">
-          <div class="process-strip-head">
-            <h3 id="processo-real-title">Jornada real de execução em 4 etapas (Veio Marcenaria, desde 2012)</h3>
-          </div>
-          <ol class="process-steps">
-            <li>
-              <span class="step-index">Etapa 1</span>
-              <h4>Medição em obra</h4>
-              <p>Levantamento milimétrico das medidas reais no imóvel ou compatibilização técnica direta a partir da planta arquitetônica.</p>
-            </li>
-            <li>
-              <span class="step-index">Etapa 2</span>
-              <h4>Projeto em 3D próprio</h4>
-              <p>Equipe interna de designers elabora vistas tridimensionais e detalhamento construtivo para aprovação antes da produção.</p>
-            </li>
-            <li>
-              <span class="step-index">Etapa 3</span>
-              <h4>Marcenaria e usinagem</h4>
-              <p>Fabricação própria que une centro de usinagem moderno ao acabamento manual da marcenaria tradicional.</p>
-            </li>
-            <li>
-              <span class="step-index">Etapa 4</span>
-              <h4>Montagem própria</h4>
-              <p>Transporte, instalação limpa, regulagem de frestas e entrega final conduzidos por montadores da própria equipe.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section-block" id="orcamento" aria-labelledby="orcamento-title">
-      <div class="section-inner">
-        <div class="spec-desk">
-          <div class="spec-desk-intro">
-            <h3 id="orcamento-title">Mesa de Projeto e Solicitação de Orçamento</h3>
-            <p>
-              Configure os ambientes, a cidade da obra e o estágio do imóvel para gerar o resumo técnico pronto para envio pelo WhatsApp ou telefone oficial da Veio Marcenaria.
-            </p>
-            <div class="contact-card-factual">
-              <strong>Atendimento direto:</strong>
-              <span>Telefone / WhatsApp: <a href="tel:5500000000000">(00) 00000-0000</a></span>
-              <span>Endereço: Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC</span>
-              <span>Horário: Segunda a sexta, das 09h às 19h</span>
-            </div>
-          </div>
-
-          <form class="spec-form" id="editorial-form" onsubmit="return false">
-            <div class="selected-ambients-box">
-              <strong>Ambientes selecionados na Seção 02:</strong>
-              <div id="selected-ambients-text">Cozinhas sob medida, living e home theater</div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-row">
-                <label for="ed-perfil">Perfil do solicitante</label>
-                <select id="ed-perfil">
-                  <option value="Proprietário Residencial">Proprietário Residencial</option>
-                  <option value="Arquiteto / Designer de Interiores">Arquiteto ou Designer de Interiores</option>
-                  <option value="Cliente Corporativo / Comercial">Cliente Corporativo ou Comercial</option>
-                </select>
-              </div>
-
-              <div class="form-row">
-                <label for="ed-cidade">Cidade ou região da obra</label>
-                <select id="ed-cidade">
-                  <option value="Vila Serena">Vila Serena</option>
-                  <option value="Praia Mansa">Praia Mansa</option>
-                  <option value="Porto Alto">Porto Alto</option>
-                  <option value="Vila Serena">Vila Serena</option>
-                  <option value="Costa Norte">Costa Norte</option>
-                  <option value="Enseada">Enseada</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-row">
-                <label for="ed-estagio">Fase do imóvel</label>
-                <select id="ed-estagio">
-                  <option value="Em obra ou reforma">Em obra ou reforma</option>
-                  <option value="Imóvel pronto para medição">Imóvel pronto para medição</option>
-                  <option value="Na planta (entrega nos próximos meses)">Na planta (entrega futura)</option>
-                </select>
-              </div>
-
-              <div class="form-row">
-                <label for="ed-projeto">Planta ou projeto 3D</label>
-                <select id="ed-projeto">
-                  <option value="Já possuo projeto executivo / planta">Já possuo projeto executivo ou planta</option>
-                  <option value="Preciso de medição em obra e projeto 3D da Veio">Preciso de medição em obra e projeto 3D</option>
-                  <option value="Tenho medidas preliminares para estimativa">Tenho medidas preliminares</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label for="ed-prazo">Prazo desejado para instalação</label>
-              <select id="ed-prazo">
-                <option value="De 1 a 3 meses">De 1 a 3 meses</option>
-                <option value="Até 30 dias">Até 30 dias</option>
-                <option value="De 3 a 6 meses">De 3 a 6 meses</option>
-                <option value="Ainda em planejamento">Ainda em planejamento</option>
-              </select>
-            </div>
-
-            <div class="form-actions">
-              <button type="button" class="btn-primary-ed" id="ed-generate">Atualizar resumo técnico</button>
-              <button type="button" class="btn-secondary-ed" id="ed-copy">Copiar resumo para WhatsApp</button>
-            </div>
-
-            <output id="ed-output" class="spec-output" aria-live="polite"></output>
-          </form>
-        </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contato">
-    <div class="footer-inner">
-      <div class="footer-col">
-        <h3>Veio Marcenaria</h3>
-        <p>Marcenaria sob medida desde 2012.</p>
-        <p>Cozinhas, closets, living, banheiros, lavanderias, metalon sob medida, ambientes corporativos, decks e pergolados.</p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Endereço e contato</h3>
-        <address>
-          Rua das Acácias, 120, Bairro Jardim<br>
-          Vila Serena, SC<br>
-          Atendimento: Segunda a sexta, das 09h às 19h<br>
-          Telefone e WhatsApp: <a href="tel:5500000000000">(00) 00000-0000</a><br>
-          Instagram: @veio.demo
-        </address>
-      </div>
-
-      <div class="footer-col">
-        <h3>Privacidade e Escopo do Protótipo</h3>
-        <p>
-          O gerador de resumo opera 100% localmente no seu navegador. Nenhum dado pessoal é coletado, armazenado em servidor ou enviado a terceiros sem sua ação direta.
-        </p>
-        <p><a href="#top">Voltar ao topo</a></p>
-      </div>
-    </div>
-
-    <div class="footer-legal">
-      <span>Veio Marcenaria é uma demonstração da <a href="https://ascn.codes">Ascension Tecnologias</a>. Marca, endereço e telefone são fictícios.</span>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Veio Marcenaria. Rua das Acácias, 120, Bairro Jardim, Vila Serena, SC. Segunda a sexta, das 9h às 19h. Telefone e WhatsApp (00) 00000-0000.</p>
+      <p>Demonstração conceitual da <a href="https://ascn.codes">Ascension Tecnologias</a>. Marca, endereço e telefone são fictícios e as imagens são ilustrativas. Nada do que você digita é enviado.</p>
     </div>
   </footer>
-  <script src="motion.js" defer></script>
 </body>
 </html>

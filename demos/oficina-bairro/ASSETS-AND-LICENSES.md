@@ -9,6 +9,7 @@
 
 ## Imagens e recursos visuais
 - Recursos gráficos e visuais locais livres de marcas ou fotos de terceiros.
+- `assets/hero-oficina-bairro.jpg`: imagem ilustrativa gerada por IA.
 
 ## Integridade e privacidade
 - Todos os nomes comerciais, contatos, endereços e cenários apresentados são fictícios.

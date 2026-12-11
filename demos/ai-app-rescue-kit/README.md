@@ -1,6 +1,6 @@
 # AI App Rescue Kit
 
-Página de oferta para estabilizar, em 7 dias, um app criado com Lovable, Bolt, v0 ou Cursor que travou na hora de cobrar.
+Site de um serviço que prepara, em 7 dias, um app criado com Lovable, Bolt, v0 ou Cursor para cobrar em produção.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/ai-app-rescue-kit/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Página de oferta para estabilizar, em 7 dias, um app criado com Lovable, Bolt, 
 
 ## O que testar
 
-- Alterne entre "Na chegada" e "Na alta" no prontuário: a nota de saúde, o ECG e os cinco sinais vitais mudam.
-- Compare o trecho de checkout inseguro com a versão que roda no servidor.
-- Siga a linha do tempo dos 7 dias e veja o que entra e o que fica de fora do escopo.
+- Alterne entre "Na chegada" e "Na alta" no raio-X de produção e compare os dois trechos de checkout.
+- Percorra as quatro falhas, o cronograma de 7 dias, o escopo e o preço (R$ 997).
+- Monte o pedido de diagnóstico e copie a mensagem gerada (simulação local, nada é enviado).
 
 ## Telas
 
@@ -23,8 +23,7 @@ Página de oferta para estabilizar, em 7 dias, um app criado com Lovable, Bolt, 
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- Prontuário interativo em JavaScript puro; a contagem da nota respeita prefers-reduced-motion.
-- IBM Plex Sans auto-hospedada, página única.
+- IBM Plex Sans auto-hospedada, página única, sem fotografias.
 
 ## Rodar localmente
 

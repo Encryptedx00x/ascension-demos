@@ -1,6 +1,6 @@
 # Oficina Bairro Direta
 
-Oficina de bairro pensada para o celular: o cliente descobre prazo e faixa de preço antes de sair de casa.
+Site de oficina mecânica de bairro: serviços com faixa de preço e prazo, orçamento por prioridade, endereço e agendamento.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/oficina-bairro/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Oficina de bairro pensada para o celular: o cliente descobre prazo e faixa de pr
 
 ## O que testar
 
-- Escolha um serviço: a ordem de serviço em papel carbono mostra prazo, garantia e faixa de mão de obra.
-- Use o botão "Simular" na tabela dos cinco serviços.
-- Copie o resumo pronto para mandar no WhatsApp ou no balcão.
+- Compare preço de mão de obra e tempo no box de cada serviço.
+- Clique em "Agendar" em um cartão: o serviço já vem marcado.
+- Copie a mensagem pronta para o WhatsApp.
 
 ## Telas
 
@@ -23,8 +23,9 @@ Oficina de bairro pensada para o celular: o cliente descobre prazo e faixa de pr
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- Funciona sem JavaScript: a tabela de prazos continua acessível.
-- Botões e campos com área de toque de 44 px.
+- Fontes locais (SIL OFL) e imagens ilustrativas geradas por IA, exibidas no arquivo original.
+- Carregamento mascarado, revelação ao rolar e respeito a `prefers-reduced-motion`.
+- Nada digitado é enviado: a página só monta a mensagem para copiar.
 
 ## Rodar localmente
 

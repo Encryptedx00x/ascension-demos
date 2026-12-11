@@ -7,6 +7,8 @@
   <title>Garagem 47 | Oficina Mecânica Completa</title>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/hero-garage.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body id="top">
@@ -24,8 +26,8 @@
   <main>
     <!-- CENA 01: ABERTURA CINEMATOGRÁFICA WIDESCREEN (VOID BLACK + LUZ FILTRADA) -->
     <section class="cinema-hero" aria-labelledby="hero-title">
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-garage.jpg" alt="" class="hero-img k-parallax" data-speed="0.16" id="hero-img">
+      <div class="hero-media as-img-host" aria-hidden="true">
+        <img src="assets/hero-garage.jpg" alt="" class="hero-img k-parallax" data-speed="0.16" id="hero-img" loading="eager" fetchpriority="high" decoding="async" data-as-reveal="hero">
         <div class="hero-scrim"></div>
       </div>
 
@@ -143,8 +145,8 @@
           </div>
 
           <aside class="chapter-screen reveal" aria-live="polite" aria-label="Quadro visual do serviço selecionado">
-            <div class="screen-frame">
-              <img src="assets/hero-garage.jpg" alt="Cena técnica da Garagem 47" id="stage-img">
+            <div class="screen-frame as-img-host">
+              <img src="assets/hero-garage.jpg" alt="Cena técnica da Garagem 47" id="stage-img" loading="lazy" decoding="async" data-as-reveal="lazy">
               <div class="screen-scrim"></div>
               <div class="screen-meta">
                 <span class="screen-num" id="stage-num">01</span>
@@ -161,8 +163,8 @@
 
     <!-- CENA 03: QUADRO WIDESCREEN FULL-BLEED DE PRECISÃO (LIGHTSHIP / BASE DESIGN) -->
     <section class="cinema-plate" id="precisao" aria-labelledby="precision-title">
-      <div class="plate-media">
-        <img src="assets/scene-precision.jpg" alt="Disco de freio ventilado, conjunto de suspensão e torquímetro calibrado sobre bancada técnica" class="k-parallax" data-speed="0.14">
+      <div class="plate-media as-img-host">
+        <img src="assets/scene-precision.jpg" alt="Disco de freio ventilado, conjunto de suspensão e torquímetro calibrado sobre bancada técnica" class="k-parallax" data-speed="0.14" loading="lazy" decoding="async" data-as-reveal="lazy">
         <div class="plate-scrim"></div>
       </div>
       <div class="wrap plate-content">
@@ -187,8 +189,8 @@
 
     <!-- CENA 04: QUADRO PANORÂMICO DOS BOXES + SEQUÊNCIA DE 4 TEMPOS -->
     <section class="interlude-band" aria-label="Interior dos boxes da Garagem 47">
-      <div class="interlude-media">
-        <img src="assets/scene-bay.jpg" alt="Boxes organizados da oficina com elevadores hidráulicos, carro com capô aberto e ferramentas" class="k-parallax" data-speed="0.14">
+      <div class="interlude-media as-img-host">
+        <img src="assets/scene-bay.jpg" alt="Boxes organizados da oficina com elevadores hidráulicos, carro com capô aberto e ferramentas" class="k-parallax" data-speed="0.14" loading="lazy" decoding="async" data-as-reveal="lazy">
         <div class="interlude-scrim"></div>
         <div class="wrap interlude-caption">
           <p>Boxes limpos, iluminação dedicada e histórico técnico registrado por placa a cada visita.</p>

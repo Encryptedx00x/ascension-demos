@@ -9,20 +9,25 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <link rel="preload" as="image" href="assets/img/hero-garage-cover.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <a class="skip-link" href="#servicos">Ir para os serviços da oficina</a>
 
   <!-- CAPA EDITORIAL FULL-BLEED -->
-  <header class="cover" id="topo">
+  <header class="cover as-img-host" id="topo">
     <img
       class="cover-photo"
       src="assets/img/hero-garage-cover.jpg"
       alt="Interior limpo de oficina automotiva independente sob luz natural de fim de tarde, com veículo estacionado no box"
       width="1600"
       height="900"
+      loading="eager"
+      fetchpriority="high"
       decoding="async"
+      data-as-reveal="hero"
     >
     <div class="cover-scrim" aria-hidden="true"></div>
 
@@ -88,7 +93,7 @@
         </div>
 
         <figure class="craft-figure" data-reveal data-reveal-delay="120">
-          <div class="figure-frame">
+          <div class="figure-frame as-img-host">
             <img
               src="assets/img/editorial-brake-craft.jpg"
               alt="Mãos de mecânico medindo a espessura de um disco de freio ventilado com paquímetro de aço sob luz natural"
@@ -96,6 +101,7 @@
               height="1200"
               loading="lazy"
               decoding="async"
+              data-as-reveal="lazy"
             >
           </div>
           <figcaption>Inspeção dimensional de conjunto de freios · Fotografia ilustrativa autoral.</figcaption>
@@ -188,7 +194,7 @@
     <section class="spread spread-bench" id="bancada" aria-labelledby="titulo-bancada">
       <div class="container">
         <figure class="bench-photo" data-reveal>
-          <div class="figure-frame">
+          <div class="figure-frame as-img-host">
             <img
               src="assets/img/editorial-engine-bay.jpg"
               alt="Cofre de motor aberto em inspeção sob iluminação arquitetônica de oficina, com ferramentas organizadas na bancada"
@@ -196,6 +202,7 @@
               height="900"
               loading="lazy"
               decoding="async"
+              data-as-reveal="lazy"
             >
           </div>
           <figcaption>Organização de bancada, leitura de parâmetros e cuidado com o cofre do motor · Fotografia ilustrativa autoral.</figcaption>

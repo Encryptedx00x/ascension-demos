@@ -1,204 +1,38 @@
-﻿/* Tailored motion and micro-interactions: termica-84 (cinematic-dark) */
-:root {
-  --as-accent: #E58E26;
-  --as-accent-soft: rgba(229, 142, 38, 0.20);
-  --as-shimmer-a: #141820;
-  --as-shimmer-b: #242B38;
-  --as-ease: cubic-bezier(0.2, 0.9, 0.2, 1);
-  --as-dur: 520ms;
-  --as-rise: 16px;
-  --as-lift: -3px;
-  --as-zoom: 1.025;
-}
-
-/* Subtle top reading progress bar */
-.as-scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  z-index: 9999;
-  pointer-events: none;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: var(--as-accent);
-  opacity: 0.85;
-  will-change: transform;
-}
-
-/* Hero choreographed entrance (never leaves content hidden) */
-@keyframes asHeroRise {
-  from {
-    opacity: 0.01;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-html.as-motion-ready .as-hero-item {
-  animation: asHeroRise var(--as-dur) var(--as-ease) both;
-  animation-delay: var(--as-delay, 0ms);
-}
-
-/* Scroll reveal for below-the-fold blocks (progressive enhancement) */
-html.as-motion-ready .as-reveal {
-  opacity: 0;
-  transform: translateY(var(--as-rise));
-  transition: opacity var(--as-dur) var(--as-ease), transform var(--as-dur) var(--as-ease);
-  transition-delay: var(--as-delay, 0ms);
-  will-change: opacity, transform;
-}
-
-html.as-motion-ready .as-reveal.as-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Smooth image loading (zero black flash) */
+/* Camada de movimento: máscara de imagem, revelação e hover de 300 ms */
 .as-img-host {
-  background: linear-gradient(125deg, var(--as-shimmer-a) 25%, var(--as-shimmer-b) 50%, var(--as-shimmer-a) 75%);
-  background-size: 220% 100%;
-  animation: asShimmer 1.5s ease-in-out infinite;
-}
-
-.as-img-host.as-img-host-ready {
-  animation: none;
-  background: transparent;
-}
-
-@keyframes asShimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
-
-img.as-smart-img {
-  transition: opacity 480ms var(--as-ease), filter 480ms var(--as-ease), transform 600ms var(--as-ease);
-}
-
-img.as-smart-img.as-img-pending {
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(1.025);
-}
-
-img.as-smart-img.as-img-ready {
-  opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
-}
-
-/* Card hover elevation and image zoom */
-/* Pointer-reactive specular studio glow */
-.as-card-interactive {
-  position: relative;
   overflow: hidden;
+  background-color: var(--as-shimmer-a);
+  background-image: linear-gradient(110deg, var(--as-shimmer-a) 20%, var(--as-shimmer-b) 45%, var(--as-shimmer-a) 70%);
+  background-size: 220% 100%;
+  animation: asShimmer 1.6s ease-in-out infinite;
 }
-.as-card-interactive::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(380px circle at var(--as-mx, 50%) var(--as-my, 50%), var(--as-accent-soft), transparent 68%);
-  transition: opacity 280ms ease;
-  z-index: 1;
+.as-img-host.as-img-host-ready { animation: none; background-image: none; }
+@keyframes asShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+img[data-as-reveal] {
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.as-card-interactive:hover::after {
-  opacity: 1;
-}
+html.as-js img[data-as-reveal]:not(.as-img-ready) { opacity: 0; filter: blur(10px); transform: scale(1.03); }
+
+.btn { transition: transform 300ms ease, background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease; }
+.lift { transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+a { transition: color 300ms ease, background-color 300ms ease; }
 
 @media (hover: hover) and (pointer: fine) {
-  .as-card-interactive:hover {
-    transform: translateY(var(--as-lift));
-    box-shadow: 0 18px 40px -20px var(--as-accent-soft);
-  }
-
-  .as-card-interactive:hover img.as-smart-img.as-img-ready {
-    transform: scale(var(--as-zoom));
-  }
-
-  .as-btn-sheen:hover {
-    transform: translateY(-2px);
-  }
+  .btn:hover { transform: translateY(-2px); }
+  .lift:hover { transform: translateY(-3px); box-shadow: var(--as-shadow); }
+  figure.as-img-host:hover img.as-img-ready { transform: scale(1.02); }
 }
 
-.as-btn-sheen:active {
-  transform: translateY(0) scale(0.985);
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  html.as-js [data-reveal] { transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+  html.as-js [data-reveal]:not(.as-in) { opacity: 0; transform: translateY(18px); }
 }
 
-.as-btn-sheen {
-  position: relative;
-  overflow: hidden;
-  transition: transform 240ms var(--as-ease), box-shadow 260ms var(--as-ease), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
-}
-.as-btn-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-115%) skewX(-18deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-  transition: transform 560ms var(--as-ease);
-  pointer-events: none;
-}
-.as-btn-sheen:hover::after {
-  transform: translateX(115%) skewX(-18deg);
-}
-
-/* Subtle nav link underline glide */
-header nav a {
-  position: relative;
-}
-
-header nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1.5px;
-  background: var(--as-accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 260ms var(--as-ease);
-  opacity: 0.75;
-}
-
-header nav a:hover::after {
-  transform: scaleX(1);
-}
-
-/* Reduced motion strict compliance */
 @media (prefers-reduced-motion: reduce) {
-  .as-scroll-progress {
-    display: none;
-  }
-  html.as-motion-ready .as-hero-item {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  html.as-motion-ready .as-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .as-img-host {
-    animation: none !important;
-  }
-  img.as-smart-img.as-img-pending {
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-  }
-  .as-card-interactive,
-  .as-btn-sheen,
-  .as-btn-sheen::after,
-  header nav a::after {
-    transition: none !important;
-    transform: none !important;
-  }
+  .as-img-host { animation: none; }
+  img[data-as-reveal], .btn, .lift, a { transition: none !important; }
+  html.as-js img[data-as-reveal]:not(.as-img-ready) { filter: none; transform: none; }
+  .btn:hover, .lift:hover, figure.as-img-host:hover img.as-img-ready { transform: none; }
 }

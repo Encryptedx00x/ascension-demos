@@ -1,6 +1,6 @@
 # Veio Marcenaria
 
-Marcenaria em formato de caderno editorial: uma prancha mostra a junta em 45° e uma mesa de projeto monta o pedido de orçamento.
+Site de marcenaria sob medida: ambientes em foto, acabamento, etapas do projeto e pedido de orçamento.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/veio-caderno/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Marcenaria em formato de caderno editorial: uma prancha mostra a junta em 45° e
 
 ## O que testar
 
-- Mova o corte axonométrico entre volume, chanfro 45° e estrutura.
-- Inclua ambientes no orçamento direto pelos cartões das oito frentes.
-- Preencha a mesa de projeto e copie o resumo para o WhatsApp.
+- Veja cozinha e sala em destaque e os demais ambientes.
+- Clique em "Orçar": o ambiente já vem marcado.
+- Copie a mensagem pronta para o WhatsApp.
 
 ## Telas
 
@@ -23,8 +23,9 @@ Marcenaria em formato de caderno editorial: uma prancha mostra a junta em 45° e
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- Prancha vetorial autoral, sem fotografia.
-- Resumo do orçamento gerado no navegador.
+- Fontes locais (SIL OFL) e imagens ilustrativas geradas por IA, exibidas no arquivo original.
+- Carregamento mascarado, revelação ao rolar e respeito a `prefers-reduced-motion`.
+- Nada digitado é enviado: a página só monta a mensagem para copiar.
 
 ## Rodar localmente
 

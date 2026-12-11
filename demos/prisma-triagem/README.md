@@ -1,6 +1,6 @@
 # Dr. Caio Ventura
 
-Página curta de urologia com triagem guiada em três passos e orientação de preparo antes da consulta.
+Site de clínica de urologia: especialidades, ambiente e equipe, primeira consulta, preparo e agendamento.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/prisma-triagem/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Página curta de urologia com triagem guiada em três passos e orientação de p
 
 ## O que testar
 
-- Escolha o motivo principal: a orientação de preparo muda na hora.
-- Informe exames recentes e a janela desejada.
-- Copie o resumo pronto para a recepção.
+- Escolha uma especialidade: o assunto já vem marcado no agendamento.
+- Abra as orientações de preparo por tipo de consulta.
+- Copie a mensagem pronta para a recepção.
 
 ## Telas
 
@@ -23,8 +23,9 @@ Página curta de urologia com triagem guiada em três passos e orientação de p
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- Página única, sem arquivos externos além da foto.
-- Triagem calculada no navegador, nada é enviado.
+- Fontes locais (SIL OFL) e imagens ilustrativas geradas por IA, exibidas no arquivo original.
+- Carregamento mascarado, revelação ao rolar e respeito a `prefers-reduced-motion`.
+- Nada digitado é enviado: a página só monta a mensagem para copiar.
 
 ## Rodar localmente
 

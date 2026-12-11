@@ -1,6 +1,6 @@
 # Ateliê Carvalho
 
-Marcenaria sob medida com galeria por ambiente e um orçamento guiado que organiza o pedido antes do primeiro contato.
+Site de uma marcenaria sob medida, com ambientes em fotografia, acabamentos, processo e pedido de orçamento.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/atelie-carvalho/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Marcenaria sob medida com galeria por ambiente e um orçamento guiado que organi
 
 ## O que testar
 
-- Navegue pela galeria por ambiente: cozinha, living, closets.
-- Marque os ambientes no formulário de orçamento e gere o resumo do pedido.
-- Desative o JavaScript: o formulário continua utilizável.
+- Veja os ambientes: cozinha, living e closets.
+- Troque o acabamento (carvalho, nogueira, laca fendi, metalon) e leia a indicação de uso.
+- Preencha o pedido de orçamento e copie o resumo (simulação local, nada é enviado).
 
 ## Telas
 
@@ -23,8 +23,7 @@ Marcenaria sob medida com galeria por ambiente e um orçamento guiado que organi
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- HTML semântico com fallback sem JavaScript.
-- Fotografias Unsplash otimizadas em WebP.
+- Fotografias Unsplash em WebP, com carregamento suave.
 
 ## Rodar localmente
 

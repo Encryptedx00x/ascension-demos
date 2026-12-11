@@ -2,327 +2,1249 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="Oficina que explica o diagnóstico numa planta técnica antes de trocar a peça.">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Fase Mecânica | Antes da peça, a explicação</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fase Mecânica | Oficina especializada com diagnóstico transparente</title>
+  <meta name="description" content="Oficina automotiva especializada em freios, suspensão, elétrica e revisão preventiva. Medimos cada peça com instrumento e mostramos o diagnóstico antes de aprovar o serviço.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/base.css">
-  <link rel="stylesheet" href="oficina-02-fase-exemplar-v2.css">
-  <script src="oficina-02-fase-exemplar-v2.js" defer></script>
-  <link rel="stylesheet" href="motion.css">
+  <style>
+    [hidden] { display: none !important; }
+    :root {
+      --chalk: #F4F6FA;
+      --white: #FFFFFF;
+      --ink: #111827;
+      --steel: #4B5563;
+      --line: #DDE3EE;
+      --cobalt: #103AD1;
+      --cobalt-dark: #0B2A9A;
+      --cobalt-soft: #EBF0FF;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --display: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--chalk);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 18px;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--steel);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--steel);
+      transition: color 300ms var(--ease);
+    }
+    .nav a:hover { color: var(--cobalt); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 300ms var(--ease), background-color 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px -10px rgba(16, 58, 209, 0.5);
+    }
+    .btn-primary:hover {
+      background: var(--cobalt-dark);
+      box-shadow: 0 16px 32px -10px rgba(16, 58, 209, 0.6);
+    }
+    .btn-outline {
+      background: var(--white);
+      border-color: #CBD5E1;
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .header-cta {
+      min-height: 40px;
+      padding: 0 18px;
+      font-size: 13.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(44px, 5.5vw, 76px) 0 clamp(56px, 6.5vw, 88px);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(28px, 4.5vw, 52px);
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-copy h1 {
+      font-family: var(--display);
+      font-size: clamp(36px, 4.6vw, 56px);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hero-copy h1 span { color: var(--cobalt); }
+    .hero-lead {
+      margin-top: 18px;
+      font-size: 17px;
+      color: var(--steel);
+      max-width: 44ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-trust strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .hero-trust span {
+      display: block;
+      font-size: 13px;
+      color: var(--steel);
+      margin-top: 2px;
+    }
+
+    /* Interactive Diagnostic Viewer */
+    /* [hidden] não vale para elementos SVG por padrão */
+    .diag-viewer svg [hidden] { display: none; }
+    .diag-viewer {
+      background: var(--chalk);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 26px 56px -32px rgba(17, 24, 39, 0.28);
+    }
+    .viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .viewer-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sys-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--chalk);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .sys-tabs button {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--steel);
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 240ms var(--ease), color 240ms var(--ease);
+    }
+    .sys-tabs button[aria-pressed="true"] {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .svg-stage {
+      background: #F8FAFE;
+      padding: 12px 16px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      color: #162447;
+    }
+    .callout-group {
+      transition: opacity 280ms var(--ease);
+    }
+    .callout-group.is-dim { opacity: 0.28; }
+
+    .viewer-info {
+      padding: 18px 20px 20px;
+      background: var(--white);
+    }
+    .viewer-summary {
+      font-size: 14.5px;
+      color: var(--steel);
+      margin-bottom: 14px;
+    }
+    .point-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .point-btn {
+      text-align: left;
+      background: var(--chalk);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 260ms var(--ease), background-color 260ms var(--ease), transform 260ms var(--ease);
+    }
+    .point-btn:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-1px);
+    }
+    .point-btn[aria-pressed="true"] {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+    .point-btn strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .point-btn span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--steel);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .band {
+      padding: clamp(64px, 7vw, 92px) 0;
+    }
+    .band-white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .band-dark {
+      background: var(--ink);
+      color: #F9FAFB;
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+    }
+    .band-dark .section-kicker { color: #93B4FF; }
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--steel);
+    }
+    .band-dark .section-head p { color: #9CA3AF; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 300ms var(--ease), border-color 300ms var(--ease), box-shadow 300ms var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cobalt);
+      box-shadow: 0 20px 44px -28px rgba(16, 58, 209, 0.28);
+    }
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .service-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .service-card h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 15px;
+      color: var(--steel);
+      margin-bottom: 16px;
+    }
+    .service-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 14px 0 0;
+      border-top: 1px solid #EEF2F7;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .service-list li::before {
+      content: "• ";
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+    .service-link {
+      margin-top: auto;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cobalt);
+      text-decoration: none;
+      transition: color 260ms var(--ease);
+    }
+    .service-link:hover { color: var(--cobalt-dark); }
+
+    /* Process */
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .step-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 300ms var(--ease), border-color 300ms var(--ease);
+    }
+    .step-box:hover {
+      transform: translateY(-3px);
+      border-color: #60A5FA;
+    }
+    .step-code {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93B4FF;
+      margin-bottom: 10px;
+    }
+    .step-box h3 {
+      font-size: 20px;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .step-box p {
+      font-size: 14.5px;
+      color: #D1D5DB;
+    }
+    .step-deliverable {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+
+    /* Transparency Table */
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    th, td {
+      text-align: left;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--chalk);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--steel);
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .keep-col { color: #065F46; }
+
+    /* Booking Section */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .shop-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+    }
+    .shop-card h3 {
+      font-family: var(--display);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .shop-card > p {
+      font-size: 15px;
+      color: var(--steel);
+      margin-bottom: 20px;
+    }
+    .shop-meta {
+      list-style: none;
+      margin: 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+    .shop-meta strong {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cobalt);
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .field select,
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: var(--chalk);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      transition: border-color 240ms var(--ease), background-color 240ms var(--ease);
+    }
+    .field select:focus,
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      background: var(--white);
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .booking-output {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--cobalt-soft);
+      border: 1px solid rgba(16, 58, 209, 0.25);
+      color: var(--ink);
+      font-size: 13.5px;
+      white-space: pre-line;
+    }
+
+    footer {
+      background: #0B111E;
+      color: #9CA3AF;
+      padding: 32px 0;
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+    footer a { color: #FFFFFF; }
+
+    /* Reveal */
+    html.js-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+    }
+    html.js-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    html.js-reveal [data-reveal].is-instant {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .booking-grid, .steps-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav { display: none; }
+      .services-grid, .point-cards, .form-grid, .hero-trust { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js-reveal [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* Celular: botão do topo em uma linha */
+    @media (max-width: 480px) {
+      .header-cta { white-space: nowrap; flex: none; font-size: 13px; padding-left: 14px; padding-right: 14px; }
+      .header .brand-text span { display: none; }
+    }
+
+    /* Fotos da oficina */
+    .hero-media { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 5 / 5.1; background: linear-gradient(135deg, #17213B 0%, #2B3658 60%, #1B2540 100%); box-shadow: 0 26px 56px -32px rgba(17, 24, 39, 0.4); }
+    .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+    .hero-badge { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(255, 255, 255, 0.95); }
+    .hero-badge strong { display: block; font-family: var(--display); font-size: 17px; color: var(--ink); }
+    .hero-badge span { display: block; font-size: 13.5px; color: var(--steel); }
+    .service-photo { margin: -26px -26px 22px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 15px 15px 0 0; background: linear-gradient(135deg, #D8E0F5, #EEF2FC); }
+    .service-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    img[data-smart-img] { transition: opacity 520ms var(--ease), filter 520ms var(--ease), transform 620ms var(--ease); }
+    img[data-smart-img].img-pending { opacity: 0; filter: blur(12px); transform: scale(1.03); }
+    .service-card:hover .service-photo img.img-loaded { transform: scale(1.03); }
+    .diag-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 4.5vw, 56px); align-items: center; }
+    .diag-grid .section-head { margin-bottom: 0; }
+    @media (max-width: 980px) {
+      .diag-grid { grid-template-columns: 1fr; }
+      .hero-media { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 640px) {
+      .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+      .hero-copy { display: contents; }
+      .hero-copy .kicker { align-self: flex-start; }
+      .hero-media { order: 1; margin-top: 28px; }
+      .hero-copy .hero-trust { order: 2; margin-top: 24px; }
+      .hero-media { aspect-ratio: auto; }
+      .hero-media img { position: static; display: block; height: auto; aspect-ratio: 4 / 3; }
+      .hero-badge { position: static; border-radius: 0; background: #FFFFFF; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      img[data-smart-img] { transition: none !important; }
+    }
+  </style>
 </head>
-<body class="fase-v2" data-study="fase-v2" data-motion="dynamic">
-  <div class="reading-progress" aria-hidden="true">
-    <div class="reading-progress-fill" id="reading-progress-fill"></div>
-  </div>
-
-  <div class="lab">
-    <span>Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.</span>
-    <a href="../../">Todas as demos</a>
-  </div>
-
-  <header class="mast">
-    <div class="mast-brand">
-      <div class="mark">Fase mecânica</div>
-      <span class="serial">Oficina automotiva</span>
-    </div>
-    <nav class="subnav" aria-label="Seções do caderno técnico">
-      <a href="#prancha">Diagnóstico</a>
-      <a href="#metodo">Método</a>
-      <a href="#escopo">Escopo</a>
-      <a href="#agendamento">Ficha</a>
-    </nav>
-    <div class="mast-tools">
-      <button type="button" id="toggle-static-motion" class="motion-toggle" aria-pressed="false" title="Alternar entre animação suave e modo estático imediato">
-        Pausar animação
-      </button>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-icon" aria-hidden="true">F</span>
+        <span class="brand-text">
+          <strong>Fase Mecânica</strong>
+          <span>Oficina automotiva especializada</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#transparencia">Transparência</a>
+        <a href="#agendamento">Agendamento</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="#agendamento">Agendar avaliação</a>
     </div>
   </header>
 
-  <main id="prancha" class="stage-shell">
-    <aside class="command-deck" aria-label="Controles da prancha técnica">
-      <div class="deck-intro">
-        <p class="serial">Caderno de diagnóstico</p>
-        <h1>Antes da peça, a explicação.</h1>
-        <p class="deck-lead">Uma leitura por vez. Sem siglas no caminho.</p>
-      </div>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Oficina automotiva · Nacionais e importados</p>
+          <h1 id="hero-title">Oficina mecânica que prova o diagnóstico <span>antes de trocar qualquer peça.</span></h1>
+          <p class="hero-lead">Freios, suspensão, elétrica e revisão preventiva com medição em instrumento, vídeo direto da bancada no WhatsApp e orçamento separado por prioridade.</p>
 
-      <div class="deck-controls">
-        <div class="system-tabs" role="group" aria-label="Selecionar sistema mecânico">
-          <button type="button" data-fase="freio" aria-pressed="true">Freio</button>
-          <button type="button" data-fase="suspensao" aria-pressed="false">Suspensão</button>
-          <button type="button" data-fase="eletrica" aria-pressed="false">Elétrica</button>
-        </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#agendamento">Agendar avaliação técnica</a>
+            <a class="btn btn-outline" href="#servicos">Ver serviços atendidos</a>
+          </div>
 
-        <div class="foco-panel">
-          <div class="foco-head">
-            <span class="foco-label">Foco da prancha</span>
-            <span class="foco-readout" id="zoom-readout">Vista do conjunto</span>
-          </div>
-          <div class="foco-buttons" role="group" aria-label="Destacar ponto de inspeção">
-            <button type="button" data-ponto="todos" aria-pressed="true">Conjunto</button>
-            <button type="button" data-ponto="01" aria-pressed="false">Ponto 01</button>
-            <button type="button" data-ponto="02" aria-pressed="false">Ponto 02</button>
-          </div>
-          <div class="inspect-scrub">
-            <label for="inspect-range">Varredura contínua da inspeção (01 a 02)</label>
-            <input id="inspect-range" type="range" min="0" max="100" value="0" aria-valuetext="Conjunto completo">
+          <div class="hero-trust">
+            <div>
+              <strong>Medição real</strong>
+              <span>Paquímetro e scanner antes do orçamento</span>
+            </div>
+            <div>
+              <strong>Sem venda casada</strong>
+              <span>Separamos o urgente do preventivo</span>
+            </div>
+            <div>
+              <strong>Peças mostradas</strong>
+              <span>Transparência total na retirada</span>
+            </div>
           </div>
         </div>
+
+        <figure class="hero-media">
+          <img src="assets/img/hero-inspecao.webp" alt="Mecânico inspecionando o motor de um carro com lanterna na oficina" width="2000" height="1333" fetchpriority="high" decoding="async" data-smart-img>
+          <figcaption class="hero-badge">
+            <strong>Vídeo do problema antes do orçamento</strong>
+            <span>Você vê a peça e a medição antes de autorizar.</span>
+          </figcaption>
+        </figure>
       </div>
-    </aside>
+    </section>
 
-    <section class="diagram" aria-label="Prancha técnica interativa">
-      <div class="diagram-head">
-        <span>Desenho técnico</span>
-        <span id="sheet-code">Freio</span>
-      </div>
-
-      <div class="svg-frame">
-        <svg id="fase-svg" viewBox="0 0 700 400" role="img" aria-label="Prancha técnica interativa com zoom e foco nos diagramas de freio, suspensão e elétrica">
-          <defs>
-            <pattern id="grid-v2" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M28 0H0V28" fill="none" stroke="#d7e0f4" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect x="-120" y="-120" width="940" height="640" fill="url(#grid-v2)"/>
-
-          <g id="svg-freio" class="sheet-group">
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="310" cy="195" r="148"/>
-              <circle cx="310" cy="195" r="118"/>
-              <circle cx="310" cy="195" r="58"/>
-              <circle cx="310" cy="195" r="20"/>
-              <path d="M310 25V365M135 195H485" stroke-dasharray="5 7"/>
-              <circle cx="330" cy="150" r="6"/>
-              <circle cx="265" cy="185" r="6"/>
-              <circle cx="312" cy="242" r="6"/>
-              <circle cx="290" cy="155" r="4"/>
-              <circle cx="352" cy="210" r="4"/>
-            </g>
-            <g class="callout-01" data-callout="01">
-              <path d="M428 68L470 94L466 218L430 245L396 216L404 100Z" fill="#e9eef2" stroke="currentColor" stroke-width="3.5"/>
-              <circle cx="445" cy="135" r="7" fill="currentColor"/>
-              <path d="M452 135H555V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="570" y="34" width="106" height="32" fill="#103ad1"/>
-              <text x="623" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 PINÇA</text>
-            </g>
-            <g class="callout-02" data-callout="02">
-              <circle cx="348" cy="306" r="7" fill="currentColor"/>
-              <path d="M355 306H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="570" y="318" width="106" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
-              <text x="623" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 DISCO</text>
-            </g>
-          </g>
-
-          <g id="svg-suspensao" class="sheet-group" hidden>
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M320 22V370M145 310H505" stroke-dasharray="5 7"/>
-              <rect x="336" y="220" width="54" height="82" fill="#e9eef2" stroke-width="2.5"/>
-              <circle cx="363" cy="261" r="18"/>
-              <circle cx="363" cy="261" r="6" fill="currentColor"/>
-            </g>
-            <g class="callout-01" data-callout="01">
-              <rect x="275" y="42" width="90" height="22" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
-              <rect x="308" y="64" width="24" height="86" fill="#d7e0f4" stroke="currentColor" stroke-width="2"/>
-              <rect x="298" y="150" width="44" height="118" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
-              <path d="M272 80L368 96L270 114L368 130L270 148L368 164L274 180" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-              <circle cx="368" cy="114" r="7" fill="currentColor"/>
-              <path d="M375 114H550V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="556" y="34" width="120" height="32" fill="#103ad1"/>
-              <text x="616" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 MOLA/TORRE</text>
-            </g>
-            <g class="callout-02" data-callout="02">
-              <path d="M180 302L355 292L355 312L180 326Z" fill="#e9eef2" stroke="currentColor" stroke-width="3"/>
-              <circle cx="184" cy="314" r="14" fill="#d7e0f4" stroke="currentColor" stroke-width="2.5"/>
-              <circle cx="184" cy="314" r="5" fill="currentColor"/>
-              <circle cx="358" cy="302" r="10" fill="currentColor"/>
-              <path d="M368 302H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="556" y="318" width="120" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
-              <text x="616" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 BANDEJA</text>
-            </g>
-          </g>
-
-          <g id="svg-eletrica" class="sheet-group" hidden>
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M90 195H520M285 60V340" stroke-dasharray="5 7"/>
-              <path d="M135 245V320H210M120 320H150M126 327H144" stroke-width="2"/>
-            </g>
-            <g class="callout-01" data-callout="01">
-              <rect x="105" y="110" width="130" height="92" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
-              <rect x="122" y="96" width="22" height="14" fill="currentColor"/>
-              <rect x="196" y="96" width="22" height="14" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
-              <text x="133" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">+</text>
-              <text x="207" y="138" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="18" font-weight="700">-</text>
-              <text x="170" y="176" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="700">12.6V CCA</text>
-              <circle cx="335" cy="135" r="42" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
-              <circle cx="335" cy="135" r="16" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M235 135H293" stroke="currentColor" stroke-width="3.5"/>
-              <circle cx="377" cy="135" r="7" fill="currentColor"/>
-              <path d="M384 135H545V72H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="556" y="34" width="120" height="32" fill="#103ad1"/>
-              <text x="616" y="55" text-anchor="middle" fill="#f8faf9" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">01 CARGA 14V</text>
-            </g>
-            <g class="callout-02" data-callout="02">
-              <rect x="275" y="232" width="150" height="78" fill="#e9eef2" stroke="currentColor" stroke-width="2.5"/>
-              <path d="M295 256H405M295 274H375M295 292H395" stroke="currentColor" stroke-width="2"/>
-              <path d="M170 202V270H275" fill="none" stroke="currentColor" stroke-width="2.5"/>
-              <circle cx="425" cy="272" r="7" fill="currentColor"/>
-              <path d="M432 272H545V338H618" fill="none" stroke="currentColor" stroke-width="2"/>
-              <rect x="556" y="318" width="120" height="32" fill="#e9eef2" stroke="currentColor" stroke-width="2"/>
-              <text x="616" y="339" text-anchor="middle" fill="currentColor" font-family="Bahnschrift,Segoe UI,sans-serif" font-size="14" font-weight="700">02 SENSORES</text>
-            </g>
-          </g>
-
-          <g id="focus-reticle" transform="translate(350, 195)" opacity="0.22" pointer-events="none">
-            <circle cx="0" cy="0" r="24" fill="none" stroke="#103ad1" stroke-width="2" stroke-dasharray="6 4"/>
-            <path d="M-32 0H-14M14 0H32M0 -32V-14M0 14V32" stroke="#103ad1" stroke-width="1.5"/>
-          </g>
-
-          <text x="20" y="378" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" letter-spacing="0.04em">Desenho ilustrativo, fora de escala</text>
-        </svg>
-      </div>
-
-      <div class="readout">
-        <div class="readout-head">
-          <span class="serial" id="callout-tag">Leitura do conjunto</span>
-          <h2 id="part">Freio</h2>
+    <section class="band" id="servicos" aria-labelledby="servicos-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Serviços principais</p>
+          <h2 id="servicos-title">Manutenção especializada com foco em segurança e durabilidade</h2>
+          <p>Atendemos veículos de passeio e utilitários leves com peças de primeira linha e garantia registrada em ordem de serviço.</p>
         </div>
-        <div class="readout-body">
-          <p class="status" id="result" aria-live="polite">A frenagem começa no pedal e depende da folga entre pinça (01) e disco ventilado (02). Medimos espessura em milímetros antes de sugerir troca.</p>
-          <div class="callout-cards">
-            <button type="button" class="c-card" id="card-01" data-card-focus="01" aria-pressed="false">
-              <strong>Ponto 1: Pinça e pastilhas</strong>
-              <span id="desc-01">Verifica-se o desgaste par a par e o recuo livre do êmbolo hidráulico.</span>
-            </button>
-            <button type="button" class="c-card" id="card-02" data-card-focus="02" aria-pressed="false">
-              <strong>Ponto 2: Pista do disco</strong>
-              <span id="desc-02">Leitura de empenamento lateral e espessura mínima gravada na borda.</span>
-            </button>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <div class="service-photo"><img src="assets/img/freios.webp" alt="Disco e pinça de freio expostos com a roda removida" width="1400" height="933" loading="lazy" decoding="async" data-smart-img></div>
+            <div class="service-top">
+              <span class="service-tag">Segurança ativa</span>
+            </div>
+            <h3>Sistema de Freios</h3>
+            <p>Para pedal baixo, trepidação ao frear, chiado constante ou revisão antes de pegar estrada.</p>
+            <ul class="service-list">
+              <li>Medição de pastilhas e discos com paquímetro</li>
+              <li>Teste de umidade e troca do fluido de freio</li>
+              <li>Revisão de pinças, flexíveis e freio de estacionamento</li>
+            </ul>
+            <a class="service-link" href="#agendamento" data-pick-service="Sistema de Freios">Agendar avaliação de freios →</a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-photo"><img src="assets/img/suspensao.webp" alt="Carros em elevadores dentro da oficina" width="1400" height="933" loading="lazy" decoding="async" data-smart-img></div>
+            <div class="service-top">
+              <span class="service-tag">Estabilidade e conforto</span>
+            </div>
+            <h3>Suspensão e Direção</h3>
+            <p>Elimina barulhos secos em lombadas, folga no volante, desgaste irregular de pneus e instabilidade em curvas.</p>
+            <ul class="service-list">
+              <li>Inspeção de amortecedores, molas e batentes</li>
+              <li>Folga de pivôs, terminais, bieletas e buchas de bandeja</li>
+              <li>Aperto com torquímetro conforme especificação da montadora</li>
+            </ul>
+            <a class="service-link" href="#agendamento" data-pick-service="Suspensão e Direção">Agendar avaliação de suspensão →</a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-photo"><img src="assets/img/eletrica.webp" alt="Mecânico testando a caixa de fusíveis de um carro" width="1400" height="933" loading="lazy" decoding="async" data-smart-img></div>
+            <div class="service-top">
+              <span class="service-tag">Diagnóstico eletrônico</span>
+            </div>
+            <h3>Elétrica e Injeção Eletrônica</h3>
+            <p>Soluciona luz de injeção acesa, falha na partida, consumo elevado e descarregamento de bateria.</p>
+            <ul class="service-list">
+              <li>Teste real de bateria (CCA) e carga do alternador</li>
+              <li>Leitura de parâmetros em tempo real via scanner</li>
+              <li>Verificação de sensores, bicos, bobinas e fuga de corrente</li>
+            </ul>
+            <a class="service-link" href="#agendamento" data-pick-service="Elétrica e Injeção Eletrônica">Agendar diagnóstico elétrico →</a>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-photo"><img src="assets/img/revisao.webp" alt="Aperto de componente do motor com chave de torque" width="1400" height="933" loading="lazy" decoding="async" data-smart-img></div>
+            <div class="service-top">
+              <span class="service-tag">Prevenção inteligente</span>
+            </div>
+            <h3>Revisão Preventiva Completa</h3>
+            <p>Manutenção programada por tempo ou quilometragem para evitar quebras inesperadas e preservar o valor do carro.</p>
+            <ul class="service-list">
+              <li>Troca de óleo, filtros e fluidos na especificação correta</li>
+              <li>Checklist fotográfico de mais de 35 itens críticos</li>
+              <li>Relatório claro do que acompanhar nos próximos 6 meses</li>
+            </ul>
+            <a class="service-link" href="#agendamento" data-pick-service="Revisão Preventiva">Agendar revisão preventiva →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-white" id="diagnostico" aria-labelledby="diag-title">
+      <div class="wrap diag-grid">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Diagnóstico explicado</p>
+          <h2 id="diag-title">Veja onde medimos antes de trocar</h2>
+          <p>Escolha um sistema e toque em cada ponto para entender o que é conferido na bancada.</p>
+        </div>
+        <article class="diag-viewer" aria-label="Exemplo interativo de diagnóstico na bancada">
+          <div class="viewer-bar">
+            <span class="viewer-label">Como mostramos o diagnóstico: <span id="sys-name">Freios</span></span>
+            <div class="sys-tabs" role="group" aria-label="Escolher sistema mecânico">
+              <button type="button" data-sys="freio" aria-pressed="true">Freios</button>
+              <button type="button" data-sys="suspensao" aria-pressed="false">Suspensão</button>
+              <button type="button" data-sys="eletrica" aria-pressed="false">Elétrica</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 700 385" role="img" aria-label="Diagrama técnico ilustrativo do sistema automotivo selecionado">
+              <defs>
+                <pattern id="bp-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                  <path d="M28 0H0V28" fill="none" stroke="#DDE6F8" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="700" height="385" fill="url(#bp-grid)"/>
+
+              <g id="svg-freio">
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="300" cy="192" r="144"/>
+                  <circle cx="300" cy="192" r="114"/>
+                  <circle cx="300" cy="192" r="56"/>
+                  <circle cx="300" cy="192" r="20"/>
+                  <path d="M300 26V358M128 192H472" stroke-dasharray="5 7"/>
+                </g>
+                <g class="callout-group" data-pt="01">
+                  <path d="M416 68L458 94L454 214L418 240L384 212L392 98Z" fill="#EBF0FF" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="432" cy="134" r="7" fill="#103AD1"/>
+                  <path d="M439 134H544V74H608" fill="none" stroke="#103AD1" stroke-width="2"/>
+                  <rect x="556" y="40" width="114" height="32" rx="6" fill="#103AD1"/>
+                  <text x="613" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">01 PINÇA</text>
+                </g>
+                <g class="callout-group" data-pt="02">
+                  <circle cx="338" cy="300" r="7" fill="#103AD1"/>
+                  <path d="M345 300H544V330H608" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <rect x="556" y="310" width="114" height="32" rx="6" fill="#FFFFFF" stroke="currentColor" stroke-width="2"/>
+                  <text x="613" y="331" text-anchor="middle" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">02 DISCO</text>
+                </g>
+              </g>
+
+              <g id="svg-suspensao" hidden>
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M312 24V360M140 302H496" stroke-dasharray="5 7"/>
+                  <rect x="328" y="216" width="54" height="80" fill="#EBF0FF" stroke-width="2.5"/>
+                  <circle cx="355" cy="256" r="18"/>
+                  <circle cx="355" cy="256" r="6" fill="currentColor"/>
+                </g>
+                <g class="callout-group" data-pt="01">
+                  <rect x="268" y="42" width="88" height="22" fill="#EBF0FF" stroke="currentColor" stroke-width="2.5"/>
+                  <rect x="300" y="64" width="24" height="84" fill="#D7E3FF" stroke="currentColor" stroke-width="2"/>
+                  <rect x="290" y="148" width="44" height="114" fill="#EBF0FF" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M266 78L360 94L264 112L360 128L264 146L360 162L268 178" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/>
+                  <circle cx="360" cy="112" r="7" fill="#103AD1"/>
+                  <path d="M367 112H544V74H608" fill="none" stroke="#103AD1" stroke-width="2"/>
+                  <rect x="546" y="40" width="126" height="32" rx="6" fill="#103AD1"/>
+                  <text x="609" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">01 AMORTECEDOR</text>
+                </g>
+                <g class="callout-group" data-pt="02">
+                  <path d="M174 296L348 286L348 306L174 320Z" fill="#EBF0FF" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="178" cy="308" r="14" fill="#D7E3FF" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="350" cy="296" r="9" fill="#103AD1"/>
+                  <path d="M359 296H544V330H608" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <rect x="546" y="310" width="126" height="32" rx="6" fill="#FFFFFF" stroke="currentColor" stroke-width="2"/>
+                  <text x="609" y="331" text-anchor="middle" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">02 BANDEJA/PIVÔ</text>
+                </g>
+              </g>
+
+              <g id="svg-eletrica" hidden>
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M84 192H510M278 58V336" stroke-dasharray="5 7"/>
+                </g>
+                <g class="callout-group" data-pt="01">
+                  <rect x="98" y="108" width="130" height="90" rx="6" fill="#EBF0FF" stroke="currentColor" stroke-width="2.5"/>
+                  <text x="163" y="160" text-anchor="middle" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="14" font-weight="700">12.6V CCA</text>
+                  <circle cx="330" cy="134" r="40" fill="#EBF0FF" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="330" cy="134" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <path d="M228 134H290" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="370" cy="134" r="7" fill="#103AD1"/>
+                  <path d="M377 134H544V74H608" fill="none" stroke="#103AD1" stroke-width="2"/>
+                  <rect x="546" y="40" width="126" height="32" rx="6" fill="#103AD1"/>
+                  <text x="609" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">01 CARGA 14V</text>
+                </g>
+                <g class="callout-group" data-pt="02">
+                  <rect x="270" y="228" width="150" height="76" rx="6" fill="#EBF0FF" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M292 252H400M292 270H372M292 288H390" stroke="currentColor" stroke-width="2"/>
+                  <path d="M163 198V266H270" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <circle cx="420" cy="266" r="7" fill="#103AD1"/>
+                  <path d="M427 266H544V330H608" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <rect x="546" y="310" width="126" height="32" rx="6" fill="#FFFFFF" stroke="currentColor" stroke-width="2"/>
+                  <text x="609" y="331" text-anchor="middle" fill="currentColor" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700">02 SENSORES</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="viewer-info" aria-live="polite">
+            <p class="viewer-summary" id="sys-summary">Medimos espessura de pastilhas, desgaste do disco e umidade do fluido antes de sugerir qualquer troca.</p>
+            <div class="point-cards">
+              <button type="button" class="point-btn" data-focus="01" aria-pressed="false">
+                <strong id="p1-title">01 · Pinça e pastilhas</strong>
+                <span id="p1-desc">Checagem de desgaste simétrico e retorno livre do êmbolo hidráulico.</span>
+              </button>
+              <button type="button" class="point-btn" data-focus="02" aria-pressed="false">
+                <strong id="p2-title">02 · Pista do disco</strong>
+                <span id="p2-desc">Leitura com paquímetro e relógio comparador contra o limite do fabricante.</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band band-dark" id="como-funciona" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Nosso método na bancada</p>
+          <h2 id="metodo-title">Três etapas claras antes de você autorizar o serviço</h2>
+          <p>Nenhuma peça é substituída por palpite. Você acompanha a medição real e decide com tranquilidade.</p>
+        </div>
+
+        <div class="steps-3">
+          <article class="step-box" data-reveal>
+            <p class="step-code">Etapa 01</p>
+            <h3>Escuta e teste de rodagem</h3>
+            <p>Registramos em que velocidade, piso ou temperatura o ruído ou sintoma aparece, junto com o histórico do carro.</p>
+            <p class="step-deliverable">Entrega: ficha de entrada clara e objetiva</p>
+          </article>
+
+          <article class="step-box" data-reveal>
+            <p class="step-code">Etapa 02</p>
+            <h3>Medição e vídeo no WhatsApp</h3>
+            <p>Medimos folgas, espessuras e tensões na bancada e enviamos fotos ou vídeo curto mostrando exatamente o estado da peça.</p>
+            <p class="step-deliverable">Entrega: evidência real antes da aprovação</p>
+          </article>
+
+          <article class="step-box" data-reveal>
+            <p class="step-code">Etapa 03</p>
+            <h3>Aprovação por prioridade</h3>
+            <p>Dividimos o orçamento entre itens de segurança imediata e cuidados futuros, devolvendo todas as peças trocadas.</p>
+            <p class="step-deliverable">Entrega: laudo escrito + garantia do serviço</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-white" id="transparencia" aria-labelledby="transp-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Critério técnico aberto</p>
+          <h2 id="transp-title">Quando recomendamos manter a sua peça atual</h2>
+          <p>Boa oficina não é a que troca tudo, mas a que sabe medir o que ainda tem vida útil segura.</p>
+        </div>
+
+        <div class="table-card" data-reveal>
+          <table>
+            <thead>
+              <tr>
+                <th>Sistema</th>
+                <th>O que medimos na bancada</th>
+                <th>Critério para manter a peça</th>
+                <th>Critério para intervir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Freios</strong></td>
+                <td>Espessura de pastilhas e discos, empenamento e umidade do fluido.</td>
+                <td class="keep-col">Acima da marca mínima em milímetros, desgaste parelho e fluido com umidade abaixo de 1,5%.</td>
+                <td>Sulco acentuado, espessura abaixo do limite gravado no disco ou fluido contaminado.</td>
+              </tr>
+              <tr>
+                <td><strong>Suspensão</strong></td>
+                <td>Folga axial de pivôs e terminais, buchas, coifas e estanqueidade de amortecedores.</td>
+                <td class="keep-col">Borrachas íntegras sem rasgo estrutural e amortecedor firme sem vazamento de óleo.</td>
+                <td>Folga perceptível na inspeção, batente rompido ou perda de pressão hidráulica.</td>
+              </tr>
+              <tr>
+                <td><strong>Elétrica</strong></td>
+                <td>Tensão em repouso, queda na partida, carga do alternador e consumo em espera.</td>
+                <td class="keep-col">Bateria acima de 12,4V, carga estável entre 13,8V e 14,4V e fuga inferior a 50 mA.</td>
+                <td>Queda abaixo de 9,8V no arranque, oscilação no regulador ou aterramento oxidado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="agendamento" aria-labelledby="agenda-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Atendimento com hora marcada</p>
+          <h2 id="agenda-title">Agende sua avaliação na Fase Mecânica</h2>
+          <p>Atendemos por agendamento para dedicar tempo real ao diagnóstico do seu carro, sem fila de espera.</p>
+        </div>
+
+        <div class="booking-grid">
+          <aside class="shop-card" data-reveal>
+            <h3>Unidade Fase Mecânica</h3>
+            <p>Estrutura limpa, elevadores dedicados, área de espera confortável e envio de acompanhamento direto no WhatsApp.</p>
+            <ul class="shop-meta">
+              <li><strong>Endereço (ilustrativo)</strong>Av. dos Engenheiros, 480, Distrito Industrial, Cidade Exemplo, SC</li>
+              <li><strong>Horário de atendimento</strong>Segunda a sexta, das 08h às 18h · Sábado, das 08h às 12h</li>
+              <li><strong>WhatsApp e telefone (ilustrativo)</strong>(00) 00000-0000</li>
+            </ul>
+          </aside>
+
+          <div class="form-card" data-reveal>
+            <form id="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="b-service">Serviço desejado</label>
+                  <select id="b-service" name="service">
+                    <option value="Sistema de Freios">Sistema de Freios</option>
+                    <option value="Suspensão e Direção">Suspensão e Direção</option>
+                    <option value="Elétrica e Injeção Eletrônica">Elétrica e Injeção Eletrônica</option>
+                    <option value="Revisão Preventiva">Revisão Preventiva</option>
+                    <option value="Diagnóstico geral">Diagnóstico geral</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="b-car">Modelo, ano e quilometragem</label>
+                  <input id="b-car" name="car" type="text" placeholder="Ex.: Hatch 1.6, 2020, 62.000 km">
+                </div>
+                <div class="field field-full">
+                  <label for="b-symptom">O que você percebeu no carro? (opcional)</label>
+                  <textarea id="b-symptom" name="symptom" rows="3" placeholder="Ex.: Barulho metálico ao frear em descida ou revisão dos 60 mil km."></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Preparar agendamento para WhatsApp</button>
+                <button type="button" id="copy-booking" class="btn btn-outline" hidden>Copiar mensagem</button>
+              </div>
+              <div id="booking-output" class="booking-output" hidden aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <section class="fase-section" id="metodo" aria-labelledby="titulo-metodo">
-    <div class="section-head">
-      <p class="serial">Caderno de processo / seção 02</p>
-      <h2 id="titulo-metodo">Como o diagnóstico é documentado em 3 etapas</h2>
-      <p class="prose">Nenhuma chave entra no cofre sem antes registrar o sintoma relatado, medir a tolerância física e mostrar a peça antiga ao lado da especificação.</p>
-    </div>
-    <div class="steps-grid">
-      <article class="step-box">
-        <div class="step-num">Etapa 1: escuta e prova de rodagem</div>
-        <h3>Reprodução do sintoma</h3>
-        <p>Registramos em ficha aberta a velocidade, a temperatura do motor e o tipo de piso em que o ruído, vibração ou aviso ocorre. O motorista acompanha o apontamento inicial.</p>
-        <p class="step-meta">Entregável: Ficha de entrada numerada</p>
-      </article>
-      <article class="step-box">
-        <div class="step-num">Etapa 2: medição comparativa</div>
-        <h3>Instrumento antes de palpite</h3>
-        <p>Usamos paquímetro, relógio comparador, teste de queda de tensão e leitura de parâmetros em tempo real. Cada número medido é comparado com a faixa nominal do fabricante.</p>
-        <p class="step-meta">Entregável: Prancha com medidas 01 e 02</p>
-      </article>
-      <article class="step-box">
-        <div class="step-num">Etapa 3: aprovação por prioridade</div>
-        <h3>O que é urgente e o que pode esperar</h3>
-        <p>Separamos o orçamento em itens de segurança imediata e itens de acompanhamento preventivo para os próximos meses, sem venda casada nem troca por tentativa.</p>
-        <p class="step-meta">Entregável: Laudo claro + peças trocadas separadas</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="fase-section" id="escopo" aria-labelledby="titulo-escopo">
-    <div class="section-head">
-      <p class="serial">Transparência técnica / seção 03</p>
-      <h2 id="titulo-escopo">Matriz de escopo e critério de decisão</h2>
-      <p class="prose">O que examinamos em cada sistema, qual instrumento define a saúde do componente e quando recomendamos manter a peça atual.</p>
-    </div>
-    <div class="table-wrap">
-      <table class="tech-table">
-        <thead>
-          <tr>
-            <th>Sistema</th>
-            <th>Pontos medidos na bancada</th>
-            <th>Critério para manter a peça</th>
-            <th>Critério para intervir</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Freio</strong></td>
-            <td>Espessura de pastilha e disco, ponto de ebulição do fluido e curso de retorno das pinças.</td>
-            <td>Acima da marca mínima em milímetros, desgaste simétrico e umidade do fluido abaixo de 1,5%.</td>
-            <td>Sulco profundo, espessura abaixo do limite gravado no rotor ou contaminação higroscópica do fluido.</td>
-          </tr>
-          <tr>
-            <td><strong>Suspensão</strong></td>
-            <td>Folga axial de pivôs e terminais, integridade de coifas, buchas de bandeja e estanqueidade de amortecedores.</td>
-            <td>Borracha íntegra sem rasgo estrutural e amortecimento firme sem suor de óleo na haste.</td>
-            <td>Folga perceptível na alavanca de inspeção, batente esfarelado ou perda de pressão hidráulica.</td>
-          </tr>
-          <tr>
-            <td><strong>Elétrica</strong></td>
-            <td>Tensão em repouso, queda na partida, ondulação (ripple) do alternador e consumo parasitário em espera.</td>
-            <td>Bateria acima de 12,4V em repouso, carga estável entre 13,8V e 14,4V e fuga inferior a 50 mA.</td>
-            <td>Queda abaixo de 9,8V no arranque, oscilação de regulador ou chicote com resistência elevada no aterramento.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="fase-section" id="agendamento" aria-labelledby="titulo-agenda">
-    <div class="agenda-grid">
-      <div>
-        <p class="serial">Ficha de bancada / seção 04</p>
-        <h2 id="titulo-agenda">Monte sua ficha de pré-diagnóstico</h2>
-        <p class="prose">Preencha os sintomas observados para gerar uma pauta técnica estruturada antes de levar o veículo. Nenhum dado sai do seu navegador.</p>
-        <p class="muted">Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.</p>
-      </div>
-      <form class="fase-form" id="fase-form" novalidate>
-        <div class="field-row">
-          <label for="fase-sistema">Sistema principal a investigar</label>
-          <select id="fase-sistema" name="sistema">
-            <option value="Freio (pedal, ruído ou vibração)">Freio (pedal, ruído ou vibração)</option>
-            <option value="Suspensão (impacto seco, direção puxando)">Suspensão (impacto seco, direção puxando)</option>
-            <option value="Elétrica (partida lenta, luz de bateria/injeção)">Elétrica (partida lenta, luz de bateria/injeção)</option>
-          </select>
-        </div>
-        <div class="field-row">
-          <label for="fase-veiculo">Modelo, ano e quilometragem aproximada</label>
-          <input id="fase-veiculo" name="veiculo" type="text" placeholder="Ex.: Hatch 1.6, 2019, 68.000 km">
-        </div>
-        <div class="field-row">
-          <label for="fase-condicao">Em que condição o sintoma aparece?</label>
-          <select id="fase-condicao" name="condicao">
-            <option value="Na primeira partida da manhã (motor frio)">Na primeira partida da manhã (motor frio)</option>
-            <option value="Ao frear ou reduzir em velocidade">Ao frear ou reduzir em velocidade</option>
-            <option value="Em piso irregular, lombada ou esterçamento">Em piso irregular, lombada ou esterçamento</option>
-            <option value="Revisão preventiva por tempo ou quilometragem">Revisão preventiva por tempo ou quilometragem</option>
-          </select>
-        </div>
-        <div class="field-row">
-          <label for="fase-relato">Observação livre para o técnico (opcional)</label>
-          <textarea id="fase-relato" name="relato" rows="2" placeholder="Ex.: Trocou pastilhas há 15 mil km; pedal parece mais baixo após viagem."></textarea>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn-primary">Gerar pauta técnica local</button>
-          <button type="button" id="fase-copy" class="btn-secondary">Copiar ficha</button>
-        </div>
-        <pre id="fase-output" class="fase-output" aria-live="polite">Pauta técnica 001, Fase Mecânica (simulação local)
-Sistema: Freio (pedal, ruído ou vibração)
-Condição: Na primeira partida da manhã (motor frio)
-Protocolo: Medir Ponto 01 e Ponto 02 antes de orçar componentes.</pre>
-      </form>
-    </div>
-  </section>
-
   <footer>
-    Fase Mecânica é uma marca fictícia, criada pela Ascension Tecnologias.
-    <noscript> JavaScript desligado: a composição e as seções técnicas permanecem visíveis; a alternância dinâmica e o zoom suave requerem scripts.</noscript>
+    <div class="wrap footer-inner">
+      <p>Fase Mecânica · Marca fictícia demonstrativa da <a href="https://ascn.codes" target="_blank" rel="noopener noreferrer">Ascension Tecnologias (ascn.codes)</a>.</p>
+      <p>Endereços, telefones e simulações são ilustrativos. Nenhum dado é enviado.</p>
+      <p>Fotos de referência: Mustafa Sheikhmouss, Erik Mclean, Maxim Hopman e Sasun Bughdaryan / Unsplash.</p>
+    </div>
   </footer>
-  <script src="motion.js" defer></script>
+
+  <script>
+    (function () {
+      "use strict";
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Foto aparece só depois de decodificada; sem JS ela já é visível */
+      document.querySelectorAll("img[data-smart-img]").forEach(function (img) {
+        if (img.complete && img.naturalWidth > 0) return;
+        img.classList.add("img-pending");
+        function show() { img.classList.remove("img-pending"); img.classList.add("img-loaded"); }
+        img.addEventListener("load", function () { img.decode ? img.decode().then(show).catch(show) : show(); }, { once: true });
+        img.addEventListener("error", show, { once: true });
+        setTimeout(show, 2400);
+      });
+
+      /* Interactive diagnostic viewer */
+      var DATA = {
+        freio: {
+          name: "Freios",
+          summary: "Medimos espessura de pastilhas, desgaste do disco e umidade do fluido antes de sugerir qualquer troca.",
+          p1Title: "01 · Pinça e pastilhas",
+          p1Desc: "Checagem de desgaste simétrico e retorno livre do êmbolo hidráulico.",
+          p2Title: "02 · Pista do disco",
+          p2Desc: "Leitura com paquímetro e relógio comparador contra o limite do fabricante."
+        },
+        suspensao: {
+          name: "Suspensão",
+          summary: "Inspecionamos amortecedores, molas, buchas e pivôs com alavanca calibrada para eliminar folgas sem trocar peças sadias.",
+          p1Title: "01 · Amortecedor e mola",
+          p1Desc: "Análise de estanqueidade da haste, batente superior e altura da torre.",
+          p2Title: "02 · Bandeja e pivô",
+          p2Desc: "Verificação de folga axial, coifas intactas e estado das buchas de apoio."
+        },
+        eletrica: {
+          name: "Elétrica",
+          summary: "Avaliamos bateria sob carga, estabilidade do alternador e leitura de sensores antes de condenar módulos caros.",
+          p1Title: "01 · Bateria e carga 14V",
+          p1Desc: "Teste de corrente de partida (CCA) e ondulação do alternador em carga.",
+          p2Title: "02 · Sensores e chicote",
+          p2Desc: "Leitura de parâmetros em tempo real e teste de continuidade e aterramento."
+        }
+      };
+
+      var activeSys = "freio";
+      var activePoint = null;
+      var sysBtns = document.querySelectorAll(".sys-tabs button");
+      var ptBtns = document.querySelectorAll(".point-btn");
+
+      function updateHighlight() {
+        var group = document.getElementById("svg-" + activeSys);
+        if (!group) return;
+        group.querySelectorAll(".callout-group").forEach(function (el) {
+          var pt = el.getAttribute("data-pt");
+          el.classList.toggle("is-dim", Boolean(activePoint && activePoint !== pt));
+        });
+        ptBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-focus") === activePoint));
+        });
+      }
+
+      function setSystem(sys) {
+        if (!DATA[sys]) return;
+        activeSys = sys;
+        activePoint = null;
+        sysBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-sys") === sys)); });
+        ["freio", "suspensao", "eletrica"].forEach(function (id) {
+          document.getElementById("svg-" + id).toggleAttribute("hidden", id !== sys);
+        });
+        var item = DATA[sys];
+        document.getElementById("sys-name").textContent = item.name;
+        document.getElementById("sys-summary").textContent = item.summary;
+        document.getElementById("p1-title").textContent = item.p1Title;
+        document.getElementById("p1-desc").textContent = item.p1Desc;
+        document.getElementById("p2-title").textContent = item.p2Title;
+        document.getElementById("p2-desc").textContent = item.p2Desc;
+        updateHighlight();
+      }
+
+      sysBtns.forEach(function (b) {
+        b.addEventListener("click", function () { setSystem(b.getAttribute("data-sys")); });
+      });
+      ptBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var f = b.getAttribute("data-focus");
+          activePoint = activePoint === f ? null : f;
+          updateHighlight();
+        });
+      });
+
+      /* Preselect service from cards */
+      document.querySelectorAll("[data-pick-service]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var val = link.getAttribute("data-pick-service");
+          var sel = document.getElementById("b-service");
+          if (sel && val) sel.value = val;
+        });
+      });
+
+      /* Booking local summary */
+      var form = document.getElementById("booking-form");
+      var out = document.getElementById("booking-output");
+      var copyBtn = document.getElementById("copy-booking");
+      var lastMsg = "";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var srv = document.getElementById("b-service").value;
+        var car = document.getElementById("b-car").value.trim() || "Não informado";
+        var sym = document.getElementById("b-symptom").value.trim() || "Avaliação preventiva";
+        lastMsg = "Pré-agendamento Fase Mecânica (simulação local)\nServiço: " + srv + "\nVeículo: " + car + "\nRelato: " + sym;
+        out.textContent = lastMsg;
+        out.hidden = false;
+        copyBtn.hidden = false;
+      });
+
+      copyBtn.addEventListener("click", function () {
+        if (!lastMsg) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastMsg).then(function () {
+            copyBtn.textContent = "Mensagem copiada";
+            setTimeout(function () { copyBtn.textContent = "Copiar mensagem"; }, 2000);
+          }).catch(function () {});
+        }
+      });
+
+      /* Scroll reveal */
+      if (!reduce && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        var nodes = document.querySelectorAll("[data-reveal]");
+        function markVisible(el) {
+          var r = el.getBoundingClientRect();
+          if (r.bottom < 0) {
+            el.classList.add("is-visible", "is-instant");
+          } else {
+            el.classList.add("is-visible");
+          }
+          io.unobserve(el);
+        }
+
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 60) {
+              markVisible(entry.target);
+            }
+          });
+        }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+
+        function sweep() {
+          nodes.forEach(function (el) {
+            if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= window.innerHeight + 80) {
+              markVisible(el);
+            } else if (el.classList.contains("is-visible") && el.getBoundingClientRect().bottom < 0) {
+              el.classList.add("is-instant");
+            }
+          });
+        }
+
+        nodes.forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight + 60) {
+            el.classList.add("is-visible", "is-instant");
+          } else {
+            io.observe(el);
+          }
+        });
+
+        window.addEventListener("scroll", sweep, { passive: true });
+        window.addEventListener("resize", sweep, { passive: true });
+      }
+    })();
+  </script>
 </body>
 </html>

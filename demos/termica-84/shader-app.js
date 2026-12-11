@@ -454,7 +454,7 @@
     var model = (carModelInput.value || '').trim() || 'Veículo não informado';
     var period = preferredPeriod.value || 'Primeiro horário disponível';
     var symptomText = symptomSelect.options[symptomSelect.selectedIndex].text;
-    triageSummary.textContent = 'Triagem Térmica 04: ' + model + ' · Sinal: ' + symptomText + ' · Preferência: ' + period + '. ' + info.level + '.';
+    triageSummary.textContent = 'Triagem Térmica 84: ' + model + ' · Sinal: ' + symptomText + ' · Preferência: ' + period + '. ' + info.level + '.';
   }
 
   // Events
@@ -550,7 +550,7 @@
   startLoop();
 
   // Read-only telemetry handle
-  window.termica04 = {
+  window.termica84 = {
     getState: function () {
       var times = appState.frameTimes;
       var avgMs = 0;

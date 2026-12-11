@@ -875,6 +875,8 @@
       }
     }
   </style>
+  <link rel="preload" as="image" href="assets/galeria-luz-mar.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body>
@@ -924,8 +926,8 @@
         </div>
 
         <div class="hero-arch-wrap">
-          <figure class="hero-arch" id="hero-arch">
-            <img src="assets/galeria-luz-mar.jpg" alt="Ambiente claro da Atelier Lumière em Litoral Sul com pedra natural e luz suave" width="1376" height="768" loading="eager">
+          <figure class="hero-arch as-img-host" id="hero-arch">
+            <img src="assets/galeria-luz-mar.jpg" alt="Ambiente claro da Atelier Lumière em Litoral Sul com pedra natural e luz suave" width="1376" height="768" loading="eager" fetchpriority="high" decoding="async" data-as-reveal="hero">
             <span class="hero-wordmark-inner" id="wordmark-inner" aria-hidden="true">Atelier Lumière</span>
           </figure>
         </div>
@@ -1034,8 +1036,8 @@
         </div>
 
         <div class="space-mosaic">
-          <figure class="space-figure">
-            <img src="assets/porcelana-tatil.jpg" alt="Detalhe de peças em porcelana odontológica sobre pedra natural" width="1376" height="768" loading="lazy">
+          <figure class="space-figure as-img-host">
+            <img src="assets/porcelana-tatil.jpg" alt="Detalhe de peças em porcelana odontológica sobre pedra natural" width="1376" height="768" loading="lazy" decoding="async" data-as-reveal="lazy">
             <figcaption>
               <strong>Cerâmica com leitura natural</strong>
               <span>Acabamento que respeita brilho, translucidez e conforto mastigatório.</span>
@@ -1043,16 +1045,16 @@
           </figure>
 
           <div class="space-stack">
-            <figure class="space-figure">
-              <img src="assets/recepcao-organica.jpg" alt="Recepção aconchegante da Atelier Lumière em tons claros e madeira" width="1376" height="768" loading="lazy">
+            <figure class="space-figure as-img-host">
+              <img src="assets/recepcao-organica.jpg" alt="Recepção aconchegante da Atelier Lumière em tons claros e madeira" width="1376" height="768" loading="lazy" decoding="async" data-as-reveal="lazy">
               <figcaption>
                 <strong>Recepção tranquila</strong>
                 <span>Horário reservado para você conversar com calma antes de iniciar qualquer etapa.</span>
               </figcaption>
             </figure>
 
-            <figure class="space-figure">
-              <img src="assets/atelier-luz-natural.jpg" alt="Sala de atendimento odontológico iluminada em Litoral Sul" width="1376" height="768" loading="lazy">
+            <figure class="space-figure as-img-host">
+              <img src="assets/atelier-luz-natural.jpg" alt="Sala de atendimento odontológico iluminada em Litoral Sul" width="1376" height="768" loading="lazy" decoding="async" data-as-reveal="lazy">
               <figcaption>
                 <strong>Atendimento individualizado</strong>
                 <span>Explicação passo a passo com fotografias clínicas e planejamento transparente.</span>

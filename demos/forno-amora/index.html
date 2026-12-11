@@ -972,6 +972,8 @@
       }
     }
   </style>
+  <link rel="preload" as="image" href="assets/hero-cookies.png" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body>
@@ -1021,8 +1023,8 @@
         </div>
 
         <div class="hero-photo-wrap">
-          <figure class="hero-scallop-frame" id="forno-amora-frame">
-            <img src="assets/hero-cookies.png" alt="Cookies e brookies artesanais dourados com chocolate derretido e flor de sal sobre papel manteiga" width="1152" height="864" loading="eager">
+          <figure class="hero-scallop-frame as-img-host" id="forno-amora-frame">
+            <img src="assets/hero-cookies.png" alt="Cookies e brookies artesanais dourados com chocolate derretido e flor de sal sobre papel manteiga" width="1152" height="864" loading="eager" fetchpriority="high" decoding="async" data-as-reveal="hero">
             <span class="scallop-edge" aria-hidden="true"></span>
             <span class="forno-amora-word-inner" id="forno-amora-word-inner" aria-hidden="true">Forno Amora</span>
           </figure>
@@ -1092,8 +1094,8 @@
 
     <section class="feature-section" id="brookies" aria-labelledby="brookies-heading">
       <div class="shell feature-grid">
-        <figure class="feature-photo">
-          <img src="assets/brookie-recheado.png" alt="Brookie artesanal partido ao meio mostrando recheio cremoso de creme de avelã e pedaços de Oreo" width="1152" height="864" loading="lazy">
+        <figure class="feature-photo as-img-host">
+          <img src="assets/brookie-recheado.png" alt="Brookie artesanal partido ao meio mostrando recheio cremoso de creme de avelã e pedaços de Oreo" width="1152" height="864" loading="lazy" decoding="async" data-as-reveal="lazy">
         </figure>
 
         <div class="feature-copy">

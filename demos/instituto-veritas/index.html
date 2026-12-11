@@ -805,6 +805,8 @@
       html, body { overflow-x: clip; }
     h1, h2 { text-wrap: balance; }
   </style>
+  <link rel="preload" as="image" href="assets/hero-consultorio.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body>
@@ -827,8 +829,8 @@
 
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-heading">
-      <div class="hero-bg" aria-hidden="true">
-        <img src="assets/hero-consultorio.jpg" alt="" width="1376" height="768" loading="eager">
+      <div class="hero-bg as-img-host" aria-hidden="true">
+        <img src="assets/hero-consultorio.jpg" alt="" width="1376" height="768" loading="eager" fetchpriority="high" decoding="async" data-as-reveal="hero">
       </div>
       <div class="shell">
         <div class="hero-content">
@@ -965,16 +967,16 @@
         </div>
 
         <div class="clinic-grid">
-          <figure class="clinic-card">
-            <img src="assets/scene-diagnostico.jpg" alt="Sala de avaliação clínica com iluminação suave e bancada limpa" width="1376" height="768" loading="lazy">
+          <figure class="clinic-card as-img-host">
+            <img src="assets/scene-diagnostico.jpg" alt="Sala de avaliação clínica com iluminação suave e bancada limpa" width="1376" height="768" loading="lazy" decoding="async" data-as-reveal="lazy">
             <figcaption>
               <strong>Explicação sem pressa</strong>
               <span>Leitura conjunta de exames de sangue e imagem para decisões seguras em cada fase da vida.</span>
             </figcaption>
           </figure>
 
-          <figure class="clinic-card">
-            <img src="assets/scene-recepcao.jpg" alt="Recepção reservada e silenciosa do consultório no Bairro Jardim" width="1376" height="768" loading="lazy">
+          <figure class="clinic-card as-img-host">
+            <img src="assets/scene-recepcao.jpg" alt="Recepção reservada e silenciosa do consultório no Bairro Jardim" width="1376" height="768" loading="lazy" decoding="async" data-as-reveal="lazy">
             <figcaption>
               <strong>Ambiente reservado</strong>
               <span>Acesso fácil pela Av. Central, 900, com recepção direta via WhatsApp para agendar ou tirar dúvidas práticas.</span>

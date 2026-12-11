@@ -1,6 +1,6 @@
 # Lâmina Marcenaria
 
-Marcenaria apresentada num palco 3D: o cliente gira o módulo, abre o corte explodido e acompanha a obra em quatro etapas.
+Site de uma marcenaria arquitetônica, com portfólio filtrável, processo em quatro etapas e reunião técnica.
 
 **[Abrir a demo](https://encryptedx00x.github.io/ascension-demos/demos/lamina-lab/)** &nbsp;·&nbsp; feita pela [Ascension Tecnologias](https://ascn.codes)
 
@@ -10,9 +10,9 @@ Marcenaria apresentada num palco 3D: o cliente gira o módulo, abre o corte expl
 
 ## O que testar
 
-- Arraste o módulo e alterne entre sólido, raio-x e explodido.
-- Role pelas quatro etapas: imagem e texto mudam a cada capítulo.
-- Escolha ambiente e cidade e gere o resumo do projeto.
+- Filtre o portfólio por cozinhas, área social ou closets.
+- Clique nas quatro etapas do processo: a foto e o texto mudam.
+- Escolha escopo e cidade e gere o briefing técnico (simulação local, nada é enviado).
 
 ## Telas
 
@@ -23,8 +23,7 @@ Marcenaria apresentada num palco 3D: o cliente gira o módulo, abre o corte expl
 ## Como foi feito
 
 - HTML, CSS e JavaScript puro, sem framework e sem dependência de CDN.
-- Cena 3D desenhada em canvas 2D, sem biblioteca.
-- Fotografia Unsplash e fontes OFL servidas do próprio repositório.
+- Fotografias Unsplash em WebP e fontes OFL servidas do próprio repositório.
 
 ## Rodar localmente
 
@@ -34,6 +33,6 @@ python -m http.server 8000
 
 Na pasta `demos/lamina-lab/`, depois abra http://localhost:8000.
 
-## Licença
+## Licenças
 
-Código sob licença MIT ([LICENSE](LICENSE)).
+Código sob licença MIT ([LICENSE](LICENSE)). Fotos e fontes: [ASSETS-AND-LICENSES.md](ASSETS-AND-LICENSES.md).

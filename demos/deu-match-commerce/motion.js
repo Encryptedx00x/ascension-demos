@@ -1,4 +1,4 @@
-﻿/* Tailored motion engine: deu-match-commerce (commerce-kinetic) */
+/* Tailored motion engine: deu-match-commerce (commerce-kinetic) */
 (function () {
   'use strict';
 
@@ -31,26 +31,84 @@
   function initImages() {
     var imgs = document.querySelectorAll('img');
     imgs.forEach(function (img) {
-      if (img.closest('header') || img.width <= 48) return;
+      var isMarked = img.hasAttribute('data-as-reveal');
+      if (!isMarked && (img.closest('nav') || (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 48))) return;
+      img.decoding = 'async';
       img.classList.add('as-smart-img');
-      var host = img.parentElement;
+      var host = img.closest('.as-img-host') || img.parentElement;
+      if (host && window.getComputedStyle(host).display !== 'inline') {
+        host.classList.add('as-img-host');
+      }
 
-      function markReady() {
+      if (reduceMotion) {
         img.classList.remove('as-img-pending');
         img.classList.add('as-img-ready');
         if (host) host.classList.add('as-img-host-ready');
+        return;
       }
 
-      if (img.complete && img.naturalWidth > 0) {
-        markReady();
-      } else {
-        if (host && window.getComputedStyle(host).display !== 'inline') {
-          host.classList.add('as-img-host');
+      var revealed = false;
+      var safetyTimer = null;
+
+      function clearSafety() {
+        if (safetyTimer) {
+          clearTimeout(safetyTimer);
+          safetyTimer = null;
         }
-        img.classList.add('as-img-pending');
-        img.addEventListener('load', markReady, { once: true });
+      }
+
+      function markReady() {
+        if (revealed) return;
+        revealed = true;
+        clearSafety();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            img.classList.remove('as-img-pending');
+            img.classList.add('as-img-ready');
+            if (host) host.classList.add('as-img-host-ready');
+          });
+        });
+      }
+
+      function armSafetyTimeout() {
+        if (revealed || safetyTimer) return;
+        safetyTimer = setTimeout(markReady, 3000);
+      }
+
+      function decodeAndReveal() {
+        if (revealed) return;
+        if (typeof img.decode === 'function') {
+          img.decode().then(markReady, markReady);
+        } else {
+          markReady();
+        }
+      }
+
+      img.classList.add('as-img-pending');
+
+      if (img.complete && img.naturalWidth > 0) {
+        armSafetyTimeout();
+        decodeAndReveal();
+      } else {
+        img.addEventListener('load', decodeAndReveal, { once: true });
         img.addEventListener('error', markReady, { once: true });
-        setTimeout(markReady, 2600);
+
+        if (img.loading === 'lazy' && 'IntersectionObserver' in window) {
+          var imgIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                armSafetyTimeout();
+                if (img.complete && img.naturalWidth > 0) {
+                  decodeAndReveal();
+                }
+                imgIo.unobserve(img);
+              }
+            });
+          }, { rootMargin: '260px 0px', threshold: 0.01 });
+          imgIo.observe(img);
+        } else {
+          armSafetyTimeout();
+        }
       }
     });
   }

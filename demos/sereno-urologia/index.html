@@ -8,6 +8,8 @@
   <meta name="description" content="Consultório de Urologia do Dr. Marcelo Vidal no bairro Centro, Vila Serena. Atendimento discreto, diagnóstico preciso e agendamento direto pelo WhatsApp.">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/hero-consultorio.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.add('as-js');</script>
   <link rel="stylesheet" href="motion.css">
 </head>
 <body id="top">
@@ -51,8 +53,8 @@
         </div>
 
         <figure class="hero-visual">
-          <div class="visual-frame">
-            <img src="assets/hero-consultorio.jpg" alt="Consultório médico contemporâneo em travertino claro e madeira natural com luz costeira" class="k-parallax" data-speed="0.14" id="hero-img">
+          <div class="visual-frame as-img-host">
+            <img src="assets/hero-consultorio.jpg" alt="Consultório médico contemporâneo em travertino claro e madeira natural com luz costeira" class="k-parallax" data-speed="0.14" id="hero-img" loading="eager" fetchpriority="high" decoding="async" data-as-reveal="hero">
           </div>
           <figcaption>Ambiente reservado para consulta presencial com hora marcada na Avenida das Nações, Centro.</figcaption>
         </figure>
@@ -121,8 +123,8 @@
     <section class="method-band" id="consulta" aria-labelledby="method-title">
       <div class="wrap method-grid">
         <figure class="method-figure reveal">
-          <div class="method-frame">
-            <img src="assets/scene-diagnostico.jpg" alt="Bancada clínica minimalista em pedra natural com prontuário fechado sob luz da manhã" class="k-parallax" data-speed="0.12">
+          <div class="method-frame as-img-host">
+            <img src="assets/scene-diagnostico.jpg" alt="Bancada clínica minimalista em pedra natural com prontuário fechado sob luz da manhã" class="k-parallax" data-speed="0.12" loading="lazy" decoding="async" data-as-reveal="lazy">
           </div>
         </figure>
 
@@ -241,8 +243,8 @@
         </div>
 
         <figure class="location-visual reveal">
-          <div class="location-frame">
-            <img src="assets/scene-recepcao.jpg" alt="Sala de espera privativa e silenciosa com banco de carvalho claro e luz natural" class="k-parallax" data-speed="0.11">
+          <div class="location-frame as-img-host">
+            <img src="assets/scene-recepcao.jpg" alt="Sala de espera privativa e silenciosa com banco de carvalho claro e luz natural" class="k-parallax" data-speed="0.11" loading="lazy" decoding="async" data-as-reveal="lazy">
           </div>
         </figure>
       </div>
